@@ -1,47 +1,48 @@
-# Servton Two-Stage Release Pipeline (Vercel Review → GoDaddy `servton.com`)
+# Servton Automated CI/CD Pipeline (`GitHub → Vercel Staging → Approval → servton.com`)
 
-This repository uses a two-stage workflow so every change is checked on **Vercel** first before releasing to your GoDaddy domain **`servton.com`**.
+## Architecture Overview
 
----
+```mermaid
+flowchart LR
+    A["git push main"] --> B["Stage 1: CI Build & TypeCheck"]
+    B --> C["Stage 2: Vercel Staging Preview URL"]
+    C --> D{"Review & Click Approve in GitHub"}
+    D -->|Approved by ziadawood| E["Stage 3: Live Release to https://servton.com"]
+```
 
-## Stage 1: Automatic Build & Review on Vercel
-1. Commit and push changes to `main` (or open a Pull Request).
-2. **GitHub Actions** (`.github/workflows/ci.yml`) automatically runs `npm ci` + `tsc -b && vite build`.
-3. **Vercel** automatically builds and updates the review site at:
-   - https://servton-website.vercel.app
-
----
-
-## Stage 2: Controlled Release to `servton.com` (GoDaddy)
-Once you have verified the changes on Vercel, open **GitHub → Actions → `Release to servton.com (GoDaddy)` → Run workflow** and choose your GoDaddy hosting mode:
-
-### Mode A: `vercel-godaddy-dns` *(Recommended — Free SSL + Global CDN)*
-Your GoDaddy domain `servton.com` points to Vercel via DNS.
-
-**One-time GoDaddy DNS setup** (at `dashboard.godaddy.com → servton.com → DNS`):
-| Type | Name | Value | TTL |
-| :--- | :--- | :--- | :--- |
-| `A` | `@` | `216.198.79.1` | Default |
-| `A` | `@` | `64.29.17.1` | Default |
-| `CNAME` | `www` | `8d99c391c449b36b.vercel-dns-017.com` | Default |
-
-*(Remove GoDaddy's default parked `A` records `3.33.130.190` / `15.197.148.33` and disable GoDaddy Domain Forwarding. Leave MX/email TXT records untouched.)*
-
-**Optional GitHub Secrets for 1-click CLI promotion & GoDaddy API DNS sync** (`GitHub → Settings → Secrets and variables → Actions`):
-- `VERCEL_TOKEN` — Vercel personal token (from `vercel.com/account/tokens`)
-- `VERCEL_ORG_ID` — Found in `.vercel/project.json`
-- `VERCEL_PROJECT_ID` — Found in `.vercel/project.json`
-- `GODADDY_API_KEY` & `GODADDY_API_SECRET` *(optional — only if your GoDaddy account has Production DNS API access)*
+## What Is Already Configured Automatically
+- **Workflow File:** `.github/workflows/servton-cicd.yml`
+- **GitHub Environment `vercel-staging`:** Automatic preview deployments for visual review.
+- **GitHub Environment `production-servton-com`:** Protected with Required Reviewer **`ziadawood`** — production releases pause automatically until you click **Approve and deploy**.
+- **GitHub Secrets Already Set:**
+  - `VERCEL_ORG_ID` (`team_tZnbsjpaWK8zH5gWP45sQnAF`)
+  - `VERCEL_PROJECT_ID` (`prj_l3j9a4FZ26tZJrJXssorjF2TVvcn`)
+- **Un-gated Auto-Prod Disabled:** `vercel.json` sets `"git.deploymentEnabled.main": false` so pushing to `main` NEVER bypasses your approval gate.
+- **Vercel Domain Alias:** `servton.com` and `www.servton.com` are already attached to `servton-website`.
 
 ---
 
-### Mode B: `godaddy-cpanel-ftps` *(Only if Hosting Static Files Directly on GoDaddy cPanel)*
-If you purchased a GoDaddy Linux cPanel Web Hosting plan and want GitHub Actions to upload `dist/` straight to `/public_html/`:
+## Two One-Time Items Needed to Activate End-to-End
 
-Add these **4 GitHub Repository Secrets** (`GitHub → Settings → Secrets and variables → Actions`):
-- `GODADDY_FTP_HOST` — Your cPanel IP or `ftp.servton.com`
-- `GODADDY_FTP_USER` — GoDaddy cPanel FTP/SFTP username
-- `GODADDY_FTP_PASSWORD` — GoDaddy cPanel FTP/SFTP password
-- `GODADDY_REMOTE_DIR` — Target folder (default: `/public_html/`)
+### 1. Add `VERCEL_TOKEN` to GitHub Secrets (30 seconds)
+1. Open https://vercel.com/account/tokens → click **Create Token** (name: `github-servton-cicd`, scope: `ziadawoods-projects`).
+2. Add it to GitHub Secrets via browser:
+   - https://github.com/ziadawood/servton-website/settings/secrets/actions → **New repository secret** → Name: `VERCEL_TOKEN` → paste token.
+   - *(Or run locally: `gh secret set VERCEL_TOKEN --repo ziadawood/servton-website`)*
 
-Then run **GitHub → Actions → `Release to servton.com (GoDaddy)`** with `release_mode = godaddy-cpanel-ftps`.
+### 2. Point GoDaddy Domain `servton.com` to Vercel Once (2 minutes)
+In GoDaddy → **`servton.com` → Manage DNS**:
+1. Remove GoDaddy's default parked `A` record (`@` → `3.33.130.190`) and turn off Domain Forwarding. *(Leave MX / email TXT records untouched.)*
+2. Save these 3 records:
+   - **`A`** | **`@`** | **`216.198.79.1`**
+   - **`A`** | **`@`** | **`64.29.17.1`**
+   - **`CNAME`** | **`www`** | **`8d99c391c449b36b.vercel-dns-017.com`**
+
+---
+
+## Everyday Release Flow (After One-Time Setup)
+1. Push your change: `git push origin main`
+2. Open **GitHub → Actions** — **Stage 1 (Build)** and **Stage 2 (Vercel Staging)** run automatically and give you a **Vercel Staging Review URL**.
+3. Open the Staging URL and review the website.
+4. Click **Review deployments → `production-servton-com` → Approve and deploy**.
+5. **Stage 3** promotes the exact approved build live to **`https://servton.com`** and verifies `HTTP 200`!

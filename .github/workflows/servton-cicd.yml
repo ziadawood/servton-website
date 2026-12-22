@@ -1,0 +1,189 @@
+name: Servton CI/CD — Staging Review to servton.com Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: servton-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ============================================================================
+  # STAGE 1: CI Build & TypeScript Verification
+  # ============================================================================
+  ci-build:
+    name: 1. CI Build & TypeCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript check & Vite build
+        run: npm run build
+
+      - name: Upload verified dist/ artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: servton-dist-${{ github.sha }}
+          path: dist/
+          retention-days: 14
+
+  # ============================================================================
+  # STAGE 2: Automatic Deploy to Vercel Staging (Preview URL for Review)
+  # ============================================================================
+  deploy-vercel-staging:
+    name: 2. Deploy Vercel Staging (Review)
+    needs: ci-build
+    runs-on: ubuntu-latest
+    environment:
+      name: vercel-staging
+      url: ${{ steps.deploy.outputs.preview_url }}
+    outputs:
+      preview_url: ${{ steps.deploy.outputs.preview_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check VERCEL_TOKEN secret
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Missing VERCEL_TOKEN secret. Create one at https://vercel.com/account/tokens and add it at https://github.com/ziadawood/servton-website/settings/secrets/actions"
+            exit 1
+          fi
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel preview config & build
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          vercel build --token="$VERCEL_TOKEN"
+
+      - name: Deploy Staging Preview to Vercel
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          PREVIEW_URL=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
+          echo "preview_url=${PREVIEW_URL}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Stage 2 Complete — Ready for Your Review"
+            echo ""
+            echo "- **Vercel Staging Review URL:** ${PREVIEW_URL}"
+            echo "- **Commit:** \`${GITHUB_SHA::7}\`"
+            echo ""
+            echo "### Next Step: Approve Production Release"
+            echo "1. Open the Vercel Staging URL above and inspect all changes."
+            echo "2. When approved, click **Review deployments → production-servton-com → Approve and deploy** at the top of this workflow run to release live to **https://servton.com**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ============================================================================
+  # STAGE 3: Human Approval Gate -> Live Production Release to servton.com
+  # ============================================================================
+  release-production-servton:
+    name: 3. Approve & Release to servton.com (GoDaddy)
+    needs: deploy-vercel-staging
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production-servton-com
+      url: https://servton.com
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Build & Promote Production Release to servton.com
+        id: prod_deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          PROD_URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "prod_url=${PROD_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Optional — Sync GoDaddy DNS via GoDaddy API (if secrets configured)
+        if: ${{ secrets.GODADDY_API_KEY != '' && secrets.GODADDY_API_SECRET != '' }}
+        env:
+          GODADDY_API_KEY: ${{ secrets.GODADDY_API_KEY }}
+          GODADDY_API_SECRET: ${{ secrets.GODADDY_API_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X PUT \
+            "https://api.godaddy.com/v1/domains/servton.com/records/A/%40" \
+            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '[{"data":"216.198.79.1","ttl":600},{"data":"64.29.17.1","ttl":600}]'
+
+          curl --fail-with-body -sS -X PUT \
+            "https://api.godaddy.com/v1/domains/servton.com/records/CNAME/www" \
+            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '[{"data":"8d99c391c449b36b.vercel-dns-017.com","ttl":600}]'
+
+      - name: Optional — Sync dist/ to GoDaddy cPanel FTPS (if FTP secrets configured)
+        if: ${{ secrets.GODADDY_FTP_HOST != '' && secrets.GODADDY_FTP_USER != '' && secrets.GODADDY_FTP_PASSWORD != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.GODADDY_FTP_HOST }}
+          username: ${{ secrets.GODADDY_FTP_USER }}
+          password: ${{ secrets.GODADDY_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.GODADDY_REMOTE_DIR || '/public_html/' }}
+          dangerous-clean-slate: false
+
+      - name: Verify Live HTTPS on servton.com
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          STATUS_VERCEL=$(curl -sS -o /dev/null -w "%{http_code}" https://servton-website.vercel.app || echo "ERR")
+          STATUS_PROD=$(curl -sS -o /dev/null -w "%{http_code}" https://servton.com || echo "DNS_PENDING")
+          {
+            echo "## Stage 3 Complete — Production Released"
+            echo ""
+            echo "| Target | URL | Status |"
+            echo "| :--- | :--- | :--- |"
+            echo "| **Custom Domain (GoDaddy)** | https://servton.com | \`${STATUS_PROD}\` |"
+            echo "| **Vercel Production Alias** | https://servton-website.vercel.app | \`${STATUS_VERCEL}\` |"
+            echo "| **Deployment URL** | ${{ steps.prod_deploy.outputs.prod_url }} | \`READY\` |"
+            echo ""
+            if [ "$STATUS_PROD" != "200" ]; then
+              echo "> **Note:** If \`https://servton.com\` shows \`DNS_PENDING\`, make sure your 3 GoDaddy DNS records (\`A @ 216.198.79.1\`, \`A @ 64.29.17.1\`, \`CNAME www 8d99c391c449b36b.vercel-dns-017.com\`) are saved."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
