@@ -35,13 +35,13 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#C93B1B] bg-[#F24E29]/10 border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#B82D0E] bg-[#FFF1ED] border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
             Built for how you actually work
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
             Two tailored tracks. One Revenue OS.
           </h2>
-          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
             Unlike generic CRMs that force every business into the same screen, Servton configures
             your pipeline, AI scripts, and booking flow around your exact industry.
           </p>
@@ -56,10 +56,10 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 activeTrack === 'trades'
                   ? 'bg-[#073B4C] text-white shadow-md'
-                  : 'text-[#31525E] hover:text-[#052B38]'
+                  : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
-              <Wrench className="w-4 h-4 text-[#F24E29]" />
+              <Wrench className={`w-4 h-4 ${activeTrack === 'trades' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
               Track A: Trades &amp; Field
             </button>
             <button
@@ -68,10 +68,10 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 activeTrack === 'appointments'
                   ? 'bg-[#073B4C] text-white shadow-md'
-                  : 'text-[#31525E] hover:text-[#052B38]'
+                  : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
-              <CalendarHeart className="w-4 h-4 text-[#F24E29]" />
+              <CalendarHeart className={`w-4 h-4 ${activeTrack === 'appointments' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
               Track B: Appointments
             </button>
           </div>
@@ -86,8 +86,8 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               onClick={() => setSelectedIndustryId(ind.id)}
               className={`px-5 py-2.5 rounded-full text-sm sm:text-base font-bold border transition-all cursor-pointer ${
                 current.id === ind.id
-                  ? 'bg-[#F24E29] border-[#F24E29] text-white shadow-md shadow-[#F24E29]/25'
-                  : 'bg-white border-[#CBDCE2] text-[#284955] hover:border-[#073B4C] hover:text-[#052B38]'
+                  ? 'bg-[#D93815] border-[#D93815] text-white shadow-md shadow-[#F24E29]/25'
+                  : 'bg-white border-[#CBDCE2] text-[#1F3B47] hover:border-[#073B4C] hover:text-[#042530]'
               }`}
             >
               {ind.name}
@@ -113,10 +113,10 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                     ? 'Track A · Dispatch Workflow'
                     : 'Track B · Booking Workflow'}
                 </div>
-                <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#052B38] mb-3">
+                <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#042530] mb-3">
                   Servton for {current.name}
                 </h3>
-                <p className="text-[#3A5A66] text-base sm:text-lg mb-6 leading-relaxed">
+                <p className="text-[#1F3B47] text-base sm:text-lg mb-6 leading-relaxed">
                   {current.tagline}
                 </p>
 
@@ -124,9 +124,9 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                   {current.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-base text-[#173A46] font-medium"
+                      className="flex items-start gap-3 text-base text-[#14303B] font-medium"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-[#F24E29] shrink-0 mt-1" />
+                      <CheckCircle2 className="w-5 h-5 text-[#B82D0E] shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -135,12 +135,12 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#D4E3E8]">
                 <div>
-                  <div className="text-xs text-[#4C6D79] uppercase font-bold">
+                  <div className="text-xs text-[#365663] uppercase font-bold">
                     Typical Recovered Value
                   </div>
-                  <div className="font-mono font-extrabold text-2xl sm:text-3xl text-[#052B38]">
+                  <div className="font-mono font-extrabold text-2xl sm:text-3xl text-[#042530]">
                     ${current.avgJobValue}
-                    <span className="text-sm sm:text-base font-sans font-medium text-[#4C6D79]">
+                    <span className="text-sm sm:text-base font-sans font-medium text-[#365663]">
                       {' '}
                       / avg job · ~{current.missedPerWeek} missed/wk
                     </span>
@@ -152,7 +152,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                   className="inline-flex items-center gap-2 bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-base px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
                 >
                   Configure for {current.name}
-                  <ArrowRight className="w-4 h-4 text-[#FF7A59]" />
+                  <ArrowRight className="w-4 h-4 text-[#FF9578]" />
                 </button>
               </div>
             </div>
@@ -162,7 +162,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-[#F24E29]/20 border border-[#F24E29]/45 flex items-center justify-center text-[#FF7A59]">
+                    <div className="w-11 h-11 rounded-full bg-[#F24E29]/20 border border-[#F24E29]/45 flex items-center justify-center text-[#FF9578]">
                       {current.track === 'trades' ? (
                         <PhoneMissed className="w-5 h-5" />
                       ) : (
@@ -171,14 +171,14 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                     </div>
                     <div>
                       <div className="font-bold text-base">{current.sampleBusiness}</div>
-                      <div className="text-xs sm:text-sm text-[#B8D4DE]">
+                      <div className="text-xs sm:text-sm text-[#C8E0E8]">
                         {current.track === 'trades'
                           ? `Missed Call → AI RCS Reply · ${current.sampleCaller}`
                           : `WhatsApp AI Concierge · ${current.sampleCaller}`}
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold bg-[#F24E29]/20 text-[#FFA58E] border border-[#F24E29]/45 px-3 py-1 rounded-full">
+                  <span className="text-xs font-mono font-bold bg-[#F24E29]/20 text-[#FFC2B3] border border-[#F24E29]/45 px-3 py-1 rounded-full">
                     Replied in 19s
                   </span>
                 </div>
@@ -186,19 +186,19 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                 {/* Chat bubbles */}
                 <div className="space-y-3.5 mb-6">
                   <div className="bg-[#042530]/90 border border-[#F24E29]/35 rounded-2xl rounded-tr-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed ml-4">
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#FF8C70] mb-1.5 font-bold">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#FFA891] mb-1.5 font-bold">
                       Servton AI Dispatcher
                     </div>
                     {current.sampleAiReply}
                     {/* Mini Trust Card Attachment */}
                     <div className="mt-3.5 rounded-xl bg-[#073B4C] border border-white/15 p-3 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <Shield className="w-4 h-4 text-[#FF7A59] shrink-0" />
+                        <Shield className="w-4 h-4 text-[#FF9578] shrink-0" />
                         <div className="truncate">
                           <div className="text-xs font-bold text-white truncate">
                             {current.trustLicense} · {current.trustYears}
                           </div>
-                          <div className="text-[11px] text-[#B3D0DA]">
+                          <div className="text-[11px] text-[#C8E0E8]">
                             As stated by the business owner
                           </div>
                         </div>
@@ -211,7 +211,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                   </div>
 
                   <div className="bg-white/14 border border-white/15 rounded-2xl rounded-tl-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed mr-6">
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#B8D4DE] mb-1 font-bold">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#C8E0E8] mb-1 font-bold">
                       {current.sampleCaller} (Customer)
                     </div>
                     {current.sampleCustomerReply}
@@ -222,9 +222,9 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               {/* Outcome Footer */}
               <div className="rounded-xl bg-[#042530] border border-white/18 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#FF6A45] shrink-0" />
+                  <CheckCircle2 className="w-6 h-6 text-[#FF8A6B] shrink-0" />
                   <div>
-                    <div className="text-xs text-[#FF9B82] font-bold uppercase tracking-wider">
+                    <div className="text-xs text-[#FFB8A5] font-bold uppercase tracking-wider">
                       Backend Revenue Outcome
                     </div>
                     <div className="text-base font-bold text-white">{current.outcomeLabel}</div>

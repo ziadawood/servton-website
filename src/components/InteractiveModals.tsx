@@ -56,12 +56,12 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/85 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white text-[#052B38] shadow-2xl border border-[#D4E3E8] overflow-hidden">
+      <div className="relative w-full max-w-lg rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden">
         {/* Top bar */}
         <div className="bg-[#073B4C] text-white px-6 py-5 flex items-center justify-between">
           <div>
             <ServtonLogo variant="light" size="sm" />
-            <div className="text-xs sm:text-sm text-[#C6DEE6] mt-1">
+            <div className="text-xs sm:text-sm text-[#D4E8EE] mt-1">
               14-Day Free Trial · No Credit Card Required
             </div>
           </div>
@@ -69,7 +69,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-lg text-[#B8D4DE] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -79,7 +79,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
         {!submitted && (
           <div className="bg-[#E6EFF2] h-2 w-full">
             <div
-              className="h-full bg-[#F24E29] transition-all duration-300"
+              className="h-full bg-[#D93815] transition-all duration-300"
               style={{ width: `${(step / 3) * 100}%` }}
             />
           </div>
@@ -88,41 +88,41 @@ export const TrialModal: React.FC<TrialModalProps> = ({
         <div className="p-6 sm:p-8">
           {submitted ? (
             <div className="text-center py-4">
-              <div className="w-16 h-16 rounded-full bg-[#F24E29]/15 text-[#F24E29] flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-[#F24E29]/15 text-[#B82D0E] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <h3 className="font-display font-extrabold text-2xl text-[#052B38] mb-2">
+              <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-2">
                 Your Servton workspace is ready!
               </h3>
-              <p className="text-base text-[#3A5A66] mb-6 leading-relaxed">
+              <p className="text-base text-[#1F3B47] mb-6 leading-relaxed">
                 We reserved{' '}
-                <strong className="text-[#052B38]">
+                <strong className="text-[#042530]">
                   {(businessName || 'your-business')
                     .toLowerCase()
                     .replace(/[^a-z0-9]+/g, '-')}
                   .servton.com
                 </strong>{' '}
                 on the <strong className="uppercase">{plan}</strong> 14-day free trial for{' '}
-                <strong className="text-[#052B38]">{email || 'your account'}</strong>.
+                <strong className="text-[#042530]">{email || 'your account'}</strong>.
               </p>
 
               <div className="rounded-2xl bg-[#F4F8F9] border border-[#D4E3E8] p-4 text-left text-sm space-y-2.5 mb-6">
-                <div className="font-bold text-[#052B38] uppercase tracking-wider text-xs">
+                <div className="font-bold text-[#042530] uppercase tracking-wider text-xs">
                   Configured Automatically:
                 </div>
-                <div className="flex items-center gap-2 text-[#173A46]">
-                  <CheckCircle2 className="w-4 h-4 text-[#F24E29] shrink-0" />
+                <div className="flex items-center gap-2 text-[#14303B]">
+                  <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
                   Track:{' '}
                   {track === 'trades'
                     ? 'Track A — Trades & Dispatch Kanban'
                     : 'Track B — Appointments & WhatsApp AI'}
                 </div>
-                <div className="flex items-center gap-2 text-[#173A46]">
-                  <CheckCircle2 className="w-4 h-4 text-[#F24E29] shrink-0" />
+                <div className="flex items-center gap-2 text-[#14303B]">
+                  <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
                   Telnyx Conditional Call Forwarding setup guide emailed
                 </div>
-                <div className="flex items-center gap-2 text-[#173A46]">
-                  <CheckCircle2 className="w-4 h-4 text-[#F24E29] shrink-0" />
+                <div className="flex items-center gap-2 text-[#14303B]">
+                  <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
                   Trust Profile Card + AI Dispatcher templates loaded
                 </div>
               </div>
@@ -137,17 +137,17 @@ export const TrialModal: React.FC<TrialModalProps> = ({
             </div>
           ) : (
             <form onSubmit={handleFinish}>
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#547480] mb-1">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#365663] mb-1">
                 Step {step} of 3
               </div>
 
               {step === 1 && (
                 <div className="space-y-4">
-                  <h3 className="font-display font-extrabold text-2xl text-[#052B38] mb-3">
+                  <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-3">
                     Tell us about your business
                   </h3>
                   <div>
-                    <label className="block text-sm font-bold text-[#173A46] mb-1.5">
+                    <label className="block text-sm font-bold text-[#14303B] mb-1.5">
                       Business Name *
                     </label>
                     <input
@@ -156,11 +156,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Mike's Plumbing or Bella Cuts Studio"
-                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#F24E29] px-4 py-3.5 text-base outline-none"
+                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-[#173A46] mb-1.5">
+                    <label className="block text-sm font-bold text-[#14303B] mb-1.5">
                       Work Email *
                     </label>
                     <input
@@ -169,11 +169,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="mike@mikesplumbing.com"
-                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#F24E29] px-4 py-3.5 text-base outline-none"
+                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-[#173A46] mb-2">
+                    <label className="block text-sm font-bold text-[#14303B] mb-2">
                       Select Your Workflow Track
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -186,11 +186,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             : 'border-[#CBDCE2] hover:border-[#073B4C]'
                         }`}
                       >
-                        <Wrench className="w-5 h-5 text-[#F24E29] mb-2" />
+                        <Wrench className={`w-5 h-5 mb-2 ${track === 'trades' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
                         <div className="font-bold text-base">Trades &amp; Field</div>
                         <div
                           className={`text-xs mt-0.5 ${
-                            track === 'trades' ? 'text-[#C6DEE6]' : 'text-[#4C6D79]'
+                            track === 'trades' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
                           Plumbing, HVAC, Electrical, Auto
@@ -205,11 +205,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             : 'border-[#CBDCE2] hover:border-[#073B4C]'
                         }`}
                       >
-                        <CalendarHeart className="w-5 h-5 text-[#F24E29] mb-2" />
+                        <CalendarHeart className={`w-5 h-5 mb-2 ${track === 'appointments' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
                         <div className="font-bold text-base">Appointments</div>
                         <div
                           className={`text-xs mt-0.5 ${
-                            track === 'appointments' ? 'text-[#C6DEE6]' : 'text-[#4C6D79]'
+                            track === 'appointments' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
                           Salons, Med Spas, Clinics
@@ -222,11 +222,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
               {step === 2 && (
                 <div className="space-y-4">
-                  <h3 className="font-display font-extrabold text-2xl text-[#052B38] mb-3">
+                  <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-3">
                     Location &amp; Call Forwarding
                   </h3>
                   <div>
-                    <label className="block text-sm font-bold text-[#173A46] mb-1.5">
+                    <label className="block text-sm font-bold text-[#14303B] mb-1.5">
                       City &amp; State (for Local SEO &amp; Area Code)
                     </label>
                     <input
@@ -234,11 +234,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="e.g. Austin, TX"
-                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#F24E29] px-4 py-3.5 text-base outline-none"
+                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-[#173A46] mb-1.5">
+                    <label className="block text-sm font-bold text-[#14303B] mb-1.5">
                       Existing Business Phone (Kept via CCF — No Porting)
                     </label>
                     <input
@@ -246,11 +246,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="(512) 555-0199"
-                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#F24E29] px-4 py-3.5 text-base outline-none"
+                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
                   <div className="rounded-xl bg-[#E8F2F5] border border-[#C7DFE6] p-4 text-sm text-[#073B4C] flex items-start gap-2.5">
-                    <ShieldCheck className="w-5 h-5 text-[#F24E29] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-5 h-5 text-[#B82D0E] shrink-0 mt-0.5" />
                     <span>
                       Your current mobile or office number stays untouched. Servton only steps in
                       when a call goes unanswered or busy.
@@ -261,7 +261,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
               {step === 3 && (
                 <div className="space-y-4">
-                  <h3 className="font-display font-extrabold text-2xl text-[#052B38] mb-3">
+                  <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-3">
                     Choose your 14-day free trial tier
                   </h3>
                   <div className="space-y-3">
@@ -285,12 +285,12 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         onClick={() => setPlan(opt.id)}
                         className={`w-full p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                           plan === opt.id
-                            ? 'border-[#F24E29] bg-[#FFF4F1] ring-2 ring-[#F24E29]/25'
+                            ? 'border-[#D93815] bg-[#FFF4F1] ring-2 ring-[#F24E29]/25'
                             : 'border-[#CBDCE2] hover:border-[#073B4C]'
                         }`}
                       >
-                        <div className="font-bold text-base text-[#052B38]">{opt.name}</div>
-                        <div className="text-sm text-[#3A5A66] mt-1">{opt.desc}</div>
+                        <div className="font-bold text-base text-[#042530]">{opt.name}</div>
+                        <div className="text-sm text-[#1F3B47] mt-1">{opt.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -303,12 +303,12 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep((s) => s - 1)}
-                    className="inline-flex items-center gap-1.5 text-base font-bold text-[#3A5A66] hover:text-[#052B38] px-4 py-2.5 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-base font-bold text-[#1F3B47] hover:text-[#042530] px-4 py-2.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" /> Back
                   </button>
                 ) : (
-                  <span className="text-sm text-[#547480]">No credit card needed</span>
+                  <span className="text-sm text-[#365663]">No credit card needed</span>
                 )}
 
                 {step < 3 ? (
@@ -320,12 +320,12 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                     }}
                     className="inline-flex items-center gap-2 bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-base px-6 py-3 rounded-xl transition-colors cursor-pointer"
                   >
-                    Continue <ArrowRight className="w-4 h-4 text-[#FF7A59]" />
+                    Continue <ArrowRight className="w-4 h-4 text-[#FF9578]" />
                   </button>
                 ) : (
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-base px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer"
                   >
                     Activate 14-Day Free Trial <Sparkles className="w-4 h-4" />
                   </button>
@@ -351,7 +351,7 @@ const demoTimeline = [
     title: 'Missed Ring Caught',
     subtitle: 'Customer dials from Google Maps while you are on a job',
     icon: PhoneMissed,
-    color: 'text-[#FF6A45]',
+    color: 'text-[#FF8A6B]',
     bubbleSender: 'System · Telnyx CCF',
     bubbleText:
       'Call from (512) 555-0194 went unanswered after 4 rings. Conditional Call Forwarding triggered Servton Ghost Lead Engine.',
@@ -409,7 +409,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
       <div className="relative w-full max-w-2xl rounded-3xl bg-[#073B4C] text-white shadow-2xl border border-white/18 overflow-hidden">
         <div className="px-6 py-5 bg-[#042530] border-b border-white/12 flex items-center justify-between">
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF7A59]">
+            <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF9578]">
               90-Second Interactive Walkthrough
             </div>
             <h3 className="font-display font-extrabold text-xl text-white">
@@ -420,7 +420,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close demo modal"
-            className="p-2 rounded-lg text-[#B8D4DE] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -436,10 +436,10 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 onClick={() => setStep(idx)}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   step === idx
-                    ? 'bg-[#F24E29] text-white border-[#F24E29]'
+                    ? 'bg-[#D93815] text-white border-[#D93815]'
                     : idx < step
                     ? 'bg-white/15 text-white border-white/25'
-                    : 'bg-[#042530]/60 text-[#B8D4DE] border-white/12 hover:bg-white/10'
+                    : 'bg-[#042530]/60 text-[#C8E0E8] border-white/12 hover:bg-white/10'
                 }`}
               >
                 <div className="font-mono text-xs font-bold">{item.time}</div>
@@ -455,18 +455,18 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 <Icon className={`w-6 h-6 ${current.color}`} />
               </div>
               <div>
-                <div className="text-xs font-mono text-[#9EC1CC]">
+                <div className="text-xs font-mono text-[#C8E0E8]">
                   Timestamp {current.time}
                 </div>
                 <h4 className="font-display font-extrabold text-2xl text-white">
                   {current.title}
                 </h4>
-                <p className="text-sm sm:text-base text-[#C6DEE6]">{current.subtitle}</p>
+                <p className="text-sm sm:text-base text-[#D4E8EE]">{current.subtitle}</p>
               </div>
             </div>
 
             <div className="rounded-xl bg-[#073B4C]/90 border border-white/12 p-4 sm:p-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#FF8C70] font-bold mb-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#FFA891] font-bold mb-1.5">
                 {current.bubbleSender}
               </div>
               <p className="text-base text-white leading-relaxed">{current.bubbleText}</p>
@@ -497,7 +497,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
               >
                 Next Event →
               </button>
@@ -508,7 +508,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                   onClose();
                   onStartTrial();
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
               >
                 Set This Up for My Business <ArrowRight className="w-4 h-4" />
               </button>
@@ -542,14 +542,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/85 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl bg-white text-[#052B38] shadow-2xl border border-[#D4E3E8] overflow-hidden">
+      <div className="w-full max-w-md rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden">
         <div className="bg-[#073B4C] text-white px-6 py-5 flex items-center justify-between">
           <ServtonLogo variant="light" size="sm" showDomain />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close login modal"
-            className="p-2 rounded-lg text-[#B8D4DE] hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -558,9 +558,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         <div className="p-6 sm:p-8">
           {sent ? (
             <div className="text-center py-4">
-              <CheckCircle2 className="w-12 h-12 text-[#F24E29] mx-auto mb-3" />
+              <CheckCircle2 className="w-12 h-12 text-[#B82D0E] mx-auto mb-3" />
               <h3 className="font-display font-extrabold text-2xl mb-2">Magic sign-in link sent</h3>
-              <p className="text-base text-[#3A5A66] mb-6">
+              <p className="text-base text-[#1F3B47] mb-6">
                 Check <strong>{email}</strong> for your secure Servton workspace login link.
               </p>
               <button
@@ -581,12 +581,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             >
               <div>
                 <h3 className="font-display font-extrabold text-2xl mb-1">Sign in to Servton</h3>
-                <p className="text-sm text-[#4C6D79]">
+                <p className="text-sm text-[#365663]">
                   Enter your workspace email to receive a passwordless sign-in link.
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#173A46] mb-1.5">
+                <label className="block text-sm font-bold text-[#14303B] mb-1.5">
                   Work Email
                 </label>
                 <input
@@ -595,16 +595,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="owner@yourbusiness.com"
-                  className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#F24E29] px-4 py-3.5 text-base outline-none"
+                  className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-base transition-colors cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base transition-colors cursor-pointer"
               >
                 Send Secure Login Link →
               </button>
-              <div className="text-center text-sm text-[#4C6D79] pt-2">
+              <div className="text-center text-sm text-[#365663] pt-2">
                 New to Servton?{' '}
                 <button
                   type="button"
@@ -612,7 +612,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     onClose();
                     onSwitchToTrial();
                   }}
-                  className="text-[#F24E29] font-bold hover:underline cursor-pointer"
+                  className="text-[#B82D0E] font-bold hover:underline cursor-pointer"
                 >
                   Start your 14-day free trial
                 </button>
@@ -663,23 +663,23 @@ export const LegalModal: React.FC<LegalModalProps> = ({ doc, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/85 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-3xl bg-white text-[#052B38] shadow-2xl border border-[#D4E3E8] overflow-hidden">
+      <div className="w-full max-w-lg rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden">
         <div className="px-6 py-5 bg-[#073B4C] text-white flex items-center justify-between">
           <h3 className="font-display font-bold text-xl">{content.title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close legal modal"
-            className="p-2 rounded-lg text-[#B8D4DE] hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-6 space-y-4 text-base text-[#3A5A66] leading-relaxed">
+        <div className="p-6 space-y-4 text-base text-[#1F3B47] leading-relaxed">
           {content.body.map((para) => (
             <p key={para}>{para}</p>
           ))}
-          <div className="pt-4 border-t border-slate-100 flex justify-between items-center text-sm text-[#547480]">
+          <div className="pt-4 border-t border-slate-100 flex justify-between items-center text-sm text-[#365663]">
             <span>Contact: legal@servton.com</span>
             <button
               type="button"

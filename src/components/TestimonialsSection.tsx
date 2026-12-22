@@ -10,13 +10,13 @@ export const TestimonialsSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF9B82] bg-[#F24E29]/15 border border-[#F24E29]/40 px-4 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFB8A5] bg-[#F24E29]/15 border border-[#F24E29]/40 px-4 py-1.5 rounded-full mb-4">
             Results From the Field
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
             Real owners who stopped losing jobs to voicemail.
           </h2>
-          <p className="text-lg sm:text-xl text-[#D6E7ED] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#EAF4F7] leading-relaxed">
             From solo tradespeople to busy multi-chair salons, Servton turns missed calls into
             booked, paid customers within 48 hours of going live.
           </p>
@@ -58,11 +58,11 @@ export const TestimonialsSection: React.FC = () => {
                   </div>
                   <div>
                     <div className="font-bold text-base text-white">{t.name}</div>
-                    <div className="text-sm text-[#B8D4DE]">{t.role}</div>
+                    <div className="text-sm text-[#C8E0E8]">{t.role}</div>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#F24E29]/18 border border-[#F24E29]/40 px-4 py-3 flex items-center justify-center gap-2 text-sm font-bold text-[#FFA58E]">
+                <div className="rounded-xl bg-[#F24E29]/18 border border-[#F24E29]/40 px-4 py-3 flex items-center justify-center gap-2 text-sm font-bold text-[#FFC2B3]">
                   <TrendingUp className="w-4 h-4 shrink-0" />
                   {t.metric}
                 </div>

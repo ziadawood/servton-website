@@ -17,14 +17,14 @@ export const CTASection: React.FC<CTASectionProps> = ({
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-[#1794B8]/22 blur-[110px] rounded-full" />
 
         <div className="relative z-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFB19D] bg-[#F24E29]/20 border border-[#F24E29]/45 px-4 py-1.5 rounded-full mb-5">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFC8BA] bg-[#F24E29]/20 border border-[#F24E29]/45 px-4 py-1.5 rounded-full mb-5">
             Live in under 10 minutes
           </div>
 
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-tight mb-5">
             Turn every missed ring into backend revenue.
           </h2>
-          <p className="text-lg sm:text-xl text-[#DCEAF0] mb-9 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#EAF4F7] mb-9 max-w-2xl mx-auto leading-relaxed">
             Catch your next missed call with Servton — 14 days free, zero credit card required,
             and zero changes to your phone number.
           </p>
@@ -33,7 +33,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenTrial()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-xl shadow-xl shadow-[#F24E29]/30 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-xl shadow-xl shadow-[#F24E29]/30 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               Start Your 14-Day Free Trial
               <ArrowRight className="w-5 h-5" />
@@ -43,14 +43,14 @@ export const CTASection: React.FC<CTASectionProps> = ({
               onClick={onOpenDemo}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/12 hover:bg-white/18 border border-white/25 text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl transition-all cursor-pointer"
             >
-              <Play className="w-4 h-4 fill-current text-[#FF7A59]" />
+              <Play className="w-4 h-4 fill-current text-[#FF9578]" />
               Run Live Call Simulation
             </button>
           </div>
 
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[#C6DEE6]">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[#D4E8EE]">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#FF7A59]" />
+              <ShieldCheck className="w-4 h-4 text-[#FF9578]" />
               No setup fees
             </span>
             <span>•</span>

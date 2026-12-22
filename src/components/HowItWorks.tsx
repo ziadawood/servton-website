@@ -12,10 +12,10 @@ export const HowItWorks: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
             End-to-End Call-to-Revenue Loop
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
             From missed call ring to paid invoice &amp; 5-star review — automatically.
           </h2>
-          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
             No extra phone numbers. No manual data entry. Servton runs quietly in the background
             while you focus on the job in front of you.
           </p>
@@ -36,7 +36,7 @@ export const HowItWorks: React.FC = () => {
               className="relative bg-[#F4F8F9] rounded-2xl border border-[#D4E3E8] p-6 flex flex-col hover:border-[#F24E29]/60 hover:bg-white hover:shadow-lg transition-all"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-[#073B4C] text-[#FF6A45] font-mono font-extrabold text-lg flex items-center justify-center shadow-md relative z-10">
+                <div className="w-12 h-12 rounded-xl bg-[#073B4C] text-[#FF8A6B] font-mono font-extrabold text-lg flex items-center justify-center shadow-md relative z-10">
                   {step.step}
                 </div>
                 {i < howItWorksSteps.length - 1 && (
@@ -44,10 +44,10 @@ export const HowItWorks: React.FC = () => {
                 )}
               </div>
 
-              <h3 className="font-display font-bold text-xl text-[#052B38] mb-2.5">
+              <h3 className="font-display font-bold text-xl text-[#042530] mb-2.5">
                 {step.title}
               </h3>
-              <p className="text-[15px] text-[#3A5A66] leading-relaxed mb-5 flex-1">
+              <p className="text-[15px] text-[#1F3B47] leading-relaxed mb-5 flex-1">
                 {step.description}
               </p>
 
@@ -66,14 +66,14 @@ export const HowItWorks: React.FC = () => {
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#FF7A59] mb-2">
+              <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#FF9578] mb-2">
                 Right-Channel Messaging Architecture
               </div>
               <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
                 The right message, on the right rail, every time.
               </h3>
             </div>
-            <p className="text-base text-[#C6DEE6] max-w-md leading-relaxed">
+            <p className="text-base text-[#D4E8EE] max-w-md leading-relaxed">
               We route each touchpoint over the channel customers trust most — eliminating spam
               flags, avoiding SMS payment hesitation, and cutting messaging waste.
             </p>
@@ -98,15 +98,15 @@ export const HowItWorks: React.FC = () => {
                     {rail.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-[15px] text-[#DCEAF0] leading-snug"
+                        className="flex items-start gap-2.5 text-[15px] text-[#EAF4F7] leading-snug"
                       >
-                        <Check className="w-5 h-5 text-[#FF6A45] shrink-0 mt-0.5" />
+                        <Check className="w-5 h-5 text-[#FF8A6B] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="pt-4 border-t border-white/12 text-sm text-[#A5C6D1] italic">
+                <div className="pt-4 border-t border-white/12 text-sm text-[#C8E0E8] italic">
                   {rail.rule}
                 </div>
               </div>

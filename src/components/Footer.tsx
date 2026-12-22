@@ -16,20 +16,20 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenTrial,
 }) => {
   return (
-    <footer className="bg-[#042530] text-[#D6E7ED] pt-16 pb-10 border-t border-white/12">
+    <footer className="bg-[#042530] text-[#EAF4F7] pt-16 pb-10 border-t border-white/12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/12">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <ServtonLogo variant="light" size="md" showDomain />
-            <p className="text-base text-[#B8D4DE] leading-relaxed max-w-sm">
+            <p className="text-base text-[#C8E0E8] leading-relaxed max-w-sm">
               From call ring to backend revenue. The Revenue Automation OS for US small service
               businesses — instant AI missed-call recovery, visual CRM, and zero-markup payments.
             </p>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#B8D4DE]">
+            <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#C8E0E8]">
               <a
                 href="mailto:hello@servton.com"
-                className="inline-flex items-center gap-2 hover:text-[#FF7A59] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 hello@servton.com
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href="https://servton.com"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#FF7A59] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
               >
                 <Globe className="w-4 h-4" />
                 servton.com
@@ -53,27 +53,27 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#how-it-works" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#how-it-works" className="hover:text-[#FF9578] transition-colors">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#platform" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#platform" className="hover:text-[#FF9578] transition-colors">
                   Servton OS GUI
                 </a>
               </li>
               <li>
-                <a href="#roi" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#roi" className="hover:text-[#FF9578] transition-colors">
                   ROI Calculator
                 </a>
               </li>
               <li>
-                <a href="#compare" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#compare" className="hover:text-[#FF9578] transition-colors">
                   Compare Plans
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#pricing" className="hover:text-[#FF9578] transition-colors">
                   Pricing
                 </a>
               </li>
@@ -81,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenDemo}
-                  className="hover:text-[#FF7A59] transition-colors cursor-pointer"
+                  className="hover:text-[#FF9578] transition-colors cursor-pointer"
                 >
                   Interactive Demo
                 </button>
@@ -96,27 +96,27 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Plumbing &amp; Drain
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   HVAC &amp; Mechanical
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Electrical Contractors
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Roofing &amp; Exteriors
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Auto Repair &amp; Detailing
                 </a>
               </li>
@@ -130,22 +130,22 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Hair Salons &amp; Barbers
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Med Spas &amp; Aesthetics
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Pet Grooming
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF7A59] transition-colors">
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Clinics &amp; Wellness
                 </a>
               </li>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenTrial()}
-                  className="text-[#FF7A59] font-bold hover:underline cursor-pointer"
+                  className="text-[#FF9578] font-bold hover:underline cursor-pointer"
                 >
                   Start 14-day trial →
                 </button>
@@ -163,7 +163,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#95B8C4]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#C8E0E8]">
           <div>© {new Date().getFullYear()} Servton Inc. (servton.com). All rights reserved.</div>
           <div className="flex flex-wrap items-center gap-6">
             <button

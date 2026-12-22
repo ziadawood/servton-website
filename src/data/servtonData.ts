@@ -295,7 +295,7 @@ export const howItWorksSteps = [
     step: '01',
     title: 'Missed Call Intercepted',
     rail: 'Telnyx CCF · Keep Your Number',
-    railColor: 'bg-[#F24E29]/12 text-[#C93B1B] border-[#F24E29]/30',
+    railColor: 'bg-[#FFF1ED] text-[#B82D0E] border-[#F24E29]/30',
     description:
       'When you cannot answer, Conditional Call Forwarding triggers Servton automatically — zero number porting and zero changes to your mobile.',
   },
@@ -337,8 +337,8 @@ export const messagingRails = [
   {
     id: 'rcs',
     badge: 'RCS / SMS',
-    badgeClass: 'bg-[#F24E29] text-white',
-    accentBorder: 'border-[#F24E29]/40',
+    badgeClass: 'bg-[#D93815] text-white',
+    accentBorder: 'border-[#FF8A6B]/40',
     title: 'Instant Action & Push Rail',
     rule: 'Used for time-critical missed calls, quotes & reviews',
     items: [
@@ -351,7 +351,7 @@ export const messagingRails = [
   {
     id: 'whatsapp',
     badge: 'WhatsApp Business',
-    badgeClass: 'bg-[#16A34A] text-white',
+    badgeClass: 'bg-[#15803D] text-white',
     accentBorder: 'border-emerald-400/35',
     title: 'Conversational AI Booking Rail',
     rule: 'Pull-only — customer starts from Google or your website',
@@ -466,7 +466,7 @@ export const testimonials = [
     name: 'Mike Kowalski',
     role: "Owner, Mike's Plumbing · Austin, TX",
     metric: '$1,100 recovered in month 1',
-    accent: 'bg-[#F24E29] text-white',
+    accent: 'bg-[#D93815] text-white',
   },
   {
     track: 'Appointments',

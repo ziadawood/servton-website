@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={link.href}
               href={link.href}
-              className="text-[15px] font-semibold text-[#D6E6EB] hover:text-white transition-colors"
+              className="text-[15px] font-semibold text-[#EAF4F7] hover:text-white transition-colors"
             >
               {link.label}
             </a>
@@ -61,20 +61,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden md:flex items-center gap-3">
           <button
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF7A59] hover:text-[#FF957B] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF9578] hover:text-[#FF957B] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current" />
             Live Demo
           </button>
           <button
             onClick={onOpenLogin}
-            className="text-[15px] font-semibold text-[#D6E6EB] hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            className="text-[15px] font-semibold text-[#EAF4F7] hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
           >
             Log in
           </button>
           <button
             onClick={() => onOpenTrial()}
-            className="inline-flex items-center gap-1.5 bg-[#F24E29] hover:bg-[#FF623D] text-white font-bold text-[15px] px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#F24E29]/30 hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-bold text-[15px] px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#F24E29]/30 hover:-translate-y-0.5 cursor-pointer"
           >
             Start Free Trial
             <ArrowRight className="w-4 h-4" />
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-lg font-semibold text-white hover:text-[#FF7A59] py-2.5 border-b border-white/8"
+                className="text-lg font-semibold text-white hover:text-[#FF9578] py-2.5 border-b border-white/8"
               >
                 {link.label}
               </a>
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenDemo();
               }}
-              className="w-full py-3.5 rounded-xl border border-[#F24E29]/45 bg-[#F24E29]/15 text-[#FF8C70] font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-xl border border-[#F24E29]/45 bg-[#F24E29]/15 text-[#FFA891] font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               Try 90-Second Live Demo
@@ -131,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenTrial();
               }}
-              className="w-full py-3.5 rounded-xl bg-[#F24E29] text-white font-extrabold text-base cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-[#D93815] text-white font-extrabold text-base cursor-pointer"
             >
               Start 14-Day Free Trial →
             </button>

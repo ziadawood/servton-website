@@ -10,13 +10,13 @@ export const ProblemSection: React.FC = () => {
     <section className="py-22 lg:py-28 bg-[#F4F8F9] border-y border-[#D9E6EA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#C93B1B] bg-[#F24E29]/10 border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#B82D0E] bg-[#FFF1ED] border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
             The Invisible Revenue Leak
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
             You&apos;re losing jobs while you&apos;re doing jobs.
           </h2>
-          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
             Every unanswered ring is a ready-to-buy customer who immediately dials the next result
             on Google. Here is what voicemail and slow follow-ups actually cost your business.
           </p>
@@ -36,21 +36,21 @@ export const ProblemSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#F24E29]/12 text-[#F24E29] flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-[#FFF1ED] text-[#B82D0E] flex items-center justify-center">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#3A5A66] bg-[#EDF4F6] px-3 py-1 rounded-full">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1F3B47] bg-[#EDF4F6] px-3 py-1 rounded-full">
                       {card.tag}
                     </span>
                   </div>
 
-                  <div className="font-mono font-extrabold text-4xl sm:text-[42px] text-[#052B38] mb-2">
+                  <div className="font-mono font-extrabold text-4xl sm:text-[42px] text-[#042530] mb-2">
                     {card.stat}
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[#052B38] mb-3">
+                  <h3 className="font-display font-bold text-xl text-[#042530] mb-3">
                     {card.title}
                   </h3>
-                  <p className="text-base text-[#3A5A66] leading-relaxed mb-6">{card.body}</p>
+                  <p className="text-base text-[#1F3B47] leading-relaxed mb-6">{card.body}</p>
                 </div>
 
                 {/* Data bar */}

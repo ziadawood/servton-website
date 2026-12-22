@@ -12,10 +12,10 @@ export const FAQSection: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
             Common Questions
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-3">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-3">
             Everything you need to know before starting.
           </h2>
-          <p className="text-lg text-[#3A5A66]">
+          <p className="text-lg text-[#1F3B47]">
             Plain-English answers — no fine print, no hidden fees.
           </p>
         </div>
@@ -38,17 +38,17 @@ export const FAQSection: React.FC = () => {
                   aria-expanded={isOpen}
                   className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span className="font-display font-bold text-lg sm:text-xl text-[#052B38]">
+                  <span className="font-display font-bold text-lg sm:text-xl text-[#042530]">
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#4C6D79] shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#F24E29]' : ''
+                    className={`w-5 h-5 text-[#365663] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#B82D0E]' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-6 text-base sm:text-[17px] text-[#3A5A66] leading-relaxed">
+                  <div className="px-6 pb-6 text-base sm:text-[17px] text-[#1F3B47] leading-relaxed">
                     {item.a}
                   </div>
                 )}

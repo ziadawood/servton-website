@@ -14,13 +14,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-10">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#C93B1B] bg-[#F24E29]/10 border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#B82D0E] bg-[#FFF1ED] border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
             Simple, Honest Pricing
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
             One clear price. Zero hidden cuts.
           </h2>
-          <p className="text-lg sm:text-xl text-[#3A5A66] mb-8 leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#1F3B47] mb-8 leading-relaxed">
             14-day free trial on every plan. No credit card required. No setup fees. Stripe&apos;s
             standard fees pass through at cost — zero markup from Servton.
           </p>
@@ -31,7 +31,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
               type="button"
               onClick={() => setAnnual(false)}
               className={`px-6 py-3 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
-                !annual ? 'bg-[#073B4C] text-white shadow' : 'text-[#3A5A66] hover:text-[#052B38]'
+                !annual ? 'bg-[#073B4C] text-white shadow' : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
               Monthly
@@ -40,11 +40,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
               type="button"
               onClick={() => setAnnual(true)}
               className={`px-6 py-3 rounded-xl text-sm sm:text-base font-bold transition-all inline-flex items-center gap-2 cursor-pointer ${
-                annual ? 'bg-[#073B4C] text-white shadow' : 'text-[#3A5A66] hover:text-[#052B38]'
+                annual ? 'bg-[#073B4C] text-white shadow' : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
               Annual
-              <span className="text-xs font-extrabold bg-[#F24E29] text-white px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-extrabold bg-[#D93815] text-white px-2.5 py-0.5 rounded-full">
                 Save 20%
               </span>
             </button>
@@ -62,12 +62,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                 key={plan.id}
                 className={`relative rounded-3xl p-7 sm:p-9 flex flex-col justify-between transition-all ${
                   isPro
-                    ? 'bg-gradient-to-br from-[#042530] to-[#073B4C] text-white border-2 border-[#F24E29] shadow-2xl shadow-[#073B4C]/25'
-                    : 'bg-white text-[#052B38] border border-[#D4E3E8] shadow-lg shadow-[#073B4C]/10'
+                    ? 'bg-gradient-to-br from-[#042530] to-[#073B4C] text-white border-2 border-[#D93815] shadow-2xl shadow-[#073B4C]/25'
+                    : 'bg-white text-[#042530] border border-[#D4E3E8] shadow-lg shadow-[#073B4C]/10'
                 }`}
               >
                 {plan.badge && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#F24E29] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-1.5 rounded-full shadow-md">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#D93815] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-1.5 rounded-full shadow-md">
                     {plan.badge}
                   </div>
                 )}
@@ -76,7 +76,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                   <div className="flex items-center justify-between mb-4">
                     <span
                       className={`text-sm font-extrabold uppercase tracking-widest ${
-                        isPro ? 'text-[#FF7A59]' : 'text-[#073B4C]'
+                        isPro ? 'text-[#FF9578]' : 'text-[#073B4C]'
                       }`}
                     >
                       {plan.name} Plan
@@ -84,8 +84,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                     <span
                       className={`text-xs sm:text-sm font-semibold px-3 py-1 rounded-full ${
                         isPro
-                          ? 'bg-white/12 text-[#DCEAF0]'
-                          : 'bg-[#EBF2F4] text-[#31525E]'
+                          ? 'bg-white/12 text-[#EAF4F7]'
+                          : 'bg-[#EBF2F4] text-[#1F3B47]'
                       }`}
                     >
                       14-day free trial
@@ -98,13 +98,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                     </span>
                     <span
                       className={`text-lg font-semibold ${
-                        isPro ? 'text-[#B8D4DE]' : 'text-[#4C6D79]'
+                        isPro ? 'text-[#C8E0E8]' : 'text-[#365663]'
                       }`}
                     >
                       /month
                     </span>
                     {annual && (
-                      <span className="ml-2 text-sm font-mono line-through text-slate-400">
+                      <span
+                        className={`ml-2 text-sm font-mono line-through ${
+                          isPro ? 'text-[#C8E0E8]' : 'text-[#526E7A]'
+                        }`}
+                      >
                         ${plan.monthlyPrice}/mo
                       </span>
                     )}
@@ -112,7 +116,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
 
                   <p
                     className={`text-base leading-relaxed mb-7 ${
-                      isPro ? 'text-[#DCEAF0]' : 'text-[#3A5A66]'
+                      isPro ? 'text-[#EAF4F7]' : 'text-[#1F3B47]'
                     }`}
                   >
                     {plan.tagline}
@@ -123,7 +127,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                     onClick={() => onOpenTrial(plan.id)}
                     className={`w-full py-4 px-5 rounded-xl font-extrabold text-base inline-flex items-center justify-center gap-2 transition-all mb-8 cursor-pointer ${
                       isPro
-                        ? 'bg-[#F24E29] hover:bg-[#FF623D] text-white shadow-lg shadow-[#F24E29]/30'
+                        ? 'bg-[#D93815] hover:bg-[#BD2E0E] text-white shadow-lg shadow-[#F24E29]/30'
                         : 'bg-[#073B4C] hover:bg-[#0B4F66] text-white'
                     }`}
                   >
@@ -138,14 +142,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                           <div
                             className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-1 ${
                               isPro
-                                ? 'bg-[#F24E29]/25 text-[#FF7A59]'
-                                : 'bg-[#F24E29]/12 text-[#F24E29]'
+                                ? 'bg-[#F24E29]/25 text-[#FF9578]'
+                                : 'bg-[#FFF1ED] text-[#B82D0E]'
                             }`}
                           >
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           </div>
                         ) : (
-                          <div className="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 mt-1">
+                          <div className="w-5 h-5 rounded-full bg-slate-100 text-[#526E7A] flex items-center justify-center shrink-0 mt-1">
                             <Lock className="w-3 h-3" />
                           </div>
                         )}
@@ -154,8 +158,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                             feat.included
                               ? isPro
                                 ? 'text-white'
-                                : 'text-[#173A46] font-medium'
-                              : 'text-slate-400'
+                                : 'text-[#14303B] font-medium'
+                              : 'text-[#526E7A]'
                           }`}
                         >
                           {feat.label}
@@ -173,8 +177,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                 <div
                   className={`mt-8 pt-5 border-t text-xs sm:text-sm text-center ${
                     isPro
-                      ? 'border-white/15 text-[#B8D4DE]'
-                      : 'border-[#E6EFF2] text-[#4C6D79]'
+                      ? 'border-white/15 text-[#C8E0E8]'
+                      : 'border-[#E6EFF2] text-[#365663]'
                   }`}
                 >
                   Stripe pass-through: 2.9% + $0.30 cards · 0.8% ACH (max $5) · Zero Servton markup
@@ -187,33 +191,33 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
         {/* Optional Website + Local SEO Add-on Banner */}
         <div className="max-w-5xl mx-auto rounded-2xl bg-white border border-[#D4E3E8] p-7 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="w-13 h-13 rounded-2xl bg-[#073B4C] text-[#FF7A59] flex items-center justify-center shrink-0">
+            <div className="w-13 h-13 rounded-2xl bg-[#073B4C] text-[#FF9578] flex items-center justify-center shrink-0">
               <Globe className="w-6 h-6" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#C93B1B] uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#B82D0E] uppercase tracking-wider mb-1">
                 Optional Add-On · Done-For-You Presence
               </div>
-              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#052B38]">
+              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#042530]">
                 Mobile-First Website + Local &quot;Near Me&quot; SEO Engine
               </h3>
-              <p className="text-base text-[#3A5A66] mt-1.5 max-w-2xl leading-relaxed">
+              <p className="text-base text-[#1F3B47] mt-1.5 max-w-2xl leading-relaxed">
                 Includes live Google reviews, services &amp; FAQ pages, click-to-call tracking, AI
                 chat widget, custom domain SSL, and structured local SEO markup.
               </p>
             </div>
           </div>
           <div className="shrink-0 text-left md:text-right">
-            <div className="font-mono font-extrabold text-3xl text-[#052B38]">
+            <div className="font-mono font-extrabold text-3xl text-[#042530]">
               $149{' '}
-              <span className="text-sm font-sans font-semibold text-[#4C6D79]">one-time</span>
+              <span className="text-sm font-sans font-semibold text-[#365663]">one-time</span>
             </div>
-            <div className="text-sm font-bold text-[#F24E29]">+ $5/mo managed hosting</div>
+            <div className="text-sm font-bold text-[#B82D0E]">+ $5/mo managed hosting</div>
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-[#3A5A66] font-medium">
-          <ShieldCheck className="w-5 h-5 text-[#F24E29]" />
+        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-[#1F3B47] font-medium">
+          <ShieldCheck className="w-5 h-5 text-[#B82D0E]" />
           Cancel anytime in two clicks · Month-to-month · No setup fees
         </div>
       </div>

@@ -65,15 +65,18 @@ export const ServtonLogo: React.FC<ServtonLogoProps> = ({
       <div className="flex flex-col leading-none">
         <span
           className={`font-display font-extrabold tracking-tight ${textSizes[size]} ${
-            variant === 'light' ? 'text-white' : 'text-[#052B38]'
+            variant === 'light' ? 'text-white' : 'text-[#042530]'
           }`}
         >
-          Serv<span className="text-[#F24E29]">ton</span>
+          Serv
+          <span className={variant === 'light' ? 'text-[#FF8A6B]' : 'text-[#B82D0E]'}>
+            ton
+          </span>
         </span>
         {showDomain && (
           <span
             className={`text-xs font-mono tracking-wider uppercase mt-1 ${
-              variant === 'light' ? 'text-[#9BC1CC]' : 'text-slate-500'
+              variant === 'light' ? 'text-[#C4DEE6]' : 'text-[#365663]'
             }`}
           >
             servton.com

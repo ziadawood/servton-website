@@ -64,10 +64,10 @@ export const TrustSection: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
             Built-In Credibility &amp; Zero Friction
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
             Win customer trust before you even say hello.
           </h2>
-          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
             Every first message Servton sends automatically attaches your branded Trust Profile
             Card — plus ironclad guarantees designed for busy owners.
           </p>
@@ -78,13 +78,13 @@ export const TrustSection: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 text-sm font-bold text-[#073B4C] bg-white border border-[#D4E3E8] px-3.5 py-1.5 rounded-full mb-4 shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-[#F24E29]" />
+                <ShieldCheck className="w-4 h-4 text-[#B82D0E]" />
                 Auto-attached to every missed-call reply
               </div>
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#052B38] mb-4">
+              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#042530] mb-4">
                 Your Trust Profile Card closes jobs 30% faster.
               </h3>
-              <p className="text-[#3A5A66] text-base sm:text-lg leading-relaxed mb-6">
+              <p className="text-[#1F3B47] text-base sm:text-lg leading-relaxed mb-6">
                 Homeowners hesitate to hire strangers from a random text message. Servton
                 immediately displays your license number, insurance carrier, years in business, live
                 Google rating, and proof-of-work gallery — turning a missed call into an instant
@@ -93,7 +93,7 @@ export const TrustSection: React.FC = () => {
 
               {/* Switcher */}
               <div className="mb-6">
-                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#4C6D79] mb-3">
+                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#365663] mb-3">
                   Preview Trust Card by trade:
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -104,8 +104,8 @@ export const TrustSection: React.FC = () => {
                       onClick={() => setExampleIdx(idx)}
                       className={`px-5 py-2.5 rounded-xl text-sm font-bold border transition-all cursor-pointer ${
                         exampleIdx === idx
-                          ? 'bg-[#F24E29] text-white border-[#F24E29] shadow-sm'
-                          : 'bg-white text-[#284955] border-[#CBDCE2] hover:border-[#073B4C]'
+                          ? 'bg-[#D93815] text-white border-[#D93815] shadow-sm'
+                          : 'bg-white text-[#1F3B47] border-[#CBDCE2] hover:border-[#073B4C]'
                       }`}
                     >
                       {ex.label}
@@ -114,7 +114,7 @@ export const TrustSection: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-sm text-[#4C6D79] italic">
+              <p className="text-sm text-[#365663] italic">
                 Compliance-first design: self-attested credentials are transparently labeled{' '}
                 <strong>&quot;As stated by the business owner&quot;</strong> — never misrepresented
                 as third-party verified.
@@ -131,21 +131,21 @@ export const TrustSection: React.FC = () => {
                 className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-[#073B4C]/12 border border-[#D4E3E8]"
               >
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-16 h-16 rounded-2xl bg-[#073B4C] text-[#FF6A45] font-display font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-[#073B4C] text-[#FF8A6B] font-display font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
                     {card.initials}
                   </div>
                   <div>
-                    <div className="font-display font-extrabold text-xl text-[#052B38]">
+                    <div className="font-display font-extrabold text-xl text-[#042530]">
                       {card.business}
                     </div>
-                    <div className="flex items-center gap-1.5 text-sm sm:text-base text-[#3A5A66]">
+                    <div className="flex items-center gap-1.5 text-sm sm:text-base text-[#1F3B47]">
                       <span className="flex text-amber-400">
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} className="w-4 h-4 fill-amber-400" />
                         ))}
                       </span>
-                      <span className="font-bold text-[#052B38]">{card.rating}</span>
-                      <span className="text-sm text-[#547480]">({card.reviews} Reviews)</span>
+                      <span className="font-bold text-[#042530]">{card.rating}</span>
+                      <span className="text-sm text-[#365663]">({card.reviews} Reviews)</span>
                     </div>
                   </div>
                 </div>
@@ -153,13 +153,13 @@ export const TrustSection: React.FC = () => {
                 {/* Credential Badges */}
                 <div className="flex flex-wrap gap-2 mb-5">
                   <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-[#E8F2F5] text-[#073B4C] border border-[#C7DFE6] px-3 py-1.5 rounded-full">
-                    <ShieldCheck className="w-4 h-4 text-[#F24E29]" />
+                    <ShieldCheck className="w-4 h-4 text-[#B82D0E]" />
                     {card.license}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-[#F24E29]/10 text-[#C93B1B] border border-[#F24E29]/25 px-3 py-1.5 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-[#FFF1ED] text-[#B82D0E] border border-[#F24E29]/25 px-3 py-1.5 rounded-full">
                     {card.insurance}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-amber-50 text-[#7A4100] border border-amber-200 px-3 py-1.5 rounded-full">
                     {card.years}
                   </span>
                 </div>
@@ -174,7 +174,7 @@ export const TrustSection: React.FC = () => {
                         className="aspect-square rounded-2xl bg-gradient-to-br from-[#F4F8F9] to-[#E3EEF1] border border-[#D4E3E8] flex flex-col items-center justify-center p-2 text-center"
                       >
                         <Icon className="w-7 h-7 text-[#073B4C] mb-1.5" />
-                        <span className="text-xs font-bold text-[#284955] leading-tight">
+                        <span className="text-xs font-bold text-[#1F3B47] leading-tight">
                           {photoLabel}
                         </span>
                       </div>
@@ -182,7 +182,7 @@ export const TrustSection: React.FC = () => {
                   })}
                 </div>
 
-                <div className="text-center text-xs text-[#547480] italic pt-3 border-t border-slate-100">
+                <div className="text-center text-xs text-[#365663] italic pt-3 border-t border-slate-100">
                   As stated by the business owner · Hosted on servton.com
                 </div>
               </motion.div>
@@ -229,22 +229,22 @@ export const TrustSection: React.FC = () => {
                 className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between border ${
                   item.dark
                     ? 'bg-[#073B4C] text-white border-[#073B4C]'
-                    : 'bg-[#F4F8F9] text-[#052B38] border-[#D4E3E8]'
+                    : 'bg-[#F4F8F9] text-[#042530] border-[#D4E3E8]'
                 }`}
               >
                 <div>
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${
                       item.dark
-                        ? 'bg-[#F24E29]/20 text-[#FF7A59]'
-                        : 'bg-[#073B4C] text-[#FF7A59]'
+                        ? 'bg-[#F24E29]/20 text-[#FF9578]'
+                        : 'bg-[#073B4C] text-[#FF9578]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
                   <div
                     className={`font-mono font-extrabold text-2xl sm:text-3xl mb-1.5 ${
-                      item.dark ? 'text-[#FF7A59]' : 'text-[#052B38]'
+                      item.dark ? 'text-[#FF9578]' : 'text-[#042530]'
                     }`}
                   >
                     {item.stat}
@@ -252,7 +252,7 @@ export const TrustSection: React.FC = () => {
                   <h4 className="font-display font-bold text-lg mb-2">{item.title}</h4>
                   <p
                     className={`text-[15px] leading-relaxed ${
-                      item.dark ? 'text-[#DCEAF0]' : 'text-[#3A5A66]'
+                      item.dark ? 'text-[#EAF4F7]' : 'text-[#1F3B47]'
                     }`}
                   >
                     {item.body}
