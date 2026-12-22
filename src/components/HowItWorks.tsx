@@ -61,8 +61,7 @@ export const HowItWorks: React.FC = () => {
         </div>
 
         {/* Smart 3-Rail Messaging Architecture */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#042530] via-[#073B4C] to-[#052B38] text-white p-7 sm:p-10 lg:p-12 relative overflow-hidden">
-          <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[#F24E29]/15 blur-[100px] rounded-full" />
+        <div className="rounded-3xl bg-[#04232E] text-white p-7 sm:p-10 lg:p-12 relative overflow-hidden">
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
             <div>

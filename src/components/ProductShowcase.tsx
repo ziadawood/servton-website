@@ -105,14 +105,13 @@ export const ProductShowcase: React.FC = () => {
   return (
     <section
       id="platform"
-      className="py-22 lg:py-28 bg-gradient-to-br from-[#042530] via-[#073B4C] to-[#042530] text-white relative overflow-hidden grid-pattern-dark"
+      className="py-22 lg:py-28 bg-[#04232E] text-white relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[520px] rounded-full bg-[#F24E29]/12 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFB8A5] bg-[#F24E29]/15 border border-[#F24E29]/40 px-4 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-white bg-[#D93815] px-4 py-1.5 rounded-full mb-4 shadow-sm">
             Interactive Servton OS GUI
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
@@ -171,8 +170,8 @@ export const ProductShowcase: React.FC = () => {
               </span>
             </div>
             <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-              <span className="inline-flex items-center gap-2 bg-[#F24E29]/18 text-[#FFC2B3] border border-[#F24E29]/40 px-3 py-1 rounded-full font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#D93815] animate-pulse" />
+              <span className="inline-flex items-center gap-2 bg-[#D93815] text-white px-3 py-1 rounded-full font-bold">
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                 Telnyx CCF Active
               </span>
               <span className="hidden sm:inline-flex items-center gap-1.5 bg-white/8 text-[#EAF4F7] border border-white/12 px-3 py-1 rounded-full font-mono">
@@ -230,7 +229,7 @@ export const ProductShowcase: React.FC = () => {
                         key={caller.phone}
                         className={`rounded-xl p-4 border transition-all ${
                           caller.active
-                            ? 'bg-[#F24E29]/14 border-[#F24E29]/55'
+                            ? 'bg-[#0C5066] border-[#FF8A6B]'
                             : 'bg-[#073B4C]/60 border-white/12'
                         }`}
                       >
@@ -239,7 +238,7 @@ export const ProductShowcase: React.FC = () => {
                             <PhoneMissed className="w-4 h-4 text-[#FF8A6B]" />
                             {caller.name}
                           </span>
-                          <span className="text-xs font-mono font-bold text-[#FFC8BA] bg-[#F24E29]/20 px-2.5 py-0.5 rounded-full">
+                          <span className="text-xs font-mono font-bold text-white bg-[#D93815] px-2.5 py-0.5 rounded-full">
                             {caller.time}
                           </span>
                         </div>
@@ -364,8 +363,8 @@ export const ProductShowcase: React.FC = () => {
                           ${totalPipeline.toLocaleString()}
                         </span>
                       </div>
-                      <div className="bg-[#F24E29]/20 border border-[#F24E29]/45 rounded-xl px-4 py-2.5 text-sm">
-                        <span className="text-[#FFD6CB]">Collected: </span>
+                      <div className="bg-[#D93815] rounded-xl px-4 py-2.5 text-sm">
+                        <span className="text-white/90">Collected: </span>
                         <span className="font-mono font-bold text-white">
                           ${paidTotal.toLocaleString()}
                         </span>
@@ -503,7 +502,7 @@ export const ProductShowcase: React.FC = () => {
                   {/* Cancellation Waitlist Auto-Refill Card */}
                   <div className="lg:col-span-5 rounded-2xl bg-[#073B4C] border border-white/15 p-6 flex flex-col justify-between">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FFC2B3] bg-[#F24E29]/20 border border-[#F24E29]/40 px-3 py-1 rounded-full mb-4">
+                      <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white bg-[#D93815] px-3 py-1 rounded-full mb-4">
                         <Calendar className="w-4 h-4" /> Smart Waitlist Engine
                       </div>
                       <h4 className="font-display font-bold text-2xl text-white mb-2.5">
@@ -527,7 +526,7 @@ export const ProductShowcase: React.FC = () => {
                           className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${
                             waitlistFilled
                               ? 'bg-emerald-500/25 text-emerald-200'
-                              : 'bg-[#F24E29]/25 text-[#FFC2B3]'
+                              : 'bg-[#D93815] text-white'
                           }`}
                         >
                           {waitlistFilled ? 'FILLED $225' : 'OPEN SLOT'}
@@ -704,7 +703,7 @@ export const ProductShowcase: React.FC = () => {
                   </div>
 
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FFC2B3] bg-[#F24E29]/20 border border-[#F24E29]/40 px-3.5 py-1.5 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white bg-[#D93815] px-3.5 py-1.5 rounded-full">
                       <Sparkles className="w-4 h-4" /> Optional Add-On · $149 once + $5/mo
                     </div>
                     <h4 className="font-display font-extrabold text-3xl text-white">

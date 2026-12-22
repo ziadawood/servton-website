@@ -1,0 +1,143 @@
+name: Release to servton.com (GoDaddy)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_mode:
+        description: 'Release target mode'
+        required: true
+        default: 'vercel-godaddy-dns'
+        type: choice
+        options:
+          - vercel-godaddy-dns
+          - godaddy-cpanel-ftps
+      release_tag:
+        description: 'Optional release tag (e.g. v1.0.0)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build & Verify Release Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Build production dist/
+        run: npm run build
+
+      - name: Upload release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: servton-release-dist
+          path: dist/
+          retention-days: 14
+
+  release-via-vercel-godaddy-dns:
+    name: Promote to servton.com (Vercel + GoDaddy DNS)
+    needs: build-release
+    if: ${{ inputs.release_mode == 'vercel-godaddy-dns' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Optional — Sync GoDaddy DNS records via GoDaddy API
+        if: ${{ secrets.GODADDY_API_KEY != '' && secrets.GODADDY_API_SECRET != '' }}
+        env:
+          GODADDY_API_KEY: ${{ secrets.GODADDY_API_KEY }}
+          GODADDY_API_SECRET: ${{ secrets.GODADDY_API_SECRET }}
+        run: |
+          echo "Syncing servton.com A and www CNAME records on GoDaddy..."
+          curl --fail-with-body -sS -X PUT \
+            "https://api.godaddy.com/v1/domains/servton.com/records/A/%40" \
+            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '[{"data":"216.198.79.1","ttl":600},{"data":"64.29.17.1","ttl":600}]'
+
+          curl --fail-with-body -sS -X PUT \
+            "https://api.godaddy.com/v1/domains/servton.com/records/CNAME/www" \
+            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '[{"data":"8d99c391c449b36b.vercel-dns-017.com","ttl":600}]'
+
+      - name: Deploy & Alias to servton.com via Vercel CLI
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          npm i -g vercel@latest
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          vercel domains verify servton.com --token="$VERCEL_TOKEN" || true
+
+      - name: Verify live HTTPS on servton.com
+        run: |
+          echo "Checking https://servton-website.vercel.app ..."
+          curl -fsSL -o /dev/null -w "Vercel HTTP %{http_code}\n" https://servton-website.vercel.app
+          echo "Checking https://servton.com ..."
+          if curl -fsSL -o /dev/null -w "servton.com HTTP %{http_code}\n" https://servton.com; then
+            echo "servton.com is LIVE and serving HTTPS!"
+          else
+            echo "::warning::servton.com DNS/SSL is not active yet. Ensure GoDaddy DNS A (@ -> 216.198.79.1, 64.29.17.1) and CNAME (www -> 8d99c391c449b36b.vercel-dns-017.com) are saved."
+          fi
+
+  release-via-godaddy-cpanel-ftps:
+    name: Deploy dist/ Directly to GoDaddy Hosting (FTPS)
+    needs: build-release
+    if: ${{ inputs.release_mode == 'godaddy-cpanel-ftps' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified release bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: servton-release-dist
+          path: dist/
+
+      - name: Validate GoDaddy FTP secrets exist
+        env:
+          FTP_HOST: ${{ secrets.GODADDY_FTP_HOST }}
+          FTP_USER: ${{ secrets.GODADDY_FTP_USER }}
+          FTP_PASS: ${{ secrets.GODADDY_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
+            echo "::error::Missing GoDaddy FTP secrets. Add GODADDY_FTP_HOST, GODADDY_FTP_USER, and GODADDY_FTP_PASSWORD in GitHub Settings -> Secrets -> Actions."
+            exit 1
+          fi
+
+      - name: Deploy dist/ to GoDaddy cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.GODADDY_FTP_HOST }}
+          username: ${{ secrets.GODADDY_FTP_USER }}
+          password: ${{ secrets.GODADDY_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.GODADDY_REMOTE_DIR || '/public_html/' }}
+          dangerous-clean-slate: false
+
+      - name: Verify live HTTPS on servton.com
+        run: |
+          curl -fsSL -o /dev/null -w "servton.com HTTP %{http_code}\n" https://servton.com || true

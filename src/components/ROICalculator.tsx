@@ -195,8 +195,8 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => 
                       ${annualRecovered.toLocaleString()}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#F24E29]/20 border border-[#F24E29]/45 p-4">
-                    <div className="text-xs text-[#FFD6CB] mb-1">ROI vs $45/mo</div>
+                  <div className="rounded-xl bg-[#D93815] p-4">
+                    <div className="text-xs font-semibold text-white/95 mb-1">ROI vs $45/mo</div>
                     <div className="font-mono font-bold text-xl text-white">
                       {roiMultiplier}× return
                     </div>

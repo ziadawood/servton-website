@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenDemo();
               }}
-              className="w-full py-3.5 rounded-xl border border-[#F24E29]/45 bg-[#F24E29]/15 text-[#FFA891] font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-xl border-2 border-[#FF8A6B] bg-[#073B4C] text-white font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
               Try 90-Second Live Demo

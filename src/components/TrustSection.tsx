@@ -236,8 +236,8 @@ export const TrustSection: React.FC = () => {
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${
                       item.dark
-                        ? 'bg-[#F24E29]/20 text-[#FF9578]'
-                        : 'bg-[#073B4C] text-[#FF9578]'
+                        ? 'bg-[#D93815] text-white'
+                        : 'bg-[#073B4C] text-[#FF8A6B]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />

@@ -142,7 +142,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
                           <div
                             className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-1 ${
                               isPro
-                                ? 'bg-[#F24E29]/25 text-[#FF9578]'
+                                ? 'bg-[#D93815] text-white'
                                 : 'bg-[#FFF1ED] text-[#B82D0E]'
                             }`}
                           >

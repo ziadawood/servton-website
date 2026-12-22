@@ -88,7 +88,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
         <div className="p-6 sm:p-8">
           {submitted ? (
             <div className="text-center py-4">
-              <div className="w-16 h-16 rounded-full bg-[#F24E29]/15 text-[#B82D0E] flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-[#FFF1ED] text-[#B82D0E] flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-2">

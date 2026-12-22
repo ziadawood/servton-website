@@ -162,7 +162,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-[#F24E29]/20 border border-[#F24E29]/45 flex items-center justify-center text-[#FF9578]">
+                    <div className="w-11 h-11 rounded-full bg-[#D93815] flex items-center justify-center text-white">
                       {current.track === 'trades' ? (
                         <PhoneMissed className="w-5 h-5" />
                       ) : (
@@ -178,7 +178,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold bg-[#F24E29]/20 text-[#FFC2B3] border border-[#F24E29]/45 px-3 py-1 rounded-full">
+                  <span className="text-xs font-mono font-bold bg-[#D93815] text-white px-3 py-1 rounded-full">
                     Replied in 19s
                   </span>
                 </div>
