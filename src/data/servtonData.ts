@@ -295,7 +295,7 @@ export const howItWorksSteps = [
     step: '01',
     title: 'Missed Call Intercepted',
     rail: 'Telnyx CCF · Keep Your Number',
-    railColor: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+    railColor: 'bg-[#F24E29]/12 text-[#C93B1B] border-[#F24E29]/30',
     description:
       'When you cannot answer, Conditional Call Forwarding triggers Servton automatically — zero number porting and zero changes to your mobile.',
   },
@@ -303,7 +303,7 @@ export const howItWorksSteps = [
     step: '02',
     title: 'AI Replies in < 30 Seconds',
     rail: 'RCS / SMS + Trust Card',
-    railColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+    railColor: 'bg-[#073B4C]/10 text-[#073B4C] border-[#073B4C]/25',
     description:
       'Your AI Dispatcher texts back immediately with your Trust Profile Card, captures job details & photos, and keeps the customer from calling anyone else.',
   },
@@ -311,7 +311,7 @@ export const howItWorksSteps = [
     step: '03',
     title: 'Lead Lands in Visual CRM',
     rail: 'Kanban Pipeline + Unified Inbox',
-    railColor: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    railColor: 'bg-[#0E6A85]/12 text-[#0A5368] border-[#0E6A85]/25',
     description:
       'Every missed call, webform, and WhatsApp chat becomes an organized lead card with priority, job value, and full conversation history — zero typing.',
   },
@@ -319,7 +319,7 @@ export const howItWorksSteps = [
     step: '04',
     title: 'Quote, Book & Get Paid',
     rail: 'Email Invoice + Stripe / PayPal',
-    railColor: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+    railColor: 'bg-amber-500/15 text-amber-800 border-amber-500/35',
     description:
       'Send 1-click estimates via RCS, sync bookings to Google Calendar with Stripe deposits, and send formal email invoices with zero platform fee markup.',
   },
@@ -327,7 +327,7 @@ export const howItWorksSteps = [
     step: '05',
     title: '5-Star Review Collected',
     rail: 'RCS + Google Business Profile',
-    railColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+    railColor: 'bg-[#073B4C]/10 text-[#073B4C] border-[#073B4C]/25',
     description:
       'Once the job is complete, one streamlined message sends the final payment link and Google review request together — compounding your local rank.',
   },
@@ -337,8 +337,8 @@ export const messagingRails = [
   {
     id: 'rcs',
     badge: 'RCS / SMS',
-    badgeClass: 'bg-blue-600 text-white',
-    accentBorder: 'border-blue-500/30',
+    badgeClass: 'bg-[#F24E29] text-white',
+    accentBorder: 'border-[#F24E29]/40',
     title: 'Instant Action & Push Rail',
     rule: 'Used for time-critical missed calls, quotes & reviews',
     items: [
@@ -352,7 +352,7 @@ export const messagingRails = [
     id: 'whatsapp',
     badge: 'WhatsApp Business',
     badgeClass: 'bg-[#16A34A] text-white',
-    accentBorder: 'border-emerald-500/30',
+    accentBorder: 'border-emerald-400/35',
     title: 'Conversational AI Booking Rail',
     rule: 'Pull-only — customer starts from Google or your website',
     items: [
@@ -365,8 +365,8 @@ export const messagingRails = [
   {
     id: 'email',
     badge: 'Email + SMS Nudge',
-    badgeClass: 'bg-amber-500 text-[#071426]',
-    accentBorder: 'border-amber-500/30',
+    badgeClass: 'bg-white text-[#042530]',
+    accentBorder: 'border-white/25',
     title: 'Durable Records & Payment Rail',
     rule: 'Email-primary for high-trust invoices & receipts',
     items: [
@@ -466,7 +466,7 @@ export const testimonials = [
     name: 'Mike Kowalski',
     role: "Owner, Mike's Plumbing · Austin, TX",
     metric: '$1,100 recovered in month 1',
-    accent: 'bg-[#0B1F3A] text-[#00D084]',
+    accent: 'bg-[#F24E29] text-white',
   },
   {
     track: 'Appointments',
@@ -477,7 +477,7 @@ export const testimonials = [
     name: 'Sarah Lin',
     role: 'Founder, Bella Cuts Studio · Denver, CO',
     metric: '+14 WhatsApp bookings in 2 weeks',
-    accent: 'bg-emerald-600 text-white',
+    accent: 'bg-white text-[#073B4C]',
   },
   {
     track: 'Trades',
@@ -488,7 +488,7 @@ export const testimonials = [
     name: 'Tom Ramirez',
     role: 'Owner, TR Master Electrical · Houston, TX',
     metric: '30% faster quote approvals',
-    accent: 'bg-blue-600 text-white',
+    accent: 'bg-[#13637D] text-white',
   },
 ];
 

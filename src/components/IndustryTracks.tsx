@@ -31,17 +31,17 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
   };
 
   return (
-    <section id="industries" className="py-20 lg:py-28 bg-white">
+    <section id="industries" className="py-22 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-100 px-3.5 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#C93B1B] bg-[#F24E29]/10 border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
             Built for how you actually work
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#071426] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
             Two tailored tracks. One Revenue OS.
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
             Unlike generic CRMs that force every business into the same screen, Servton configures
             your pipeline, AI scripts, and booking flow around your exact industry.
           </p>
@@ -49,30 +49,30 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
 
         {/* Track Switcher */}
         <div className="flex justify-center mb-8">
-          <div className="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 gap-1.5 w-full max-w-lg">
+          <div className="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-[#EBF2F4] border border-[#D3E3E8] gap-1.5 w-full max-w-xl">
             <button
               type="button"
               onClick={() => handleTrackSwitch('trades')}
-              className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 activeTrack === 'trades'
-                  ? 'bg-[#071426] text-white shadow-md'
-                  : 'text-slate-600 hover:text-[#071426]'
+                  ? 'bg-[#073B4C] text-white shadow-md'
+                  : 'text-[#31525E] hover:text-[#052B38]'
               }`}
             >
-              <Wrench className="w-4 h-4 text-[#00D084]" />
-              Track A: Trades & Home Services
+              <Wrench className="w-4 h-4 text-[#F24E29]" />
+              Track A: Trades &amp; Field
             </button>
             <button
               type="button"
               onClick={() => handleTrackSwitch('appointments')}
-              className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 activeTrack === 'appointments'
-                  ? 'bg-[#071426] text-white shadow-md'
-                  : 'text-slate-600 hover:text-[#071426]'
+                  ? 'bg-[#073B4C] text-white shadow-md'
+                  : 'text-[#31525E] hover:text-[#052B38]'
               }`}
             >
-              <CalendarHeart className="w-4 h-4 text-[#00D084]" />
-              Track B: Appointments & Salons
+              <CalendarHeart className="w-4 h-4 text-[#F24E29]" />
+              Track B: Appointments
             </button>
           </div>
         </div>
@@ -84,10 +84,10 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               key={ind.id}
               type="button"
               onClick={() => setSelectedIndustryId(ind.id)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-sm sm:text-base font-bold border transition-all cursor-pointer ${
                 current.id === ind.id
-                  ? 'bg-emerald-50 border-emerald-500 text-emerald-900 shadow-sm'
-                  : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-[#071426]'
+                  ? 'bg-[#F24E29] border-[#F24E29] text-white shadow-md shadow-[#F24E29]/25'
+                  : 'bg-white border-[#CBDCE2] text-[#284955] hover:border-[#073B4C] hover:text-[#052B38]'
               }`}
             >
               {ind.name}
@@ -103,61 +103,66 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="grid lg:grid-cols-12 gap-8 items-stretch bg-[#F7F9FC] rounded-3xl border border-slate-200/80 p-6 sm:p-10"
+            className="grid lg:grid-cols-12 gap-8 items-stretch bg-[#F4F8F9] rounded-3xl border border-[#D4E3E8] p-6 sm:p-10"
           >
             {/* Left Info */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-4">
+                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#073B4C] bg-[#DCEBEF] px-3.5 py-1.5 rounded-full mb-4">
                   {current.track === 'trades'
                     ? 'Track A · Dispatch Workflow'
                     : 'Track B · Booking Workflow'}
                 </div>
-                <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#071426] mb-3">
+                <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#052B38] mb-3">
                   Servton for {current.name}
                 </h3>
-                <p className="text-slate-600 text-base sm:text-lg mb-6">{current.tagline}</p>
+                <p className="text-[#3A5A66] text-base sm:text-lg mb-6 leading-relaxed">
+                  {current.tagline}
+                </p>
 
-                <ul className="space-y-3.5 mb-8">
+                <ul className="space-y-4 mb-8">
                   {current.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                      <CheckCircle2 className="w-5 h-5 text-[#00D084] shrink-0 mt-0.5" />
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-base text-[#173A46] font-medium"
+                    >
+                      <CheckCircle2 className="w-5 h-5 text-[#F24E29] shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#D4E3E8]">
                 <div>
-                  <div className="text-xs text-slate-500 uppercase font-semibold">
+                  <div className="text-xs text-[#4C6D79] uppercase font-bold">
                     Typical Recovered Value
                   </div>
-                  <div className="font-mono font-bold text-2xl text-[#071426]">
+                  <div className="font-mono font-extrabold text-2xl sm:text-3xl text-[#052B38]">
                     ${current.avgJobValue}
-                    <span className="text-sm font-sans font-normal text-slate-500">
+                    <span className="text-sm sm:text-base font-sans font-medium text-[#4C6D79]">
                       {' '}
-                      / avg job · ~{current.missedPerWeek} missed calls/wk
+                      / avg job · ~{current.missedPerWeek} missed/wk
                     </span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenTrial()}
-                  className="inline-flex items-center gap-2 bg-[#071426] hover:bg-[#132C4E] text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-base px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
                 >
                   Configure for {current.name}
-                  <ArrowRight className="w-4 h-4 text-[#00D084]" />
+                  <ArrowRight className="w-4 h-4 text-[#FF7A59]" />
                 </button>
               </div>
             </div>
 
             {/* Right Interactive Conversation + Outcome Card */}
-            <div className="lg:col-span-6 bg-[#071426] rounded-2xl p-5 sm:p-6 text-white flex flex-col justify-between shadow-xl">
+            <div className="lg:col-span-6 bg-[#073B4C] rounded-2xl p-6 text-white flex flex-col justify-between shadow-xl">
               <div>
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[#00D084]">
+                    <div className="w-11 h-11 rounded-full bg-[#F24E29]/20 border border-[#F24E29]/45 flex items-center justify-center text-[#FF7A59]">
                       {current.track === 'trades' ? (
                         <PhoneMissed className="w-5 h-5" />
                       ) : (
@@ -165,48 +170,48 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                       )}
                     </div>
                     <div>
-                      <div className="font-bold text-sm">{current.sampleBusiness}</div>
-                      <div className="text-xs text-slate-400">
+                      <div className="font-bold text-base">{current.sampleBusiness}</div>
+                      <div className="text-xs sm:text-sm text-[#B8D4DE]">
                         {current.track === 'trades'
                           ? `Missed Call → AI RCS Reply · ${current.sampleCaller}`
                           : `WhatsApp AI Concierge · ${current.sampleCaller}`}
                       </div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-mono font-bold bg-[#F24E29]/20 text-[#FFA58E] border border-[#F24E29]/45 px-3 py-1 rounded-full">
                     Replied in 19s
                   </span>
                 </div>
 
                 {/* Chat bubbles */}
-                <div className="space-y-3 mb-5">
-                  <div className="bg-blue-600/25 border border-blue-500/30 rounded-2xl rounded-tr-sm p-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed ml-6">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-blue-300 mb-1">
+                <div className="space-y-3.5 mb-6">
+                  <div className="bg-[#042530]/90 border border-[#F24E29]/35 rounded-2xl rounded-tr-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed ml-4">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#FF8C70] mb-1.5 font-bold">
                       Servton AI Dispatcher
                     </div>
                     {current.sampleAiReply}
                     {/* Mini Trust Card Attachment */}
-                    <div className="mt-3 rounded-xl bg-[#071426]/80 border border-white/10 p-2.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <Shield className="w-4 h-4 text-[#00D084] shrink-0" />
+                    <div className="mt-3.5 rounded-xl bg-[#073B4C] border border-white/15 p-3 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Shield className="w-4 h-4 text-[#FF7A59] shrink-0" />
                         <div className="truncate">
-                          <div className="text-[11px] font-bold text-white truncate">
+                          <div className="text-xs font-bold text-white truncate">
                             {current.trustLicense} · {current.trustYears}
                           </div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-[11px] text-[#B3D0DA]">
                             As stated by the business owner
                           </div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 text-amber-400 text-xs font-bold shrink-0">
-                        <Star className="w-3.5 h-3.5 fill-amber-400" />
+                      <div className="flex items-center gap-1 text-amber-400 text-sm font-bold shrink-0">
+                        <Star className="w-4 h-4 fill-amber-400" />
                         {current.trustRating}
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-white/10 border border-white/10 rounded-2xl rounded-tl-sm p-3.5 text-xs sm:text-sm text-white leading-relaxed mr-8">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="bg-white/14 border border-white/15 rounded-2xl rounded-tl-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed mr-6">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#B8D4DE] mb-1 font-bold">
                       {current.sampleCaller} (Customer)
                     </div>
                     {current.sampleCustomerReply}
@@ -215,19 +220,17 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
               </div>
 
               {/* Outcome Footer */}
-              <div className="rounded-xl bg-emerald-500/15 border border-emerald-500/30 p-4 flex items-center justify-between">
+              <div className="rounded-xl bg-[#042530] border border-white/18 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#00D084] shrink-0" />
+                  <CheckCircle2 className="w-6 h-6 text-[#FF6A45] shrink-0" />
                   <div>
-                    <div className="text-xs text-emerald-300 font-semibold uppercase tracking-wider">
-                      Automated Outcome
+                    <div className="text-xs text-[#FF9B82] font-bold uppercase tracking-wider">
+                      Backend Revenue Outcome
                     </div>
-                    <div className="text-sm sm:text-base font-bold text-white">
-                      {current.outcomeLabel}
-                    </div>
+                    <div className="text-base font-bold text-white">{current.outcomeLabel}</div>
                   </div>
                 </div>
-                <div className="font-mono font-extrabold text-xl sm:text-2xl text-[#00D084]">
+                <div className="font-mono font-extrabold text-2xl text-white">
                   {current.outcomeAmount}
                 </div>
               </div>

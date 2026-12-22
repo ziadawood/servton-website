@@ -23,11 +23,12 @@ interface HeroSectionProps {
 const simStages = [
   {
     id: 0,
-    status: 'Missed Call Intercepted',
+    status: 'Incoming Call Ring Intercepted',
     badge: '00:02s · Telnyx CCF',
-    badgeColor: 'bg-red-500/20 text-red-300 border-red-500/30',
-    headline: 'Incoming call from James W. (512) 555-0194 went unanswered',
-    detail: "You're under a sink on another job. Servton intercepts automatically via CCF — zero missed lead.",
+    badgeColor: 'bg-[#F24E29]/20 text-[#FF8C70] border-[#F24E29]/45',
+    headline: 'Missed call from James W. (512) 555-0194 caught automatically',
+    detail:
+      "You're under a sink on another job. Servton catches the ring via CCF — zero lost lead.",
     recovered: 840,
     leads: 7,
   },
@@ -35,9 +36,10 @@ const simStages = [
     id: 1,
     status: 'AI Dispatcher Replied',
     badge: '00:18s · RCS + Trust Card',
-    badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+    badgeColor: 'bg-[#1794B8]/25 text-[#8BE3FA] border-[#29B6DB]/40',
     headline: 'Servton sent instant branded reply + License & 4.9★ Trust Card',
-    detail: '"Hi! Mike is on a job — what plumbing issue can we help with? Tap to share photos or pick a slot."',
+    detail:
+      '"Hi! Mike is on a job — what plumbing issue can we help with? Tap to share photos or pick a slot."',
     recovered: 840,
     leads: 8,
   },
@@ -45,19 +47,21 @@ const simStages = [
     id: 2,
     status: 'Customer Engaged & Quoted',
     badge: '01:45s · Kanban Updated',
-    badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+    badgeColor: 'bg-amber-500/20 text-amber-200 border-amber-400/40',
     headline: 'James W. uploaded burst pipe photo → $485 quote approved',
-    detail: 'Lead card automatically moved from New Opportunity → Approved Quote with 1-click Stripe link.',
+    detail:
+      'Lead card automatically moved from New Opportunity → Approved Quote with 1-click Stripe link.',
     recovered: 1325,
     leads: 8,
   },
   {
     id: 3,
-    status: 'Invoice Paid + 5★ Review Sent',
+    status: 'Backend Revenue Collected + 5★ Review',
     badge: 'Completed · Zero Markup',
-    badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-    headline: '$485 Stripe payment collected + Google review link delivered',
-    detail: '100% pass-through Stripe payout. Automatic 5-star review request boosted local Google ranking.',
+    badgeColor: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+    headline: '$485 Stripe payout settled + Google review link delivered',
+    detail:
+      'Call ring to backend revenue complete. 100% pass-through Stripe payout + 5-star Google review.',
     recovered: 1325,
     leads: 8,
   },
@@ -84,11 +88,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#071426] text-white pt-14 pb-20 lg:pt-20 lg:pb-28 grid-pattern-dark"
+      className="relative overflow-hidden bg-gradient-to-br from-[#042530] via-[#073B4C] to-[#052D3B] text-white pt-14 pb-20 lg:pt-20 lg:pb-28 grid-pattern-dark"
     >
-      {/* Ambient radial lighting */}
-      <div className="pointer-events-none absolute -top-24 right-0 w-[680px] h-[680px] rounded-full bg-[#00D084]/12 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 -left-32 w-[520px] h-[520px] rounded-full bg-blue-600/15 blur-[120px]" />
+      {/* Ambient petrol & coral lighting */}
+      <div className="pointer-events-none absolute -top-24 right-0 w-[680px] h-[680px] rounded-full bg-[#F24E29]/16 blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-0 -left-32 w-[560px] h-[560px] rounded-full bg-[#1794B8]/18 blur-[130px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -99,32 +103,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.55 }}
             className="lg:col-span-6 text-left"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00D084] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00D084]" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F24E29]/15 border border-[#F24E29]/40 text-[#FFB19D] text-xs sm:text-sm font-bold tracking-wide uppercase mb-6">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F24E29] opacity-80" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F24E29]" />
               </span>
-              Revenue Automation OS · Trades & Appointments
+              From Every Call Ring → Backend Revenue
             </div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-white mb-6">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] tracking-tight text-white mb-6">
               Every missed call is a job you earned.{' '}
-              <span className="bg-gradient-to-r from-[#00D084] via-[#45F5B0] to-blue-400 bg-clip-text text-transparent">
-                Servton catches it.
+              <span className="bg-gradient-to-r from-[#FF6A45] via-[#F24E29] to-[#FF9B7D] bg-clip-text text-transparent">
+                Servton turns it into revenue.
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8 max-w-xl">
+            <p className="text-lg sm:text-[20px] text-[#DCEAF0] leading-relaxed mb-8 max-w-xl">
               Servton intercepts missed calls on your existing number, replies via AI in under{' '}
-              <strong className="text-white font-semibold">30 seconds</strong>, drops the lead
-              into a visual CRM, sends quotes & Stripe invoices, and collects 5-star Google reviews
-              — all while you stay on the job.
+              <strong className="text-white font-bold">30 seconds</strong>, drops the lead into a
+              visual CRM, sends quotes &amp; Stripe invoices, and collects 5-star Google reviews —
+              all while you stay on the job.
             </p>
 
-            {/* Frictionless Email Capture CTA (Jobber / Housecall Pro pattern) */}
+            {/* Frictionless Email Capture CTA */}
             <form
               onSubmit={handleQuickStart}
-              className="flex flex-col sm:flex-row gap-3 max-w-xl mb-5"
+              className="flex flex-col sm:flex-row gap-3 max-w-xl mb-6"
             >
               <input
                 type="email"
@@ -132,49 +136,49 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your work email..."
                 aria-label="Work email"
-                className="flex-1 bg-white/10 border border-white/15 focus:border-[#00D084] focus:bg-white/15 rounded-xl px-4 py-3.5 text-white placeholder:text-slate-400 text-sm sm:text-base outline-none transition-all"
+                className="flex-1 bg-white/12 border border-white/20 focus:border-[#F24E29] focus:bg-white/18 rounded-xl px-4 py-4 text-white placeholder:text-[#A8C6D0] text-base outline-none transition-all"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 bg-[#00D084] hover:bg-[#00E896] text-[#071426] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition-all whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-base px-7 py-4 rounded-xl shadow-lg shadow-[#F24E29]/30 hover:-translate-y-0.5 transition-all whitespace-nowrap cursor-pointer"
               >
                 Start 14-Day Free Trial
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5" />
               </button>
             </form>
 
             {/* Secondary action + Trust micro-copy */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-slate-400 mb-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm sm:text-[15px] text-[#C4DCE4] mb-8">
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-2 text-white hover:text-[#00D084] font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 text-white hover:text-[#FF8263] font-bold transition-colors cursor-pointer"
               >
-                <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center">
-                  <Play className="w-3.5 h-3.5 fill-current text-[#00D084]" />
+                <span className="w-8 h-8 rounded-full bg-[#F24E29]/20 border border-[#F24E29]/45 flex items-center justify-center">
+                  <Play className="w-3.5 h-3.5 fill-current text-[#FF6A45]" />
                 </span>
                 Run 90-second interactive simulation
               </button>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#00D084]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FF7A59]" />
                 No credit card required
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#00D084]" />
+                <ShieldCheck className="w-4 h-4 text-[#FF7A59]" />
                 Keep your existing number
               </span>
             </div>
 
             {/* Social Proof Pill Strip */}
-            <div className="flex flex-wrap items-center gap-4 pt-5 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-4 pt-5 border-t border-white/15">
               <div className="flex items-center gap-1 text-amber-400">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400" />
                 ))}
-                <span className="ml-1.5 text-white font-bold text-sm">4.9/5</span>
+                <span className="ml-1.5 text-white font-bold text-base">4.9/5</span>
               </div>
-              <span className="text-xs sm:text-sm text-slate-400">
-                Trusted by plumbers, HVAC crews, electricians, salons & med spas across the US
+              <span className="text-sm sm:text-[15px] text-[#BBD5DE]">
+                Trusted by plumbers, HVAC crews, electricians, salons &amp; med spas across the US
               </span>
             </div>
           </motion.div>
@@ -186,45 +190,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.65, delay: 0.1 }}
             className="lg:col-span-6"
           >
-            <div className="relative rounded-3xl bg-[#0D213D]/90 border border-white/15 shadow-2xl shadow-black/50 p-5 sm:p-6 backdrop-blur-xl">
+            <div className="relative rounded-3xl bg-[#042530]/95 border border-white/18 shadow-2xl shadow-black/50 p-5 sm:p-6 backdrop-blur-xl">
               {/* Window chrome */}
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/12">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-red-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                  <span className="ml-2 text-xs font-mono text-slate-400">
-                    app.servton.com / live-dispatch
+                  <span className="w-3 h-3 rounded-full bg-[#F24E29]" />
+                  <span className="w-3 h-3 rounded-full bg-amber-400/90" />
+                  <span className="w-3 h-3 rounded-full bg-white/80" />
+                  <span className="ml-2 text-xs sm:text-sm font-mono text-[#9EC1CC]">
+                    app.servton.com / live-loop
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={advanceSim}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#00D084]/15 hover:bg-[#00D084]/25 text-[#00D084] border border-[#00D084]/35 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold bg-[#F24E29]/20 hover:bg-[#F24E29]/30 text-[#FF9B82] border border-[#F24E29]/45 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  Simulate Next Step ({simStep + 1}/4)
+                  Simulate Step ({simStep + 1}/4)
                 </button>
               </div>
 
               {/* KPI Strip inside Command Center */}
               <div className="grid grid-cols-3 gap-3 mb-4">
-                <div className="rounded-xl bg-[#071426]/80 border border-white/10 p-3">
-                  <div className="text-[11px] text-slate-400 mb-1">Recovered This Week</div>
-                  <div className="font-mono font-bold text-lg sm:text-xl text-[#00D084]">
+                <div className="rounded-xl bg-[#073B4C]/80 border border-white/12 p-3.5">
+                  <div className="text-xs text-[#B3D0DA] mb-1">Recovered / Wk</div>
+                  <div className="font-mono font-bold text-xl sm:text-2xl text-white">
                     ${currentStage.recovered.toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#071426]/80 border border-white/10 p-3">
-                  <div className="text-[11px] text-slate-400 mb-1">Active Leads</div>
-                  <div className="font-mono font-bold text-lg sm:text-xl text-white">
+                <div className="rounded-xl bg-[#073B4C]/80 border border-white/12 p-3.5">
+                  <div className="text-xs text-[#B3D0DA] mb-1">Active Leads</div>
+                  <div className="font-mono font-bold text-xl sm:text-2xl text-white">
                     {currentStage.leads}
-                    <span className="text-xs text-emerald-400 ml-1">+3 today</span>
+                    <span className="text-xs text-[#FF8263] ml-1.5">+3</span>
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#071426]/80 border border-white/10 p-3">
-                  <div className="text-[11px] text-slate-400 mb-1">Avg AI Reply</div>
-                  <div className="font-mono font-bold text-lg sm:text-xl text-blue-400">
+                <div className="rounded-xl bg-[#073B4C]/80 border border-white/12 p-3.5">
+                  <div className="text-xs text-[#B3D0DA] mb-1">Avg AI Reply</div>
+                  <div className="font-mono font-bold text-xl sm:text-2xl text-[#FF7A59]">
                     18s
                   </div>
                 </div>
@@ -238,42 +242,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-2xl bg-[#071426] border border-white/10 p-4 mb-4"
+                  className="rounded-2xl bg-[#073B4C] border border-white/15 p-4 sm:p-5 mb-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                      {simStep === 0 && <PhoneMissed className="w-4 h-4 text-red-400" />}
-                      {simStep === 1 && <Bot className="w-4 h-4 text-blue-400" />}
-                      {simStep === 2 && <Sparkles className="w-4 h-4 text-amber-400" />}
-                      {simStep === 3 && <CreditCard className="w-4 h-4 text-[#00D084]" />}
+                    <div className="inline-flex items-center gap-2 text-sm font-bold text-white">
+                      {simStep === 0 && <PhoneMissed className="w-4 h-4 text-[#FF6A45]" />}
+                      {simStep === 1 && <Bot className="w-4 h-4 text-[#8BE3FA]" />}
+                      {simStep === 2 && <Sparkles className="w-4 h-4 text-amber-300" />}
+                      {simStep === 3 && <CreditCard className="w-4 h-4 text-emerald-300" />}
                       {currentStage.status}
                     </div>
                     <span
-                      className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${currentStage.badgeColor}`}
+                      className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${currentStage.badgeColor}`}
                     >
                       {currentStage.badge}
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-white mb-1">
+                  <div className="text-base font-bold text-white mb-1.5">
                     {currentStage.headline}
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">{currentStage.detail}</p>
+                  <p className="text-sm text-[#D6E7ED] leading-relaxed">{currentStage.detail}</p>
                 </motion.div>
               </AnimatePresence>
 
               {/* Step progress pills */}
-              <div className="grid grid-cols-4 gap-1.5 mb-4">
-                {['1. Call', '2. AI Reply', '3. Quote', '4. Paid'].map((label, idx) => (
+              <div className="grid grid-cols-4 gap-2 mb-4">
+                {['1. Ring', '2. AI Reply', '3. Quote', '4. Revenue'].map((label, idx) => (
                   <button
                     key={label}
                     type="button"
                     onClick={() => setSimStep(idx)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       simStep === idx
-                        ? 'bg-[#00D084] text-[#071426]'
+                        ? 'bg-[#F24E29] text-white shadow'
                         : idx < simStep
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-white/5 text-slate-400 hover:bg-white/10'
+                        ? 'bg-white/18 text-white'
+                        : 'bg-white/6 text-[#A8C6D0] hover:bg-white/12'
                     }`}
                   >
                     {label}
@@ -282,11 +286,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {/* Mini Kanban Preview Row */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-1">
-                  <span>Live Pipeline Feed</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-400">
-                    <Clock className="w-3 h-3" /> Real-time sync
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-xs uppercase tracking-wider font-bold text-[#9EC1CC] px-1">
+                  <span>Live Call-to-Revenue Feed</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#FF8C70]">
+                    <Clock className="w-3.5 h-3.5" /> Real-time sync
                   </span>
                 </div>
                 {[
@@ -294,44 +298,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     initials: 'JW',
                     name: 'James W.',
                     job: 'Burst pipe · Urgent',
-                    stage: simStep >= 3 ? 'PAID $485' : simStep >= 2 ? 'QUOTED $485' : 'AI REPLIED 18s',
+                    stage:
+                      simStep >= 3 ? 'PAID $485' : simStep >= 2 ? 'QUOTED $485' : 'AI REPLIED 18s',
                     stageStyle:
                       simStep >= 3
-                        ? 'bg-emerald-500/20 text-emerald-300'
+                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'
                         : simStep >= 2
-                        ? 'bg-amber-500/20 text-amber-300'
-                        : 'bg-blue-500/20 text-blue-300',
+                        ? 'bg-amber-500/20 text-amber-200 border border-amber-400/35'
+                        : 'bg-[#F24E29]/20 text-[#FF9B82] border border-[#F24E29]/40',
                   },
                   {
                     initials: 'SL',
                     name: 'Sarah T.',
                     job: 'AC tune-up · WhatsApp booked',
                     stage: 'SCHEDULED',
-                    stageStyle: 'bg-indigo-500/20 text-indigo-300',
+                    stageStyle: 'bg-white/15 text-white border border-white/20',
                   },
                   {
                     initials: 'TR',
                     name: 'Tom R.',
                     job: 'Drain clear · 5★ review left',
                     stage: 'PAID $290',
-                    stageStyle: 'bg-emerald-500/20 text-emerald-300',
+                    stageStyle: 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35',
                   },
                 ].map((lead) => (
                   <div
                     key={lead.name}
-                    className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/8 px-3.5 py-2.5 transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 px-4 py-3 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-[#071426] border border-white/15 text-xs font-bold text-[#00D084] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-[#073B4C] border border-[#F24E29]/50 text-xs font-extrabold text-white flex items-center justify-center shrink-0">
                         {lead.initials}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-white truncate">{lead.name}</div>
-                        <div className="text-[11px] text-slate-400 truncate">{lead.job}</div>
+                        <div className="text-sm font-bold text-white truncate">{lead.name}</div>
+                        <div className="text-xs text-[#BDD7E0] truncate">{lead.job}</div>
                       </div>
                     </div>
                     <span
-                      className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full shrink-0 ${lead.stageStyle}`}
+                      className={`text-xs font-mono font-bold px-3 py-1 rounded-full shrink-0 ${lead.stageStyle}`}
                     >
                       {lead.stage}
                     </span>
@@ -343,16 +348,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Bottom 4-Stat Authority Bar */}
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 rounded-2xl overflow-hidden border border-white/15">
           {heroStats.map((item) => (
             <div
               key={item.label}
-              className="bg-[#0B1F3A]/80 backdrop-blur px-6 py-5 text-center sm:text-left"
+              className="bg-[#042530]/85 backdrop-blur px-6 py-6 text-center sm:text-left"
             >
-              <div className="font-mono font-bold text-2xl sm:text-3xl text-[#00D084]">
+              <div className="font-mono font-extrabold text-3xl sm:text-4xl text-[#FF6A45]">
                 {item.value}
               </div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">{item.label}</div>
+              <div className="text-sm sm:text-[15px] text-[#DCEAF0] mt-1.5 font-medium">
+                {item.label}
+              </div>
             </div>
           ))}
         </div>

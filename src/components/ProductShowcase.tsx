@@ -105,27 +105,27 @@ export const ProductShowcase: React.FC = () => {
   return (
     <section
       id="platform"
-      className="py-20 lg:py-28 bg-[#071426] text-white relative overflow-hidden grid-pattern-dark"
+      className="py-22 lg:py-28 bg-gradient-to-br from-[#042530] via-[#073B4C] to-[#042530] text-white relative overflow-hidden grid-pattern-dark"
     >
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[520px] rounded-full bg-blue-600/10 blur-[130px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[520px] rounded-full bg-[#F24E29]/12 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00D084] bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF9B82] bg-[#F24E29]/15 border border-[#F24E29]/40 px-4 py-1.5 rounded-full mb-4">
             Interactive Servton OS GUI
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-4">
-            One clean command center. Built for phones & field crews.
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
+            One clean command center. Built for phones &amp; field crews.
           </h2>
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-lg sm:text-xl text-[#D6E7ED] leading-relaxed">
             Click through the real Servton application modules below — designed for zero-training
             adoption on desktop, tablet, and mobile.
           </p>
         </div>
 
         {/* Module Tab Bar */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+        <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -134,20 +134,18 @@ export const ProductShowcase: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm sm:text-base font-bold border transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#00D084] text-[#071426] border-[#00D084] shadow-lg shadow-emerald-500/25'
-                    : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08] hover:text-white'
+                    ? 'bg-[#F24E29] text-white border-[#F24E29] shadow-lg shadow-[#F24E29]/30'
+                    : 'bg-white/[0.06] text-[#D6E7ED] border-white/15 hover:bg-white/[0.12] hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
-                      isActive
-                        ? 'bg-[#071426]/15 text-[#071426]'
-                        : 'bg-white/10 text-emerald-300'
+                    className={`text-xs font-mono px-2 py-0.5 rounded-md ${
+                      isActive ? 'bg-black/20 text-white' : 'bg-white/12 text-[#FF9B82]'
                     }`}
                   >
                     {tab.badge}
@@ -159,32 +157,32 @@ export const ProductShowcase: React.FC = () => {
         </div>
 
         {/* Interactive App Frame */}
-        <div className="rounded-3xl bg-[#0D213D]/90 border border-white/15 shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
+        <div className="rounded-3xl bg-[#042530]/95 border border-white/18 shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-xl">
           {/* Top Application Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#071426] border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-[#031B24] border-b border-white/12">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-400/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
+                <span className="w-3 h-3 rounded-full bg-[#F24E29]" />
+                <span className="w-3 h-3 rounded-full bg-amber-400/90" />
+                <span className="w-3 h-3 rounded-full bg-white/80" />
               </div>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs sm:text-sm font-mono text-[#9EC1CC]">
                 servton.com / workspace / {activeTab}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00D084] animate-pulse" />
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-2 bg-[#F24E29]/18 text-[#FFA58E] border border-[#F24E29]/40 px-3 py-1 rounded-full font-bold">
+                <span className="w-2 h-2 rounded-full bg-[#F24E29] animate-pulse" />
                 Telnyx CCF Active
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 bg-white/5 text-slate-300 border border-white/10 px-2.5 py-1 rounded-full font-mono">
+              <span className="hidden sm:inline-flex items-center gap-1.5 bg-white/8 text-[#D6E7ED] border border-white/12 px-3 py-1 rounded-full font-mono">
                 iOS · Android · Web
               </span>
             </div>
           </div>
 
           {/* Tab Content Body */}
-          <div className="p-5 sm:p-8 min-h-[450px]">
+          <div className="p-6 sm:p-8 min-h-[470px]">
             <AnimatePresence mode="wait">
               {/* TAB 1: AI DISPATCHER */}
               {activeTab === 'ai' && (
@@ -199,10 +197,10 @@ export const ProductShowcase: React.FC = () => {
                   {/* Left: Ghost Lead Queue */}
                   <div className="lg:col-span-4 space-y-3">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                      <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#9EC1CC] font-bold">
                         Ghost Lead Queue (Live)
                       </span>
-                      <span className="text-xs font-bold text-[#00D084]">3 Active</span>
+                      <span className="text-sm font-bold text-[#FF7A59]">3 Active</span>
                     </div>
 
                     {[
@@ -230,51 +228,51 @@ export const ProductShowcase: React.FC = () => {
                     ].map((caller) => (
                       <div
                         key={caller.phone}
-                        className={`rounded-xl p-3.5 border transition-all ${
+                        className={`rounded-xl p-4 border transition-all ${
                           caller.active
-                            ? 'bg-emerald-500/10 border-[#00D084]/50'
-                            : 'bg-[#071426]/60 border-white/10'
+                            ? 'bg-[#F24E29]/14 border-[#F24E29]/55'
+                            : 'bg-[#073B4C]/60 border-white/12'
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-bold text-sm text-white flex items-center gap-2">
-                            <PhoneMissed className="w-3.5 h-3.5 text-red-400" />
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="font-bold text-base text-white flex items-center gap-2">
+                            <PhoneMissed className="w-4 h-4 text-[#FF6A45]" />
                             {caller.name}
                           </span>
-                          <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">
+                          <span className="text-xs font-mono font-bold text-[#FFB19D] bg-[#F24E29]/20 px-2.5 py-0.5 rounded-full">
                             {caller.time}
                           </span>
                         </div>
-                        <div className="text-xs text-slate-400 mb-1">{caller.phone}</div>
-                        <div className="text-xs text-slate-200">{caller.issue}</div>
+                        <div className="text-xs text-[#A5C6D1] mb-1">{caller.phone}</div>
+                        <div className="text-sm text-white/95">{caller.issue}</div>
                       </div>
                     ))}
                   </div>
 
                   {/* Right: Live AI Dispatcher Thread */}
-                  <div className="lg:col-span-8 rounded-2xl bg-[#071426] border border-white/10 p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                  <div className="lg:col-span-8 rounded-2xl bg-[#073B4C] border border-white/15 p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15">
                       <div>
-                        <div className="font-bold text-base text-white">
+                        <div className="font-bold text-lg text-white">
                           James Wilson · Missed Call Recovery
                         </div>
-                        <div className="text-xs text-slate-400">
-                          Auto-captured via Conditional Call Forwarding · Lead #LA-2084
+                        <div className="text-sm text-[#B8D4DE]">
+                          Auto-captured via Conditional Call Forwarding · Lead #SV-2084
                         </div>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setAiAutopilot((v) => !v)}
-                        className={`inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-xl border transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border transition-all cursor-pointer ${
                           aiAutopilot
-                            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                            : 'bg-blue-500/20 border-blue-400/40 text-blue-200'
+                            ? 'bg-[#F24E29] border-[#F24E29] text-white'
+                            : 'bg-white text-[#042530] border-white'
                         }`}
                       >
                         {aiAutopilot ? (
                           <>
-                            <Bot className="w-4 h-4" /> AI Autopilot ON (Click to Take Over)
+                            <Bot className="w-4 h-4" /> AI Autopilot ON (Take Over)
                           </>
                         ) : (
                           <>
@@ -284,24 +282,24 @@ export const ProductShowcase: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="space-y-3.5 mb-5">
+                    <div className="space-y-4 mb-5">
                       <div className="flex justify-end">
-                        <div className="max-w-md bg-blue-600/25 border border-blue-500/35 rounded-2xl rounded-tr-sm p-3.5 text-xs sm:text-sm text-slate-100">
-                          <div className="text-[10px] font-mono text-blue-300 mb-1">
+                        <div className="max-w-lg bg-[#042530] border border-[#F24E29]/40 rounded-2xl rounded-tr-sm p-4 text-sm sm:text-base text-white leading-relaxed">
+                          <div className="text-xs font-mono text-[#FF8C70] mb-1.5 font-bold">
                             Servton AI · Sent 18s after missed call (RCS)
                           </div>
                           Hi James! Mike&apos;s Plumbing is currently on a job. Tell me what&apos;s
                           going on or snap a quick photo — we&apos;ll get you prioritized today.
-                          <div className="mt-2.5 flex items-center gap-2 text-[11px] bg-[#071426]/80 px-2.5 py-1.5 rounded-lg border border-white/10 text-emerald-300">
-                            <Shield className="w-3.5 h-3.5 shrink-0" />
+                          <div className="mt-3 flex items-center gap-2 text-xs bg-[#073B4C] px-3 py-2 rounded-lg border border-white/15 text-white font-semibold">
+                            <Shield className="w-4 h-4 text-[#FF6A45] shrink-0" />
                             Trust Profile Card Attached · TX-PLB-84920 · 4.9★ (148 reviews)
                           </div>
                         </div>
                       </div>
 
                       <div className="flex justify-start">
-                        <div className="max-w-md bg-white/10 border border-white/10 rounded-2xl rounded-tl-sm p-3.5 text-xs sm:text-sm text-white">
-                          <div className="text-[10px] font-mono text-slate-400 mb-1">
+                        <div className="max-w-lg bg-white/14 border border-white/15 rounded-2xl rounded-tl-sm p-4 text-sm sm:text-base text-white leading-relaxed">
+                          <div className="text-xs font-mono text-[#B8D4DE] mb-1.5 font-bold">
                             James Wilson · 42s later
                           </div>
                           Thank goodness you texted! Pipe under my kitchen sink split and I shut
@@ -310,8 +308,8 @@ export const ProductShowcase: React.FC = () => {
                       </div>
 
                       <div className="flex justify-end">
-                        <div className="max-w-md bg-emerald-500/15 border border-emerald-500/35 rounded-2xl rounded-tr-sm p-3.5 text-xs sm:text-sm text-slate-100">
-                          <div className="text-[10px] font-mono text-emerald-300 mb-1">
+                        <div className="max-w-lg bg-[#042530] border border-white/20 rounded-2xl rounded-tr-sm p-4 text-sm sm:text-base text-white leading-relaxed">
+                          <div className="text-xs font-mono text-emerald-300 mb-1.5 font-bold">
                             {aiAutopilot
                               ? 'Servton AI · Qualification Complete'
                               : 'You (Manual Takeover)'}
@@ -323,17 +321,17 @@ export const ProductShowcase: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3">
-                      <span className="text-slate-300">
-                        <strong className="text-[#00D084]">Ghost Lead Saved:</strong> Contact + Deal
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm bg-[#042530]/80 border border-white/12 rounded-xl px-4 py-3.5">
+                      <span className="text-[#DCEAF0]">
+                        <strong className="text-[#FF7A59]">Ghost Lead Saved:</strong> Contact + Deal
                         + Transcript auto-synced to Kanban CRM
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('kanban')}
-                        className="text-[#00D084] hover:underline font-bold inline-flex items-center gap-1 shrink-0 ml-3 cursor-pointer"
+                        className="text-white hover:text-[#FF8C70] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
-                        View in CRM <ArrowRight className="w-3.5 h-3.5" />
+                        View in CRM <ArrowRight className="w-4 h-4 text-[#FF6A45]" />
                       </button>
                     </div>
                   </div>
@@ -349,26 +347,26 @@ export const ProductShowcase: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <div>
-                      <h3 className="font-display font-bold text-lg text-white">
+                      <h3 className="font-display font-bold text-xl text-white">
                         Interactive Dispatch Pipeline
                       </h3>
-                      <p className="text-xs text-slate-400">
-                        Click <strong className="text-emerald-300">Advance Stage →</strong> on any
+                      <p className="text-sm text-[#B8D4DE]">
+                        Click <strong className="text-[#FF8C70]">Advance Stage →</strong> on any
                         lead card below to test real-time pipeline progression.
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="bg-[#071426] border border-white/10 rounded-xl px-3.5 py-2 text-xs">
-                        <span className="text-slate-400">Pipeline: </span>
+                      <div className="bg-[#073B4C] border border-white/15 rounded-xl px-4 py-2.5 text-sm">
+                        <span className="text-[#B8D4DE]">Pipeline: </span>
                         <span className="font-mono font-bold text-white">
                           ${totalPipeline.toLocaleString()}
                         </span>
                       </div>
-                      <div className="bg-emerald-500/15 border border-emerald-500/30 rounded-xl px-3.5 py-2 text-xs">
-                        <span className="text-emerald-200">Collected: </span>
-                        <span className="font-mono font-bold text-[#00D084]">
+                      <div className="bg-[#F24E29]/20 border border-[#F24E29]/45 rounded-xl px-4 py-2.5 text-sm">
+                        <span className="text-[#FFD6CB]">Collected: </span>
+                        <span className="font-mono font-bold text-white">
                           ${paidTotal.toLocaleString()}
                         </span>
                       </div>
@@ -378,21 +376,21 @@ export const ProductShowcase: React.FC = () => {
                   <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {(
                       [
-                        { id: 'new', label: 'New Missed Lead', color: 'border-red-500/50' },
-                        { id: 'quoted', label: 'Quote Sent', color: 'border-amber-500/50' },
-                        { id: 'scheduled', label: 'Booked / Dispatched', color: 'border-blue-500/50' },
-                        { id: 'paid', label: 'Paid + Reviewed', color: 'border-[#00D084]/60' },
+                        { id: 'new', label: 'New Missed Lead', color: 'border-[#F24E29]' },
+                        { id: 'quoted', label: 'Quote Sent', color: 'border-amber-400' },
+                        { id: 'scheduled', label: 'Booked / Dispatched', color: 'border-sky-400' },
+                        { id: 'paid', label: 'Paid + Reviewed', color: 'border-emerald-400' },
                       ] as const
                     ).map((col) => {
                       const colDeals = deals.filter((d) => d.stage === col.id);
                       return (
                         <div
                           key={col.id}
-                          className={`rounded-2xl bg-[#071426]/80 border-t-2 ${col.color} border-x border-b border-white/10 p-3.5 min-h-[260px] flex flex-col`}
+                          className={`rounded-2xl bg-[#073B4C]/70 border-t-4 ${col.color} border-x border-b border-white/12 p-4 min-h-[280px] flex flex-col`}
                         >
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-bold text-slate-200">{col.label}</span>
-                            <span className="text-[11px] font-mono bg-white/10 text-slate-300 px-2 py-0.5 rounded-full">
+                          <div className="flex items-center justify-between mb-3.5">
+                            <span className="text-sm font-bold text-white">{col.label}</span>
+                            <span className="text-xs font-mono font-bold bg-white/12 text-white px-2.5 py-0.5 rounded-full">
                               {colDeals.length}
                             </span>
                           </div>
@@ -402,17 +400,19 @@ export const ProductShowcase: React.FC = () => {
                               <motion.div
                                 layout
                                 key={deal.id}
-                                className="rounded-xl bg-[#112746] border border-white/10 p-3.5 shadow-sm"
+                                className="rounded-xl bg-[#042530] border border-white/15 p-4 shadow-sm"
                               >
-                                <div className="flex items-center justify-between gap-2 mb-1">
-                                  <span className="font-bold text-sm text-white">{deal.name}</span>
-                                  <span className="font-mono text-xs font-bold text-[#00D084]">
+                                <div className="flex items-center justify-between gap-2 mb-1.5">
+                                  <span className="font-bold text-base text-white">
+                                    {deal.name}
+                                  </span>
+                                  <span className="font-mono text-sm font-extrabold text-[#FF7A59]">
                                     ${deal.value}
                                   </span>
                                 </div>
-                                <div className="text-xs text-slate-300 mb-2.5">{deal.service}</div>
-                                <div className="flex items-center justify-between text-[10px] text-slate-400 mb-3">
-                                  <span className="bg-white/5 px-2 py-0.5 rounded">
+                                <div className="text-sm text-[#D6E7ED] mb-3">{deal.service}</div>
+                                <div className="flex items-center justify-between text-xs text-[#9EC1CC] mb-3.5">
+                                  <span className="bg-white/8 px-2.5 py-0.5 rounded">
                                     {deal.source}
                                   </span>
                                   <span>{deal.age}</span>
@@ -420,14 +420,14 @@ export const ProductShowcase: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => advanceDeal(deal.id)}
-                                  className="w-full py-1.5 rounded-lg bg-white/10 hover:bg-[#00D084] hover:text-[#071426] text-xs font-bold text-emerald-300 transition-colors cursor-pointer"
+                                  className="w-full py-2 rounded-lg bg-white/12 hover:bg-[#F24E29] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                                 >
                                   {deal.stage === 'paid' ? 'Reset to New ↺' : 'Advance Stage →'}
                                 </button>
                               </motion.div>
                             ))}
                             {colDeals.length === 0 && (
-                              <div className="h-24 rounded-xl border border-dashed border-white/10 flex items-center justify-center text-xs text-slate-500">
+                              <div className="h-28 rounded-xl border border-dashed border-white/15 flex items-center justify-center text-sm text-[#9EC1CC]">
                                 Empty stage
                               </div>
                             )}
@@ -449,99 +449,96 @@ export const ProductShowcase: React.FC = () => {
                   transition={{ duration: 0.2 }}
                   className="grid lg:grid-cols-12 gap-6 items-stretch"
                 >
-                  <div className="lg:col-span-7 rounded-2xl bg-[#071426] border border-white/10 p-5 flex flex-col justify-between">
+                  <div className="lg:col-span-7 rounded-2xl bg-[#073B4C] border border-white/15 p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-full bg-[#16A34A]/20 text-[#22C55E] flex items-center justify-center">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-[#16A34A]/25 text-emerald-300 flex items-center justify-center">
                             <MessageCircle className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-white">
+                            <div className="text-base font-bold text-white">
                               WhatsApp Business AI Booking Bot
                             </div>
-                            <div className="text-xs text-slate-400">
+                            <div className="text-xs sm:text-sm text-[#B8D4DE]">
                               Synced with Google Calendar · Stripe Deposit Enabled
                             </div>
                           </div>
                         </div>
-                        <span className="text-[11px] font-mono bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-full">
+                        <span className="text-xs font-mono font-bold bg-emerald-500/20 text-emerald-200 px-3 py-1 rounded-full">
                           24/7 Active
                         </span>
                       </div>
 
-                      <div className="space-y-3 text-xs sm:text-sm">
-                        <div className="bg-white/10 rounded-2xl rounded-tl-sm p-3.5 max-w-md">
+                      <div className="space-y-3.5 text-sm sm:text-base">
+                        <div className="bg-white/14 rounded-2xl rounded-tl-sm p-4 max-w-md leading-relaxed">
                           Hi! Saw Bella Cuts on Google Maps. Do you have any Friday slots for a
-                          HydraFacial or cut & style?
+                          HydraFacial or cut &amp; style?
                         </div>
-                        <div className="bg-[#16A34A]/25 border border-[#22C55E]/35 rounded-2xl rounded-tr-sm p-3.5 max-w-md ml-auto">
+                        <div className="bg-[#042530] border border-emerald-400/35 rounded-2xl rounded-tr-sm p-4 max-w-md ml-auto leading-relaxed">
                           Welcome to Bella Cuts Studio! We have 2 openings with Sarah this Friday:
-                          <div className="grid grid-cols-2 gap-2 mt-2.5">
-                            <div className="bg-[#071426]/80 border border-emerald-400/40 rounded-lg px-2.5 py-2 text-center font-mono text-xs text-emerald-300">
+                          <div className="grid grid-cols-2 gap-2.5 mt-3">
+                            <div className="bg-[#073B4C] border border-emerald-400/50 rounded-lg px-3 py-2 text-center font-mono text-xs sm:text-sm text-emerald-200 font-bold">
                               Fri · 1:30 PM ✓
                             </div>
-                            <div className="bg-[#071426]/60 border border-white/10 rounded-lg px-2.5 py-2 text-center font-mono text-xs text-slate-300">
+                            <div className="bg-white/8 border border-white/15 rounded-lg px-3 py-2 text-center font-mono text-xs sm:text-sm text-[#D6E7ED]">
                               Fri · 3:45 PM
                             </div>
                           </div>
                         </div>
-                        <div className="bg-white/10 rounded-2xl rounded-tl-sm p-3.5 max-w-md">
+                        <div className="bg-white/14 rounded-2xl rounded-tl-sm p-4 max-w-md">
                           1:30 PM is perfect! Just paid the $30 Stripe deposit link.
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emerald-300">
-                      <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-sm text-emerald-200">
+                      <span className="inline-flex items-center gap-2 font-semibold">
                         <CheckCircle2 className="w-4 h-4" /> Added to Google Calendar + 24h Reminder
-                        Scheduled
                       </span>
-                      <span className="font-mono font-bold">+$30 Deposit</span>
+                      <span className="font-mono font-bold text-white">+$30 Deposit</span>
                     </div>
                   </div>
 
                   {/* Cancellation Waitlist Auto-Refill Card */}
-                  <div className="lg:col-span-5 rounded-2xl bg-[#071426] border border-white/10 p-5 flex flex-col justify-between">
+                  <div className="lg:col-span-5 rounded-2xl bg-[#073B4C] border border-white/15 p-6 flex flex-col justify-between">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-full mb-3">
-                        <Calendar className="w-3.5 h-3.5" /> Smart Waitlist Engine
+                      <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FFA58E] bg-[#F24E29]/20 border border-[#F24E29]/40 px-3 py-1 rounded-full mb-4">
+                        <Calendar className="w-4 h-4" /> Smart Waitlist Engine
                       </div>
-                      <h4 className="font-display font-bold text-lg text-white mb-2">
+                      <h4 className="font-display font-bold text-2xl text-white mb-2.5">
                         Cancellation Auto-Refill
                       </h4>
-                      <p className="text-xs text-slate-400 mb-5 leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#D6E7ED] mb-6 leading-relaxed">
                         When a client cancels, Servton automatically pings your waitlisted VIPs via
                         SMS/WhatsApp so no chair or service slot sits empty.
                       </p>
 
-                      <div className="space-y-2.5 mb-5">
-                        <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3 flex items-center justify-between">
-                          <div>
-                            <div className="text-xs font-bold text-white">Thu 2:00 PM Slot</div>
-                            <div className="text-[11px] text-slate-400">
-                              {waitlistFilled
-                                ? 'Refilled by Sophia R. in 4 mins!'
-                                : 'Just opened · 3 waitlist matches'}
-                            </div>
+                      <div className="rounded-xl bg-[#042530] border border-white/15 p-4 flex items-center justify-between mb-5">
+                        <div>
+                          <div className="text-sm font-bold text-white">Thu 2:00 PM Slot</div>
+                          <div className="text-xs sm:text-sm text-[#B8D4DE]">
+                            {waitlistFilled
+                              ? 'Refilled by Sophia R. in 4 mins!'
+                              : 'Just opened · 3 waitlist matches'}
                           </div>
-                          <span
-                            className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full ${
-                              waitlistFilled
-                                ? 'bg-emerald-500/20 text-emerald-300'
-                                : 'bg-amber-500/20 text-amber-300'
-                            }`}
-                          >
-                            {waitlistFilled ? 'FILLED $225' : 'OPEN SLOT'}
-                          </span>
                         </div>
+                        <span
+                          className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${
+                            waitlistFilled
+                              ? 'bg-emerald-500/25 text-emerald-200'
+                              : 'bg-[#F24E29]/25 text-[#FFA58E]'
+                          }`}
+                        >
+                          {waitlistFilled ? 'FILLED $225' : 'OPEN SLOT'}
+                        </span>
                       </div>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setWaitlistFilled((v) => !v)}
-                      className="w-full py-3 rounded-xl bg-[#00D084] hover:bg-[#00E896] text-[#071426] font-extrabold text-xs sm:text-sm transition-all cursor-pointer"
+                      className="w-full py-3.5 rounded-xl bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-sm sm:text-base transition-all cursor-pointer"
                     >
                       {waitlistFilled
                         ? 'Reset Waitlist Demo ↺'
@@ -561,55 +558,55 @@ export const ProductShowcase: React.FC = () => {
                   transition={{ duration: 0.2 }}
                   className="grid lg:grid-cols-12 gap-6 items-center"
                 >
-                  <div className="lg:col-span-7 rounded-2xl bg-white text-[#071426] p-6 shadow-xl">
-                    <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+                  <div className="lg:col-span-7 rounded-2xl bg-white text-[#052B38] p-6 sm:p-7 shadow-xl">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#D4E3E8]">
                       <div>
-                        <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <div className="text-xs font-bold uppercase tracking-wider text-[#547480]">
                           Invoice #SV-4092 · Email-Primary + SMS Nudge
                         </div>
-                        <div className="font-display font-extrabold text-xl text-[#071426]">
-                          Mike&apos;s Plumbing & Drain
+                        <div className="font-display font-extrabold text-2xl text-[#052B38]">
+                          Mike&apos;s Plumbing &amp; Drain
                         </div>
                       </div>
                       <span
-                        className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${
+                        className={`text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full ${
                           invoiceSent
                             ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-amber-100 text-amber-800'
+                            : 'bg-[#F24E29]/12 text-[#C93B1B]'
                         }`}
                       >
                         {invoiceSent ? 'SENT + PAID' : 'READY TO SEND'}
                       </span>
                     </div>
 
-                    <div className="space-y-2.5 text-sm mb-5">
+                    <div className="space-y-3 text-base mb-5">
                       <div className="flex justify-between py-2 border-b border-slate-100">
-                        <span className="text-slate-600">Emergency copper line replacement</span>
+                        <span className="text-[#3A5A66]">Emergency copper line replacement</span>
                         <span className="font-mono font-bold">$360.00</span>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100">
-                        <span className="text-slate-600">Shutoff valve + parts kit</span>
+                        <span className="text-[#3A5A66]">Shutoff valve + parts kit</span>
                         <span className="font-mono font-bold">$125.00</span>
                       </div>
-                      <div className="flex justify-between py-2 text-base font-extrabold">
+                      <div className="flex justify-between py-2 text-lg font-extrabold">
                         <span>Total Due</span>
-                        <span className="font-mono text-emerald-700">$485.00</span>
+                        <span className="font-mono text-[#073B4C]">$485.00</span>
                       </div>
                     </div>
 
-                    <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="text-slate-600 font-medium">
-                        Accepted: Apple Pay · Cards · ACH (0.8% max $5) · PayPal
+                    <div className="rounded-xl bg-[#F4F8F9] border border-[#D4E3E8] p-4 mb-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <span className="text-[#3A5A66] font-medium">
+                        Apple Pay · Cards · ACH (0.8% max $5) · PayPal
                       </span>
-                      <span className="font-bold text-emerald-700">0% Servton Markup</span>
+                      <span className="font-extrabold text-[#F24E29]">0% Servton Markup</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setInvoiceSent((v) => !v)}
-                      className="w-full py-3 rounded-xl bg-[#071426] hover:bg-[#132C4E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full py-4 rounded-xl bg-[#F24E29] hover:bg-[#FF623D] text-white font-extrabold text-base inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
-                      <Send className="w-4 h-4 text-[#00D084]" />
+                      <Send className="w-4 h-4" />
                       {invoiceSent
                         ? 'Invoice Paid + 5★ Google Review Requested ✓'
                         : 'Send Invoice + Bundle Google Review Link'}
@@ -617,20 +614,20 @@ export const ProductShowcase: React.FC = () => {
                   </div>
 
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="rounded-2xl bg-[#071426] border border-white/10 p-5">
-                      <div className="text-xs font-mono uppercase tracking-wider text-[#00D084] mb-2">
+                    <div className="rounded-2xl bg-[#073B4C] border border-white/15 p-6">
+                      <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#FF7A59] mb-2">
                         Zero Payment Markup Guarantee
                       </div>
-                      <h4 className="font-display font-bold text-xl text-white mb-2">
+                      <h4 className="font-display font-bold text-2xl text-white mb-3">
                         Keep every dollar you earn.
                       </h4>
-                      <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                      <p className="text-base text-[#DCEAF0] leading-relaxed mb-5">
                         Stripe&apos;s standard rates pass straight through to your bank account
                         (2.9% + $0.30 card · 0.8% ACH capped at $5). Servton never skims a hidden
                         percentage off your invoices.
                       </p>
-                      <div className="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3">
-                        <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
+                      <div className="flex items-start gap-2.5 text-sm text-amber-200 bg-amber-500/15 border border-amber-400/30 rounded-xl p-4">
+                        <Star className="w-5 h-5 fill-amber-400 text-amber-400 shrink-0 mt-0.5" />
                         One final RCS message sends both the payment link and your 1-tap Google
                         review request together.
                       </div>
@@ -649,71 +646,76 @@ export const ProductShowcase: React.FC = () => {
                   transition={{ duration: 0.2 }}
                   className="grid lg:grid-cols-12 gap-6 items-center"
                 >
-                  <div className="lg:col-span-7 rounded-2xl bg-[#071426] border border-white/10 p-5">
-                    <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
-                      <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-                        <Globe className="w-4 h-4 text-[#00D084]" />
+                  <div className="lg:col-span-7 rounded-2xl bg-[#073B4C] border border-white/15 p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
+                      <div className="flex items-center gap-2 text-sm font-mono text-white">
+                        <Globe className="w-4 h-4 text-[#FF7A59]" />
                         mikesplumbing.servton.site
                       </div>
-                      <span className="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-bold bg-emerald-500/20 text-emerald-200 px-3 py-1 rounded-full">
                         Live · SSL + JSON-LD SEO
                       </span>
                     </div>
 
-                    <div className="rounded-xl bg-gradient-to-br from-[#132C4E] to-[#0B1F3A] border border-white/10 p-5 mb-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="font-display font-extrabold text-lg text-white">
+                    <div className="rounded-xl bg-[#042530] border border-white/15 p-5 mb-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="font-display font-extrabold text-xl text-white">
                           Mike&apos;s Plumbing · Austin, TX
                         </div>
-                        <div className="flex items-center gap-1 text-amber-400 text-xs font-bold">
-                          <Star className="w-3.5 h-3.5 fill-amber-400" /> 4.9 (148)
+                        <div className="flex items-center gap-1 text-amber-400 text-sm font-bold">
+                          <Star className="w-4 h-4 fill-amber-400" /> 4.9 (148)
                         </div>
                       </div>
-                      <p className="text-xs text-slate-300 mb-4">
-                        24/7 Emergency Plumbing, Water Heaters & Drain Cleaning · Licensed & Insured
+                      <p className="text-sm text-[#D6E7ED] mb-4">
+                        24/7 Emergency Plumbing, Water Heaters &amp; Drain Cleaning · Licensed &amp;
+                        Insured
                       </p>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="bg-[#00D084] text-[#071426] text-xs font-bold px-3 py-1.5 rounded-lg">
+                      <div className="flex flex-wrap gap-2.5">
+                        <span className="bg-[#F24E29] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
                           Tap to Call (Tracked)
                         </span>
-                        <span className="bg-white/10 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+                        <span className="bg-white/12 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg">
                           WhatsApp AI Chat
                         </span>
-                        <span className="bg-white/10 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+                        <span className="bg-white/12 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg">
                           Book Online
                         </span>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-3 text-center">
-                      <div className="rounded-xl bg-white/[0.04] p-3">
-                        <div className="font-mono font-bold text-lg text-[#00D084]">94/100</div>
-                        <div className="text-[11px] text-slate-400">Local SEO Score</div>
+                      <div className="rounded-xl bg-[#042530]/80 p-3.5">
+                        <div className="font-mono font-extrabold text-xl text-[#FF7A59]">
+                          94/100
+                        </div>
+                        <div className="text-xs text-[#B8D4DE] mt-0.5">Local SEO Score</div>
                       </div>
-                      <div className="rounded-xl bg-white/[0.04] p-3">
-                        <div className="font-mono font-bold text-lg text-white">#2</div>
-                        <div className="text-[11px] text-slate-400">&quot;plumber near me&quot;</div>
+                      <div className="rounded-xl bg-[#042530]/80 p-3.5">
+                        <div className="font-mono font-extrabold text-xl text-white">#2</div>
+                        <div className="text-xs text-[#B8D4DE] mt-0.5">&quot;plumber near me&quot;</div>
                       </div>
-                      <div className="rounded-xl bg-white/[0.04] p-3">
-                        <div className="font-mono font-bold text-lg text-blue-400">+38%</div>
-                        <div className="text-[11px] text-slate-400">Google Map Clicks</div>
+                      <div className="rounded-xl bg-[#042530]/80 p-3.5">
+                        <div className="font-mono font-extrabold text-xl text-emerald-300">
+                          +38%
+                        </div>
+                        <div className="text-xs text-[#B8D4DE] mt-0.5">Google Map Clicks</div>
                       </div>
                     </div>
                   </div>
 
                   <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 bg-blue-500/15 border border-blue-500/30 px-3 py-1 rounded-full">
-                      <Sparkles className="w-3.5 h-3.5" /> Optional Add-On · $149 once + $5/mo
+                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FFA58E] bg-[#F24E29]/20 border border-[#F24E29]/40 px-3.5 py-1.5 rounded-full">
+                      <Sparkles className="w-4 h-4" /> Optional Add-On · $149 once + $5/mo
                     </div>
-                    <h4 className="font-display font-extrabold text-2xl text-white">
-                      Your mobile-first website & Local SEO, done for you.
+                    <h4 className="font-display font-extrabold text-3xl text-white">
+                      Your mobile-first website &amp; Local SEO, done for you.
                     </h4>
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <p className="text-base text-[#DCEAF0] leading-relaxed">
                       Don&apos;t pay an agency $3,000 for a static brochure. Servton auto-generates
                       a fast, Google-optimized site with live reviews, FAQs, click-to-call
                       tracking, and an embedded AI chat widget — ready in minutes.
                     </p>
-                    <div className="flex items-center gap-2 text-xs text-emerald-300 font-semibold">
+                    <div className="flex items-center gap-2 text-sm text-[#FF9B82] font-bold">
                       <TrendingUp className="w-4 h-4" /> Custom domain support included
                     </div>
                   </div>

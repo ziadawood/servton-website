@@ -7,7 +7,7 @@ const renderCell = (val: string | boolean, isServton = false) => {
     return (
       <span className="inline-flex items-center justify-center">
         <CheckCircle2
-          className={`w-5 h-5 ${isServton ? 'text-[#00D084]' : 'text-emerald-600'}`}
+          className={`w-5 h-5 ${isServton ? 'text-[#F24E29]' : 'text-[#073B4C]'}`}
         />
       </span>
     );
@@ -24,8 +24,8 @@ const renderCell = (val: string | boolean, isServton = false) => {
   }
   return (
     <span
-      className={`text-xs sm:text-sm ${
-        isServton ? 'font-bold text-[#071426]' : 'text-slate-600 font-medium'
+      className={`text-sm sm:text-[15px] ${
+        isServton ? 'font-extrabold text-[#052B38]' : 'text-[#3A5A66] font-medium'
       }`}
     >
       {val}
@@ -35,73 +35,71 @@ const renderCell = (val: string | boolean, isServton = false) => {
 
 export const ComparisonSection: React.FC = () => {
   return (
-    <section id="compare" className="py-20 lg:py-28 bg-white">
+    <section id="compare" className="py-22 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
             How Servton Compares
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#071426] tracking-tight mb-4">
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#052B38] tracking-tight mb-4">
             Built for revenue recovery — without the $250/mo bloat.
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-lg sm:text-xl text-[#3A5A66] leading-relaxed">
             Legacy field-service suites lock essential automation behind expensive upper tiers and
             take weeks to learn. Servton gives you instant AI call capture, Trust Cards, and
             zero-markup payments from day one.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 overflow-hidden shadow-xl shadow-slate-200/40 bg-white">
+        <div className="rounded-3xl border border-[#D4E3E8] overflow-hidden shadow-xl shadow-[#073B4C]/10 bg-white">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[720px]">
+            <table className="w-full text-left border-collapse min-w-[740px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="py-5 px-6 text-xs font-bold uppercase tracking-wider text-slate-500 w-[34%]">
+                <tr className="border-b border-[#D4E3E8] bg-[#F4F8F9]">
+                  <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-[#4C6D79] w-[34%]">
                     Capability
                   </th>
-                  <th className="py-5 px-5 text-center bg-[#071426] text-white w-[18%]">
-                    <div className="font-display font-extrabold text-base text-white">
-                      Serv<span className="text-[#00D084]">ton</span>
+                  <th className="py-5 px-5 text-center bg-[#073B4C] text-white w-[18%]">
+                    <div className="font-display font-extrabold text-lg text-white">
+                      Serv<span className="text-[#FF6A45]">ton</span>
                     </div>
-                    <div className="text-[11px] font-mono text-emerald-300 mt-0.5">
-                      From $45/mo
-                    </div>
+                    <div className="text-xs font-mono text-[#FFB19D] mt-0.5">From $45/mo</div>
                   </th>
-                  <th className="py-5 px-5 text-center text-slate-700 w-[16%]">
-                    <div className="font-display font-bold text-sm">Housecall Pro</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">$79–$299+/mo</div>
+                  <th className="py-5 px-5 text-center text-[#052B38] w-[16%]">
+                    <div className="font-display font-bold text-base">Housecall Pro</div>
+                    <div className="text-xs text-[#547480] mt-0.5">$79–$299+/mo</div>
                   </th>
-                  <th className="py-5 px-5 text-center text-slate-700 w-[16%]">
-                    <div className="font-display font-bold text-sm">Jobber</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">$49–$399+/mo</div>
+                  <th className="py-5 px-5 text-center text-[#052B38] w-[16%]">
+                    <div className="font-display font-bold text-base">Jobber</div>
+                    <div className="text-xs text-[#547480] mt-0.5">$49–$399+/mo</div>
                   </th>
-                  <th className="py-5 px-5 text-center text-slate-700 w-[16%]">
-                    <div className="font-display font-bold text-sm">Voicemail</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">Manual callbacks</div>
+                  <th className="py-5 px-5 text-center text-[#052B38] w-[16%]">
+                    <div className="font-display font-bold text-base">Voicemail</div>
+                    <div className="text-xs text-[#547480] mt-0.5">Manual callbacks</div>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E7F0F3]">
                 {comparisonRows.map((row) => (
                   <tr
                     key={row.feature}
-                    className={row.highlight ? 'bg-emerald-50/35' : 'bg-white'}
+                    className={row.highlight ? 'bg-[#FFF5F2]/70' : 'bg-white'}
                   >
-                    <td className="py-4 px-6 text-sm font-semibold text-[#071426]">
+                    <td className="py-4.5 px-6 text-base font-bold text-[#052B38]">
                       {row.feature}
                     </td>
-                    <td className="py-4 px-5 text-center bg-emerald-50/70 border-x border-emerald-200/60">
+                    <td className="py-4.5 px-5 text-center bg-[#FFF2EE] border-x border-[#F24E29]/20">
                       {renderCell(row.servton, true)}
                     </td>
-                    <td className="py-4 px-5 text-center">{renderCell(row.housecallPro)}</td>
-                    <td className="py-4 px-5 text-center">{renderCell(row.jobber)}</td>
-                    <td className="py-4 px-5 text-center">{renderCell(row.voicemail)}</td>
+                    <td className="py-4.5 px-5 text-center">{renderCell(row.housecallPro)}</td>
+                    <td className="py-4.5 px-5 text-center">{renderCell(row.jobber)}</td>
+                    <td className="py-4.5 px-5 text-center">{renderCell(row.voicemail)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="bg-slate-50 border-t border-slate-200 px-6 py-3 text-[11px] text-slate-500">
+          <div className="bg-[#F4F8F9] border-t border-[#D4E3E8] px-6 py-3.5 text-xs sm:text-sm text-[#4C6D79]">
             * Competitor pricing and plan features reflect publicly listed US rates and standard
             plan tiers. All trademarks belong to their respective owners.
           </div>

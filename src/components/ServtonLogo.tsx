@@ -11,52 +11,69 @@ export const ServtonLogo: React.FC<ServtonLogoProps> = ({
   size = 'md',
   showDomain = false,
 }) => {
-  const iconSizes = { sm: 28, md: 34, lg: 42 };
+  const iconSizes = { sm: 34, md: 42, lg: 52 };
   const textSizes = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl',
+    sm: 'text-xl',
+    md: 'text-2xl',
+    lg: 'text-3xl',
   };
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <div className="inline-flex items-center gap-3 select-none">
       <svg
         width={iconSizes[size]}
         height={iconSizes[size]}
-        viewBox="0 0 64 64"
+        viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+        className="shrink-0 drop-shadow-sm"
+        aria-label="Servton call-to-revenue logo"
       >
         <rect
-          width="64"
-          height="64"
-          rx="16"
-          fill={variant === 'light' ? '#0F2747' : '#071426'}
-          stroke={variant === 'light' ? 'rgba(0,208,132,0.3)' : 'rgba(11,31,58,0.12)'}
-          strokeWidth="2"
+          width="100"
+          height="100"
+          rx="22"
+          fill={variant === 'light' ? '#0A495E' : '#073B4C'}
+          stroke={variant === 'light' ? 'rgba(242,78,41,0.4)' : 'rgba(7,59,76,0.18)'}
+          strokeWidth="2.5"
         />
+        {/* Top Coral-Orange S-Arrow (Incoming Call Ring & Capture) */}
         <path
-          d="M42.5 18.5C40 15.8 36.2 14.5 31.8 14.5C24.2 14.5 19 18.6 19 24.4C19 29.8 23.2 32.6 30.8 34.4L34.2 35.2C38.4 36.2 40.2 37.6 40.2 40.2C40.2 43.2 37.3 45.2 32.6 45.2C28.2 45.2 24.7 43.4 22.4 40.4"
-          stroke="#00D084"
-          strokeWidth="5.5"
+          d="M36.5 52.5C25.5 49.2 19 42.6 19 33.8C19 22.8 28.4 16 42.5 16H57V9.5L74 23.2L57 37V30.5H42.2C36.6 30.5 33.5 32.8 33.5 36.2C33.5 39.6 36.8 41.8 43.2 41.8H49.2L36.5 52.5Z"
+          fill="#F24E29"
+        />
+        {/* Radiating Call Ring Waves */}
+        <path
+          d="M71.5 12.2C77.5 13.6 82.2 18.2 83.6 24.2"
+          stroke="#F24E29"
+          strokeWidth="4.2"
           strokeLinecap="round"
         />
-        <circle cx="44" cy="20" r="4.5" fill="#3B82F6" />
+        <path
+          d="M72.8 5.2C82.4 7.2 89.8 14.5 91.8 24.1"
+          stroke="#F24E29"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+        />
+        {/* Bottom White S-Arrow (Backend Revenue Return) */}
+        <path
+          d="M61.5 47.5C72.5 50.8 79 57.4 79 66.2C79 77.2 69.6 84 55.5 84H41V90.5L24 76.8L41 63V69.5H55.8C61.4 69.5 64.5 67.2 64.5 63.8C64.5 60.4 61.2 58.2 54.8 58.2H48.8L61.5 47.5Z"
+          fill="#FFFFFF"
+        />
       </svg>
 
       <div className="flex flex-col leading-none">
         <span
           className={`font-display font-extrabold tracking-tight ${textSizes[size]} ${
-            variant === 'light' ? 'text-white' : 'text-[#071426]'
+            variant === 'light' ? 'text-white' : 'text-[#052B38]'
           }`}
         >
-          Serv<span className="text-[#00D084]">ton</span>
+          Serv<span className="text-[#F24E29]">ton</span>
         </span>
         {showDomain && (
           <span
-            className={`text-[10px] font-mono tracking-wider uppercase mt-0.5 ${
-              variant === 'light' ? 'text-slate-400' : 'text-slate-500'
+            className={`text-xs font-mono tracking-wider uppercase mt-1 ${
+              variant === 'light' ? 'text-[#9BC1CC]' : 'text-slate-500'
             }`}
           >
             servton.com

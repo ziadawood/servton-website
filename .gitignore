@@ -6,3 +6,6 @@ dist
 .DS_Store
 *.log
 *.tsbuildinfo
+Servton_Logo.jpeg
+
+.vercel

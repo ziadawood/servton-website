@@ -36,7 +36,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#071426] flex flex-col">
+    <div className="min-h-screen bg-white text-[#052B38] flex flex-col">
       <Navbar
         onOpenTrial={(p) => openTrial(p)}
         onOpenDemo={() => setDemoOpen(true)}
