@@ -139,25 +139,49 @@ jobs:
           echo "prod_url=${PROD_URL}" >> "$GITHUB_OUTPUT"
 
       - name: Optional — Sync GoDaddy DNS via GoDaddy API (if secrets configured)
-        if: ${{ secrets.GODADDY_API_KEY != '' && secrets.GODADDY_API_SECRET != '' }}
         env:
           GODADDY_API_KEY: ${{ secrets.GODADDY_API_KEY }}
           GODADDY_API_SECRET: ${{ secrets.GODADDY_API_SECRET }}
         run: |
-          curl --fail-with-body -sS -X PUT \
-            "https://api.godaddy.com/v1/domains/servton.com/records/A/%40" \
-            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
-            -H "Content-Type: application/json" \
-            -d '[{"data":"216.198.79.1","ttl":600},{"data":"64.29.17.1","ttl":600}]'
+          if [ -n "$GODADDY_API_KEY" ] && [ -n "$GODADDY_API_SECRET" ]; then
+            echo "Syncing servton.com DNS records via GoDaddy API..."
+            curl --fail-with-body -sS -X PUT \
+              "https://api.godaddy.com/v1/domains/servton.com/records/A/%40" \
+              -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d '[{"data":"216.198.79.1","ttl":600},{"data":"64.29.17.1","ttl":600}]'
 
-          curl --fail-with-body -sS -X PUT \
-            "https://api.godaddy.com/v1/domains/servton.com/records/CNAME/www" \
-            -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
-            -H "Content-Type: application/json" \
-            -d '[{"data":"8d99c391c449b36b.vercel-dns-017.com","ttl":600}]'
+            curl --fail-with-body -sS -X PUT \
+              "https://api.godaddy.com/v1/domains/servton.com/records/CNAME/www" \
+              -H "Authorization: sso-key ${GODADDY_API_KEY}:${GODADDY_API_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d '[{"data":"8d99c391c449b36b.vercel-dns-017.com","ttl":600}]'
+          else
+            echo "Skipping GoDaddy API DNS sync (DNS managed directly in GoDaddy dashboard)."
+          fi
 
-      - name: Optional — Sync dist/ to GoDaddy cPanel FTPS (if FTP secrets configured)
-        if: ${{ secrets.GODADDY_FTP_HOST != '' && secrets.GODADDY_FTP_USER != '' && secrets.GODADDY_FTP_PASSWORD != '' }}
+      - name: Check if GoDaddy cPanel FTPS secrets are configured
+        id: check_ftp
+        env:
+          GODADDY_FTP_HOST: ${{ secrets.GODADDY_FTP_HOST }}
+          GODADDY_FTP_USER: ${{ secrets.GODADDY_FTP_USER }}
+          GODADDY_FTP_PASSWORD: ${{ secrets.GODADDY_FTP_PASSWORD }}
+        run: |
+          if [ -n "$GODADDY_FTP_HOST" ] && [ -n "$GODADDY_FTP_USER" ] && [ -n "$GODADDY_FTP_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download verified dist/ for optional GoDaddy FTPS sync
+        if: steps.check_ftp.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: servton-dist-${{ github.sha }}
+          path: dist/
+
+      - name: Optional — Sync dist/ to GoDaddy cPanel FTPS
+        if: steps.check_ftp.outputs.enabled == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.GODADDY_FTP_HOST }}
@@ -165,7 +189,7 @@ jobs:
           password: ${{ secrets.GODADDY_FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ secrets.GODADDY_REMOTE_DIR || '/public_html/' }}
+          server-dir: ${{ vars.GODADDY_REMOTE_DIR || '/public_html/' }}
           dangerous-clean-slate: false
 
       - name: Verify Live HTTPS on servton.com
