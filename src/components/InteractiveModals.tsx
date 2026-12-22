@@ -233,7 +233,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="e.g. Austin, TX"
+                      placeholder="e.g. Dallas, Fort Worth, Plano, Frisco, TX"
                       className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
@@ -245,7 +245,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="(512) 555-0199"
+                      placeholder="(214) 555-0199"
                       className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3.5 text-base outline-none"
                     />
                   </div>
@@ -354,7 +354,7 @@ const demoTimeline = [
     color: 'text-[#FF8A6B]',
     bubbleSender: 'System · Telnyx CCF',
     bubbleText:
-      'Call from (512) 555-0194 went unanswered after 4 rings. Conditional Call Forwarding triggered Servton Ghost Lead Engine.',
+      'Call from (214) 555-0194 went unanswered after 4 rings. Conditional Call Forwarding triggered Servton Ghost Lead Engine.',
   },
   {
     time: '00:18',
@@ -476,7 +476,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                     <Star key={i} className="w-4 h-4 fill-amber-400" />
                   ))}
                   <span className="ml-1.5 text-white">
-                    &quot;Fastest response in Austin — fixed our leak same day!&quot;
+                    &quot;Fastest response in Dallas — fixed our leak same day!&quot;
                   </span>
                 </div>
               )}

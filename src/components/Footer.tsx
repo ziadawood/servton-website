@@ -23,8 +23,9 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <ServtonLogo variant="light" size="md" showDomain />
             <p className="text-base text-[#C8E0E8] leading-relaxed max-w-sm">
-              From call ring to backend revenue. The Revenue Automation OS for US small service
-              businesses — instant AI missed-call recovery, visual CRM, and zero-markup payments.
+              From call ring to backend revenue. Launching across Dallas–Fort Worth, Plano, Frisco,
+              Arlington, Irving &amp; surrounding North Texas communities — instant AI missed-call
+              recovery, visual CRM, and zero-markup payments.
             </p>
             <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#C8E0E8]">
               <a

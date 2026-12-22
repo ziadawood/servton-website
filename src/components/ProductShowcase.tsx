@@ -205,21 +205,21 @@ export const ProductShowcase: React.FC = () => {
                     {[
                       {
                         name: 'James Wilson',
-                        phone: '(512) 555-0194',
+                        phone: '(214) 555-0194',
                         issue: 'Burst pipe under kitchen sink',
                         time: '18s AI reply',
                         active: true,
                       },
                       {
                         name: 'Karen Morales',
-                        phone: '(512) 555-0842',
+                        phone: '(817) 555-0842',
                         issue: 'Water heater pilot won’t light',
                         time: '22s AI reply',
                         active: false,
                       },
                       {
                         name: 'Derek Patel',
-                        phone: '(512) 555-0411',
+                        phone: '(469) 555-0411',
                         issue: 'Emergency shutoff valve leak',
                         time: 'Booked · $420',
                         active: false,
@@ -659,7 +659,7 @@ export const ProductShowcase: React.FC = () => {
                     <div className="rounded-xl bg-[#042530] border border-white/15 p-5 mb-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div className="font-display font-extrabold text-xl text-white">
-                          Mike&apos;s Plumbing · Austin, TX
+                          Mike&apos;s Plumbing · Dallas–Fort Worth, TX
                         </div>
                         <div className="flex items-center gap-1 text-amber-400 text-sm font-bold">
                           <Star className="w-4 h-4 fill-amber-400" /> 4.9 (148)

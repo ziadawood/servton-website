@@ -26,7 +26,7 @@ const simStages = [
     status: 'Incoming Call Ring Intercepted',
     badge: '00:02s · Telnyx CCF',
     badgeColor: 'bg-[#D93815] text-white border-[#D93815]',
-    headline: 'Missed call from James W. (512) 555-0194 caught automatically',
+    headline: 'Missed call from James W. (214) 555-0194 caught automatically',
     detail:
       "You're under a sink on another job. Servton catches the ring via CCF — zero lost lead.",
     recovered: 840,
@@ -171,7 +171,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="ml-1.5 text-white font-extrabold text-base">4.9/5</span>
               </div>
               <span className="text-sm sm:text-[15px] text-white font-medium">
-                Trusted by plumbers, HVAC crews, electricians, salons &amp; med spas across the US
+                Launching across Dallas, Fort Worth, Plano, Frisco, Arlington, Irving &amp;
+                surrounding DFW towns
               </span>
             </div>
           </motion.div>

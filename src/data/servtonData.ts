@@ -23,14 +23,14 @@ export interface IndustryProfile {
 }
 
 export const tickerItems: string[] = [
-  "Mike's Plumbing (Austin, TX) recovered $840 in missed calls this week",
-  "Bella Cuts Salon (Denver, CO) booked 14 appointments via WhatsApp AI",
-  "Apex HVAC Pro (Phoenix, AZ) collected $1,240 via 1-click Stripe invoice",
-  "TR Electrical (Houston, TX) closed 30% faster using Servton Trust Card",
-  "Glow Med Spa (Miami, FL) filled 4 same-day cancellations from waitlist",
-  "River City Plumbing booked $2,100 in emergency repairs while on site",
-  "Summit Auto Care captured $940 while the lead tech was under a lift",
-  "Green Valley Landscaping earned 9 new 5-star Google reviews this month",
+  "Mike's Plumbing (Dallas, TX) recovered $840 in missed calls this week",
+  "Bella Cuts Salon (Plano, TX) booked 14 appointments via WhatsApp AI",
+  "Apex HVAC Pro (Fort Worth, TX) collected $1,240 via 1-click Stripe invoice",
+  "TR Electrical (Frisco, TX) closed 30% faster using Servton Trust Card",
+  "Glow Med Spa (Irving, TX) filled 4 same-day cancellations from waitlist",
+  "River City Plumbing (Arlington, TX) booked $2,100 in emergency repairs on site",
+  "Summit Auto Care (McKinney, TX) captured $940 while the lead tech was under a lift",
+  "Green Valley Landscaping (Richardson, TX) earned 9 new 5-star Google reviews",
 ];
 
 export const heroStats = [
@@ -80,7 +80,7 @@ export const industryProfiles: IndustryProfile[] = [
     sampleIssue: 'AC blowing warm air — house is 84°F with two kids.',
     sampleAiReply:
       "Hi! Thanks for calling Apex Climate HVAC. Our techs are in the field right now — is your AC or heating down? Share your zip code and we'll get you on today's route.",
-    sampleCustomerReply: 'AC stopped cooling in 78704. Compressor outside is humming.',
+    sampleCustomerReply: 'AC stopped cooling in 75024 (Plano). Compressor outside is humming.',
     outcomeLabel: 'Same-Day Tune-Up & Repair',
     outcomeAmount: '$640',
     highlights: [
@@ -197,7 +197,7 @@ export const industryProfiles: IndustryProfile[] = [
       'Smart cancellation waitlist refills open chairs in minutes',
       'Automated rebook reminders every 6–8 weeks',
     ],
-    trustLicense: 'CO Cosmetology #CS-44109',
+    trustLicense: 'TX Cosmetology #CS-44109',
     trustInsurance: 'Beauty & Bodywork Insured',
     trustYears: '7 yrs in business',
     trustRating: '5.0',
@@ -464,7 +464,7 @@ export const testimonials = [
       "I was losing 4–5 calls every week while under a sink or crawling in an attic. Servton catches every missed call and texts the homeowner my license, reviews, and booking form before I've even wiped my hands. It paid for itself six times over in month one.",
     initials: 'MK',
     name: 'Mike Kowalski',
-    role: "Owner, Mike's Plumbing · Austin, TX",
+    role: "Owner, Mike's Plumbing · Dallas, TX",
     metric: '$1,100 recovered in month 1',
     accent: 'bg-[#D93815] text-white',
   },
@@ -475,7 +475,7 @@ export const testimonials = [
       "The WhatsApp AI booking bot changed our salon. Clients tap Chat straight from Google Maps, pick an open chair, and pay the $30 Stripe deposit while I'm doing color. No-shows dropped to almost zero and my calendar fills itself.",
     initials: 'SL',
     name: 'Sarah Lin',
-    role: 'Founder, Bella Cuts Studio · Denver, CO',
+    role: 'Founder, Bella Cuts Studio · Plano, TX',
     metric: '+14 WhatsApp bookings in 2 weeks',
     accent: 'bg-white text-[#073B4C]',
   },
@@ -486,7 +486,7 @@ export const testimonials = [
       "We looked at Housecall Pro and Jobber, but they wanted $200+/mo for bloated software my crew wouldn't touch. Servton's Trust Profile Card alone helps me close 30% faster because homeowners see my master license and 4.9★ rating before we even speak.",
     initials: 'TR',
     name: 'Tom Ramirez',
-    role: 'Owner, TR Master Electrical · Houston, TX',
+    role: 'Owner, TR Master Electrical · Fort Worth, TX',
     metric: '30% faster quote approvals',
     accent: 'bg-[#13637D] text-white',
   },
