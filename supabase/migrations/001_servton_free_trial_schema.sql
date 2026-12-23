@@ -143,6 +143,7 @@ create index if not exists idx_consent_logs_phone on public.compliance_consent_l
 create or replace function public.prevent_consent_mutation()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   raise exception 'compliance_consent_logs is append-only and cannot be modified or deleted';
@@ -184,6 +185,7 @@ create index if not exists idx_login_events_signup on public.login_events (trial
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -211,7 +213,8 @@ alter table public.login_events enable row level security;
 -- ----------------------------------------------------------------------------
 -- 6. DATA SCIENCE & MARKETING ANALYTICS VIEWS
 -- ----------------------------------------------------------------------------
-create or replace view public.v_dfw_trial_pipeline as
+create or replace view public.v_dfw_trial_pipeline
+with (security_invoker = true) as
 select
   ts.id,
   ts.workspace_slug,
@@ -248,7 +251,8 @@ from public.trial_signups ts
 left join public.signup_geo_marketing_telemetry gt on gt.trial_signup_id = ts.id
 order by ts.is_dfw_launch_market desc, ts.icp_lead_score desc, ts.created_at desc;
 
-create or replace view public.v_marketing_attribution_summary as
+create or replace view public.v_marketing_attribution_summary
+with (security_invoker = true) as
 select
   coalesce(gt.utm_source, 'direct_organic') as channel,
   coalesce(gt.utm_campaign, '(none)') as campaign,
@@ -263,3 +267,11 @@ from public.trial_signups ts
 left join public.signup_geo_marketing_telemetry gt on gt.trial_signup_id = ts.id
 group by 1, 2, 3
 order by total_trials desc;
+
+-- Revoke public REST Data API exposure from views & base tables for anon/authenticated
+revoke all on public.trial_signups from anon, authenticated;
+revoke all on public.signup_geo_marketing_telemetry from anon, authenticated;
+revoke all on public.compliance_consent_logs from anon, authenticated;
+revoke all on public.login_events from anon, authenticated;
+revoke all on public.v_dfw_trial_pipeline from anon, authenticated;
+revoke all on public.v_marketing_attribution_summary from anon, authenticated;
