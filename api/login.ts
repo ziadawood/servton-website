@@ -14,15 +14,32 @@ interface LoginPayload {
   redirectTo?: string;
 }
 
-function resolveSafeRedirect(request: Request, requested?: string): string {
-  if (requested && /^https:\/\/([a-z0-9-]+\.)?(servton\.com|vercel\.app)(\/|$)/i.test(requested)) {
-    return requested.split('#')[0].split('?')[0];
+function resolveSafeRedirect(
+  request: Request,
+  mode: 'magic_link' | 'reset_password',
+  requested?: string
+): string {
+  const pathSuffix = mode === 'reset_password' ? '/auth-reset' : '/auth-callback';
+  const originHeader = request.headers.get('origin');
+  const candidates = [requested, originHeader];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    try {
+      const parsed = new URL(raw);
+      if (
+        parsed.protocol === 'https:' &&
+        /^([a-z0-9-]+\.)?(servton\.com|vercel\.app)$/i.test(parsed.hostname)
+      ) {
+        // Always include a path after origin so Supabase glob patterns like
+        // https://*.vercel.app/** and https://servton.com/** match reliably!
+        return `${parsed.origin}${pathSuffix}`;
+      }
+    } catch {
+      // Ignore malformed candidate
+    }
   }
-  const origin = request.headers.get('origin');
-  if (origin && /^https:\/\/([a-z0-9-]+\.)?(servton\.com|vercel\.app)$/i.test(origin)) {
-    return origin;
-  }
-  return 'https://servton.com';
+  return `https://servton.com${pathSuffix}`;
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -96,7 +113,11 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const redirectTo = resolveSafeRedirect(request, body.redirectTo);
+    const redirectTo = resolveSafeRedirect(
+      request,
+      mode === 'reset_password' ? 'reset_password' : 'magic_link',
+      body.redirectTo
+    );
 
     // Ensure a Supabase Auth user exists for this trial account (so OTP / reset emails always work)
     if (!account.auth_user_id) {
@@ -164,6 +185,7 @@ export async function POST(request: Request): Promise<Response> {
 
       return jsonResponse({
         status: 'magic_link_sent',
+        redirectTarget: redirectTo,
         message: `Magic sign-in link sent to ${account.work_email}! Check your inbox (and spam/promotions folder).`,
       });
     }
@@ -191,7 +213,8 @@ export async function POST(request: Request): Promise<Response> {
 
       return jsonResponse({
         status: 'reset_email_sent',
-        message: `Password reset email sent to ${account.work_email}! Click the link in your inbox to set a new password.`,
+        redirectTarget: redirectTo,
+        message: `Password reset email sent to ${account.work_email}! Click the link in your inbox to set a new password right here.`,
       });
     }
 

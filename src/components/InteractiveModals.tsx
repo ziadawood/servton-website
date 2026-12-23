@@ -1080,6 +1080,7 @@ interface LoginModalProps {
   initialEmail?: string;
   magicCallbackToken?: string | null;
   magicCallbackType?: 'magiclink' | 'recovery' | null;
+  initialError?: string | null;
   onClearMagicCallback?: () => void;
   onClose: () => void;
   onSwitchToTrial: (prefillEmail?: string) => void;
@@ -1090,6 +1091,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   initialEmail = '',
   magicCallbackToken = null,
   magicCallbackType = null,
+  initialError = null,
   onClearMagicCallback,
   onClose,
   onSwitchToTrial,
@@ -1107,16 +1109,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   useEffect(() => {
     if (open) {
       if (initialEmail) setEmail(initialEmail);
-      setErrorMsg(null);
+      setErrorMsg(initialError || null);
       setStatusBanner(null);
       setSession(null);
       setPassword('');
       setNewPassword('');
       if (!magicCallbackToken) {
-        setMode('password');
+        setMode(initialError ? 'reset_password' : 'password');
       }
     }
-  }, [open, initialEmail, magicCallbackToken]);
+  }, [open, initialEmail, magicCallbackToken, initialError]);
 
   // Automatically complete Magic Link sign-in when returning from email link
   useEffect(() => {

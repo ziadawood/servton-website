@@ -32,22 +32,46 @@ export default function App() {
   const [loginEmail, setLoginEmail] = useState('');
   const [magicCallbackToken, setMagicCallbackToken] = useState<string | null>(null);
   const [magicCallbackType, setMagicCallbackType] = useState<'magiclink' | 'recovery' | null>(null);
+  const [authCallbackError, setAuthCallbackError] = useState<string | null>(null);
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
 
   useEffect(() => {
     captureInitialAttribution();
 
-    // Handle Supabase Magic Link & Password Recovery redirects (#access_token=...&type=...)
-    if (typeof window !== 'undefined' && window.location.hash.includes('access_token=')) {
-      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-      const token = hashParams.get('access_token');
-      const type = hashParams.get('type');
-      if (token) {
-        setMagicCallbackToken(token);
-        setMagicCallbackType(type === 'recovery' ? 'recovery' : 'magiclink');
-        setLoginOpen(true);
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
+    if (typeof window === 'undefined') return;
+
+    const hashStr = window.location.hash.replace(/^#/, '');
+    const hashParams = new URLSearchParams(hashStr);
+    const queryParams = new URLSearchParams(window.location.search);
+    const pathname = window.location.pathname;
+
+    const errDesc =
+      hashParams.get('error_description') ||
+      queryParams.get('error_description') ||
+      hashParams.get('error') ||
+      queryParams.get('error');
+
+    const token = hashParams.get('access_token') || queryParams.get('access_token');
+    const type = hashParams.get('type') || queryParams.get('type');
+    const isResetPath = pathname.includes('/auth-reset');
+    const isCallbackPath = pathname.includes('/auth-callback');
+
+    if (errDesc) {
+      setAuthCallbackError(errDesc.replace(/\+/g, ' '));
+      setLoginOpen(true);
+      window.history.replaceState(null, '', '/');
+    } else if (token) {
+      setMagicCallbackToken(token);
+      setMagicCallbackType(type === 'recovery' || isResetPath ? 'recovery' : 'magiclink');
+      setAuthCallbackError(null);
+      setLoginOpen(true);
+      window.history.replaceState(null, '', '/');
+    } else if (isResetPath || isCallbackPath) {
+      setAuthCallbackError(
+        'This email link has expired or was already opened. Please request a fresh link below.'
+      );
+      setLoginOpen(true);
+      window.history.replaceState(null, '', '/');
     }
   }, []);
 
@@ -70,6 +94,7 @@ export default function App() {
   const clearMagicCallback = useCallback(() => {
     setMagicCallbackToken(null);
     setMagicCallbackType(null);
+    setAuthCallbackError(null);
   }, []);
 
   return (
@@ -133,6 +158,7 @@ export default function App() {
         initialEmail={loginEmail}
         magicCallbackToken={magicCallbackToken}
         magicCallbackType={magicCallbackType}
+        initialError={authCallbackError}
         onClearMagicCallback={clearMagicCallback}
         onClose={() => setLoginOpen(false)}
         onSwitchToTrial={(email) => openTrial('starter', email || '', 'login_modal_switch')}
