@@ -8,12 +8,14 @@ interface FooterProps {
   onOpenLegal: (doc: LegalDocType) => void;
   onOpenDemo: () => void;
   onOpenTrial: (plan?: 'starter' | 'pro') => void;
+  onOpenLogin: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenLegal,
   onOpenDemo,
   onOpenTrial,
+  onOpenLogin,
 }) => {
   return (
     <footer className="bg-[#042530] text-[#EAF4F7] pt-16 pb-10 border-t border-white/12">
@@ -150,13 +152,20 @@ export const Footer: React.FC<FooterProps> = ({
                   Clinics &amp; Wellness
                 </a>
               </li>
-              <li className="pt-2">
+              <li className="pt-2 flex flex-col items-start gap-2">
                 <button
                   type="button"
                   onClick={() => onOpenTrial()}
                   className="text-[#FF9578] font-bold hover:underline cursor-pointer"
                 >
                   Start 14-day trial →
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenLogin}
+                  className="text-white font-semibold hover:text-[#FFA891] hover:underline cursor-pointer"
+                >
+                  Member Sign In →
                 </button>
               </li>
             </ul>

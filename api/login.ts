@@ -1,6 +1,8 @@
 import {
   extractGeoAndIp,
   getSupabaseAdmin,
+  getSupabasePublicAuth,
+  hashPassword,
   jsonResponse,
   verifyPassword,
 } from './_lib/servtonBackend.js';
@@ -8,13 +10,26 @@ import {
 interface LoginPayload {
   email: string;
   password?: string;
-  mode: 'password' | 'magic_link';
+  mode: 'password' | 'magic_link' | 'reset_password';
+  redirectTo?: string;
+}
+
+function resolveSafeRedirect(request: Request, requested?: string): string {
+  if (requested && /^https:\/\/([a-z0-9-]+\.)?(servton\.com|vercel\.app)(\/|$)/i.test(requested)) {
+    return requested.split('#')[0].split('?')[0];
+  }
+  const origin = request.headers.get('origin');
+  if (origin && /^https:\/\/([a-z0-9-]+\.)?(servton\.com|vercel\.app)$/i.test(origin)) {
+    return origin;
+  }
+  return 'https://servton.com';
 }
 
 export async function POST(request: Request): Promise<Response> {
   try {
     const supabase = getSupabaseAdmin();
-    if (!supabase) {
+    const supabaseAuth = getSupabasePublicAuth();
+    if (!supabase || !supabaseAuth) {
       console.error('[api/login] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
       return jsonResponse(
         {
@@ -28,7 +43,12 @@ export async function POST(request: Request): Promise<Response> {
 
     const body = (await request.json()) as Partial<LoginPayload>;
     const email = (body.email || '').trim().toLowerCase();
-    const mode = body.mode === 'magic_link' ? 'magic_link' : 'password';
+    const mode =
+      body.mode === 'magic_link'
+        ? 'magic_link'
+        : body.mode === 'reset_password'
+        ? 'reset_password'
+        : 'password';
     const password = body.password || '';
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -40,9 +60,9 @@ export async function POST(request: Request): Promise<Response> {
     const { data: account, error: lookupErr } = await supabase
       .from('trial_signups')
       .select(
-        'id, workspace_slug, owner_full_name, work_email, password_hash, business_name, business_track, industry, service_city, service_state, is_dfw_launch_market, selected_plan, trial_starts_at, trial_ends_at, trial_status, estimated_monthly_recovery_usd'
+        'id, auth_user_id, workspace_slug, owner_full_name, work_email, password_hash, business_name, business_track, industry, service_city, service_state, is_dfw_launch_market, selected_plan, trial_starts_at, trial_ends_at, trial_status, estimated_monthly_recovery_usd'
       )
-      .eq('work_email', email)
+      .ilike('work_email', email)
       .maybeSingle();
 
     if (lookupErr) {
@@ -54,7 +74,7 @@ export async function POST(request: Request): Promise<Response> {
       await supabase.from('login_events').insert({
         trial_signup_id: null,
         email_attempted: email,
-        login_method: mode,
+        login_method: mode === 'reset_password' ? 'magic_link' : mode,
         outcome: 'account_not_found',
         ip_address: geo.ipAddress,
         ip_hash: geo.ipHash,
@@ -76,7 +96,56 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
+    const redirectTo = resolveSafeRedirect(request, body.redirectTo);
+
+    // Ensure a Supabase Auth user exists for this trial account (so OTP / reset emails always work)
+    if (!account.auth_user_id) {
+      try {
+        const { data: createdAuth } = await supabase.auth.admin.createUser({
+          email: account.work_email,
+          email_confirm: true,
+          user_metadata: {
+            owner_full_name: account.owner_full_name,
+            business_name: account.business_name,
+            workspace_slug: account.workspace_slug,
+          },
+        });
+        if (createdAuth?.user?.id) {
+          await supabase
+            .from('trial_signups')
+            .update({ auth_user_id: createdAuth.user.id })
+            .eq('id', account.id);
+        }
+      } catch (e) {
+        console.error('[api/login] Backfill auth user non-fatal:', e);
+      }
+    }
+
+    // MODE 1: REAL MAGIC LINK EMAIL VIA SUPABASE AUTH
     if (mode === 'magic_link') {
+      const { error: otpErr } = await supabaseAuth.auth.signInWithOtp({
+        email: account.work_email,
+        options: {
+          shouldCreateUser: false,
+          emailRedirectTo: redirectTo,
+        },
+      });
+
+      if (otpErr) {
+        console.error('[api/login] Supabase signInWithOtp failed:', otpErr);
+        const isRateLimit =
+          otpErr.status === 429 || /rate limit|too many/i.test(otpErr.message || '');
+        return jsonResponse(
+          {
+            error: isRateLimit
+              ? 'Email rate limit reached (Supabase free tier allows a few emails/hour). Please wait a few minutes or sign in with your password.'
+              : `Could not send Magic Link email: ${otpErr.message}`,
+            code: isRateLimit ? 'RATE_LIMITED' : 'OTP_SEND_FAILED',
+          },
+          isRateLimit ? 429 : 502
+        );
+      }
+
       await supabase.from('login_events').insert({
         trial_signup_id: account.id,
         email_attempted: email,
@@ -95,15 +164,63 @@ export async function POST(request: Request): Promise<Response> {
 
       return jsonResponse({
         status: 'magic_link_sent',
-        message: `Sign-in link logged & queued for ${email}.`,
+        message: `Magic sign-in link sent to ${account.work_email}! Check your inbox (and spam/promotions folder).`,
       });
     }
 
+    // MODE 2: REAL PASSWORD RESET EMAIL VIA SUPABASE AUTH
+    if (mode === 'reset_password') {
+      const { error: resetErr } = await supabaseAuth.auth.resetPasswordForEmail(
+        account.work_email,
+        { redirectTo }
+      );
+
+      if (resetErr) {
+        console.error('[api/login] Supabase resetPasswordForEmail failed:', resetErr);
+        const isRateLimit =
+          resetErr.status === 429 || /rate limit|too many/i.test(resetErr.message || '');
+        return jsonResponse(
+          {
+            error: isRateLimit
+              ? 'Email rate limit reached. Please wait a few minutes before requesting another reset link.'
+              : `Could not send password reset email: ${resetErr.message}`,
+          },
+          isRateLimit ? 429 : 502
+        );
+      }
+
+      return jsonResponse({
+        status: 'reset_email_sent',
+        message: `Password reset email sent to ${account.work_email}! Click the link in your inbox to set a new password.`,
+      });
+    }
+
+    // MODE 3: PASSWORD LOGIN (Verifies both scrypt hash AND Supabase Auth fallback!)
     if (!password) {
       return jsonResponse({ error: 'Please enter your password.' }, 400);
     }
 
-    const valid = verifyPassword(password, account.password_hash);
+    let valid =
+      verifyPassword(password, account.password_hash) ||
+      (password !== password.trim() && verifyPassword(password.trim(), account.password_hash));
+
+    // Fallback: verify against Supabase Auth (in case user updated password via reset link)
+    if (!valid) {
+      const { data: authSignIn, error: authErr } =
+        await supabaseAuth.auth.signInWithPassword({
+          email: account.work_email,
+          password,
+        });
+      if (!authErr && authSignIn?.user) {
+        valid = true;
+        // Sync updated password hash back to trial_signups
+        await supabase
+          .from('trial_signups')
+          .update({ password_hash: hashPassword(password) })
+          .eq('id', account.id);
+      }
+    }
+
     if (!valid) {
       await supabase.from('login_events').insert({
         trial_signup_id: account.id,
@@ -121,7 +238,14 @@ export async function POST(request: Request): Promise<Response> {
         device_type: geo.deviceType,
       });
 
-      return jsonResponse({ error: 'Incorrect email or password.' }, 401);
+      return jsonResponse(
+        {
+          error:
+            'Incorrect email or password. Use the eye icon to check your typing, click "Forgot password?", or sign in with a Magic Link.',
+          code: 'INVALID_PASSWORD',
+        },
+        401
+      );
     }
 
     const nowIso = new Date().toISOString();

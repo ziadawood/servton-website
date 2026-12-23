@@ -18,6 +18,7 @@ import { heroStats } from '../data/servtonData';
 interface HeroSectionProps {
   onOpenTrial: (plan?: 'starter' | 'pro', email?: string) => void;
   onOpenDemo: () => void;
+  onOpenLogin: (email?: string) => void;
 }
 
 const simStages = [
@@ -70,6 +71,7 @@ const simStages = [
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenTrial,
   onOpenDemo,
+  onOpenLogin,
 }) => {
   const [email, setEmail] = useState('');
   const [simStep, setSimStep] = useState(1);
@@ -160,6 +162,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <ShieldCheck className="w-4 h-4 text-[#FF8A6B] shrink-0" />
                 Keep your existing number
               </span>
+              <button
+                type="button"
+                onClick={() => onOpenLogin(email.trim() || undefined)}
+                className="text-[#FFA891] hover:text-white font-bold underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                Already registered? Sign in →
+              </button>
             </div>
 
             {/* Social Proof / Reviews Strip — crisp opaque card */}

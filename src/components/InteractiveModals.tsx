@@ -71,7 +71,7 @@ interface TrialModalProps {
   initialEmail?: string;
   triggerSource?: string;
   onClose: () => void;
-  onSwitchToLogin?: () => void;
+  onSwitchToLogin?: (prefillEmail?: string) => void;
 }
 
 export const TrialModal: React.FC<TrialModalProps> = ({
@@ -115,6 +115,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   // Submission State
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [trialResult, setTrialResult] = useState<TrialResult | null>(null);
 
   useEffect(() => {
@@ -123,6 +124,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
       if (initialEmail) setEmail(initialEmail);
       setStep(1);
       setErrorMsg(null);
+      setErrorCode(null);
       setTrialResult(null);
 
       // Silently pre-fill approximate city/state/zip from Vercel Edge geo headers
@@ -197,6 +199,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   const handleFinish = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setErrorCode(null);
 
     if (!termsConsent) {
       setErrorMsg('Please accept the Terms of Service & Privacy Policy to activate your trial.');
@@ -239,6 +242,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
       const data = await res.json();
       if (!res.ok) {
         setErrorMsg(data?.error || 'Could not start your trial. Please check your details.');
+        setErrorCode(data?.code || null);
         setSubmitting(false);
         return;
       }
@@ -364,8 +368,9 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      const targetEmail = trialResult.work_email;
                       onClose();
-                      onSwitchToLogin();
+                      onSwitchToLogin(targetEmail);
                     }}
                     className="flex-1 py-3.5 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base transition-colors cursor-pointer"
                   >
@@ -393,9 +398,24 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               </div>
 
               {errorMsg && (
-                <div className="mb-4 rounded-xl bg-[#FFF1ED] border border-[#D93815] p-3.5 text-sm text-[#B82D0E] font-semibold flex items-start gap-2.5">
-                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
+                <div className="mb-4 rounded-xl bg-[#FFF1ED] border border-[#D93815] p-3.5 text-sm text-[#B82D0E] font-semibold space-y-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  {errorCode === 'EMAIL_ALREADY_EXISTS' && onSwitchToLogin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prefill = email.trim().toLowerCase();
+                        onClose();
+                        onSwitchToLogin(prefill);
+                      }}
+                      className="w-full py-2.5 px-4 rounded-lg bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      Sign In with {email.trim()} →
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -788,6 +808,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                     type="button"
                     onClick={() => {
                       setErrorMsg(null);
+                      setErrorCode(null);
                       setStep((s) => s - 1);
                     }}
                     className="inline-flex items-center gap-1.5 text-base font-bold text-[#1F3B47] hover:text-[#042530] px-3 py-2 cursor-pointer"
@@ -830,6 +851,23 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   </button>
                 )}
               </div>
+
+              {onSwitchToLogin && (
+                <div className="mt-4 pt-3 border-t border-slate-100 text-center text-sm text-[#365663]">
+                  Already have a Servton account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prefill = email.trim().toLowerCase();
+                      onClose();
+                      onSwitchToLogin(prefill || undefined);
+                    }}
+                    className="text-[#B82D0E] font-bold hover:underline cursor-pointer"
+                  >
+                    Sign in here →
+                  </button>
+                </div>
+              )}
             </form>
           )}
         </div>
@@ -1039,38 +1077,115 @@ interface LoggedInSession {
 
 interface LoginModalProps {
   open: boolean;
+  initialEmail?: string;
+  magicCallbackToken?: string | null;
+  magicCallbackType?: 'magiclink' | 'recovery' | null;
+  onClearMagicCallback?: () => void;
   onClose: () => void;
-  onSwitchToTrial: () => void;
+  onSwitchToTrial: (prefillEmail?: string) => void;
 }
 
 export const LoginModal: React.FC<LoginModalProps> = ({
   open,
+  initialEmail = '',
+  magicCallbackToken = null,
+  magicCallbackType = null,
+  onClearMagicCallback,
   onClose,
   onSwitchToTrial,
 }) => {
-  const [mode, setMode] = useState<'password' | 'magic_link'>('password');
-  const [email, setEmail] = useState('');
+  const [mode, setMode] = useState<'password' | 'magic_link' | 'reset_password'>('password');
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [magicSentMsg, setMagicSentMsg] = useState<string | null>(null);
+  const [statusBanner, setStatusBanner] = useState<string | null>(null);
   const [session, setSession] = useState<LoggedInSession | null>(null);
 
   useEffect(() => {
     if (open) {
+      if (initialEmail) setEmail(initialEmail);
       setErrorMsg(null);
-      setMagicSentMsg(null);
+      setStatusBanner(null);
       setSession(null);
       setPassword('');
+      setNewPassword('');
+      if (!magicCallbackToken) {
+        setMode('password');
+      }
     }
-  }, [open]);
+  }, [open, initialEmail, magicCallbackToken]);
+
+  // Automatically complete Magic Link sign-in when returning from email link
+  useEffect(() => {
+    if (!open || !magicCallbackToken || magicCallbackType === 'recovery') return;
+    let active = true;
+    setLoading(true);
+    setErrorMsg(null);
+    fetch('/api/auth-callback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accessToken: magicCallbackToken }),
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!active) return;
+        if (!res.ok) {
+          setErrorMsg(data?.error || 'Sign-in link expired. Please request a fresh link.');
+        } else if (data.session) {
+          setSession(data.session as LoggedInSession);
+          onClearMagicCallback?.();
+        }
+      })
+      .catch(() => {
+        if (active) setErrorMsg('Unable to verify sign-in link.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [open, magicCallbackToken, magicCallbackType, onClearMagicCallback]);
 
   if (!open) return null;
+
+  const handleCompleteRecovery = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!magicCallbackToken) return;
+    setErrorMsg(null);
+    setLoading(true);
+    try {
+      const res = await fetch('/api/auth-callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          accessToken: magicCallbackToken,
+          newPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data?.error || 'Could not update password.');
+        return;
+      }
+      if (data.session) {
+        setSession(data.session as LoggedInSession);
+        onClearMagicCallback?.();
+      }
+    } catch {
+      setErrorMsg('Network error updating password.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    setMagicSentMsg(null);
+    setStatusBanner(null);
     setLoading(true);
     try {
       const res = await fetch('/api/login', {
@@ -1080,6 +1195,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           email: email.trim().toLowerCase(),
           password: mode === 'password' ? password : undefined,
           mode,
+          redirectTo: typeof window !== 'undefined' ? window.location.origin : 'https://servton.com',
         }),
       });
       const data = await res.json();
@@ -1087,8 +1203,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         setErrorMsg(data?.error || 'Sign-in failed. Please verify your details.');
         return;
       }
-      if (data.status === 'magic_link_sent') {
-        setMagicSentMsg(data.message || `Sign-in link queued for ${email}.`);
+      if (data.status === 'magic_link_sent' || data.status === 'reset_email_sent') {
+        setStatusBanner(data.message);
       } else if (data.session) {
         setSession(data.session as LoggedInSession);
       }
@@ -1171,17 +1287,66 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 Close Workspace Preview
               </button>
             </div>
-          ) : magicSentMsg ? (
+          ) : magicCallbackToken && magicCallbackType === 'recovery' ? (
+            <form onSubmit={handleCompleteRecovery} className="space-y-4">
+              <div>
+                <h3 className="font-display font-extrabold text-2xl mb-1">Set a new password</h3>
+                <p className="text-sm text-[#365663]">
+                  Choose a new password (min. 8 characters) for your Servton trial workspace.
+                </p>
+              </div>
+              {errorMsg && (
+                <div className="rounded-xl bg-[#FFF1ED] border border-[#D93815] p-3 text-sm text-[#B82D0E] font-semibold flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+              <div>
+                <label className="block text-sm font-bold text-[#14303B] mb-1.5">
+                  New Password *
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Min. 8 characters"
+                    className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3 pr-11 text-base outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label="Toggle password visibility"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#365663] hover:text-[#042530] cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3.5 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] disabled:opacity-60 text-white font-extrabold text-base cursor-pointer"
+              >
+                {loading ? 'Updating Password...' : 'Save New Password & Sign In →'}
+              </button>
+            </form>
+          ) : statusBanner ? (
             <div className="text-center py-4">
-              <CheckCircle2 className="w-12 h-12 text-[#B82D0E] mx-auto mb-3" />
-              <h3 className="font-display font-extrabold text-2xl mb-2">Sign-in link requested</h3>
-              <p className="text-base text-[#1F3B47] mb-6">{magicSentMsg}</p>
+              <CheckCircle2 className="w-12 h-12 text-[#047857] mx-auto mb-3" />
+              <h3 className="font-display font-extrabold text-2xl mb-2">Check your email</h3>
+              <p className="text-base text-[#1F3B47] mb-6 leading-relaxed">{statusBanner}</p>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  setStatusBanner(null);
+                  setMode('password');
+                }}
                 className="w-full py-3.5 rounded-xl bg-[#073B4C] text-white font-bold text-base cursor-pointer"
               >
-                Done
+                Back to Sign In
               </button>
             </div>
           ) : (
@@ -1193,14 +1358,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#EBF2F4] gap-1">
+              <div className="grid grid-cols-3 p-1 rounded-xl bg-[#EBF2F4] gap-1">
                 <button
                   type="button"
                   onClick={() => {
                     setMode('password');
                     setErrorMsg(null);
                   }}
-                  className={`py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
+                  className={`py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     mode === 'password'
                       ? 'bg-[#073B4C] text-white shadow-xs'
                       : 'text-[#1F3B47]'
@@ -1214,7 +1379,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     setMode('magic_link');
                     setErrorMsg(null);
                   }}
-                  className={`py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
+                  className={`py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     mode === 'magic_link'
                       ? 'bg-[#073B4C] text-white shadow-xs'
                       : 'text-[#1F3B47]'
@@ -1222,12 +1387,52 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 >
                   Magic Link
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('reset_password');
+                    setErrorMsg(null);
+                  }}
+                  className={`py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    mode === 'reset_password'
+                      ? 'bg-[#073B4C] text-white shadow-xs'
+                      : 'text-[#1F3B47]'
+                  }`}
+                >
+                  Reset
+                </button>
               </div>
 
               {errorMsg && (
-                <div className="rounded-xl bg-[#FFF1ED] border border-[#D93815] p-3 text-sm text-[#B82D0E] font-semibold flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
+                <div className="rounded-xl bg-[#FFF1ED] border border-[#D93815] p-3 text-sm text-[#B82D0E] font-semibold space-y-2">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  {mode === 'password' && (
+                    <div className="flex gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode('magic_link');
+                          setErrorMsg(null);
+                        }}
+                        className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#073B4C] text-white text-xs font-bold cursor-pointer"
+                      >
+                        Email Magic Link
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode('reset_password');
+                          setErrorMsg(null);
+                        }}
+                        className="flex-1 py-1.5 px-2.5 rounded-lg border border-[#073B4C] text-[#073B4C] text-xs font-bold cursor-pointer"
+                      >
+                        Reset Password
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1247,17 +1452,37 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
               {mode === 'password' && (
                 <div>
-                  <label className="block text-sm font-bold text-[#14303B] mb-1.5">
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3 text-base outline-none"
-                  />
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-sm font-bold text-[#14303B]">Password</label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode('reset_password');
+                        setErrorMsg(null);
+                      }}
+                      className="text-xs font-bold text-[#B82D0E] hover:underline cursor-pointer"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
+                      className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3 pr-11 text-base outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label="Toggle password visibility"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#365663] hover:text-[#042530] cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -1268,12 +1493,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> Signing in...
+                    <Loader2 className="w-4 h-4 animate-spin" /> Working...
                   </>
                 ) : mode === 'password' ? (
                   'Sign In to Workspace →'
-                ) : (
+                ) : mode === 'magic_link' ? (
                   'Send Magic Login Link →'
+                ) : (
+                  'Send Password Reset Email →'
                 )}
               </button>
 
@@ -1282,8 +1509,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    const prefill = email.trim().toLowerCase();
                     onClose();
-                    onSwitchToTrial();
+                    onSwitchToTrial(prefill || undefined);
                   }}
                   className="text-[#B82D0E] font-bold hover:underline cursor-pointer"
                 >

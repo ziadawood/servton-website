@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { LiveTicker } from './components/LiveTicker';
 import { HeroSection } from './components/HeroSection';
@@ -29,10 +29,26 @@ export default function App() {
   const [trialTriggerSource, setTrialTriggerSource] = useState('cta_button');
   const [demoOpen, setDemoOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [magicCallbackToken, setMagicCallbackToken] = useState<string | null>(null);
+  const [magicCallbackType, setMagicCallbackType] = useState<'magiclink' | 'recovery' | null>(null);
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
 
   useEffect(() => {
     captureInitialAttribution();
+
+    // Handle Supabase Magic Link & Password Recovery redirects (#access_token=...&type=...)
+    if (typeof window !== 'undefined' && window.location.hash.includes('access_token=')) {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const token = hashParams.get('access_token');
+      const type = hashParams.get('type');
+      if (token) {
+        setMagicCallbackToken(token);
+        setMagicCallbackType(type === 'recovery' ? 'recovery' : 'magiclink');
+        setLoginOpen(true);
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
   }, []);
 
   const openTrial = (
@@ -46,12 +62,22 @@ export default function App() {
     setTrialOpen(true);
   };
 
+  const openLogin = (prefillEmail = '') => {
+    if (prefillEmail) setLoginEmail(prefillEmail);
+    setLoginOpen(true);
+  };
+
+  const clearMagicCallback = useCallback(() => {
+    setMagicCallbackToken(null);
+    setMagicCallbackType(null);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-[#042530] flex flex-col">
       <Navbar
         onOpenTrial={(p) => openTrial(p, '', 'navbar_cta')}
         onOpenDemo={() => setDemoOpen(true)}
-        onOpenLogin={() => setLoginOpen(true)}
+        onOpenLogin={() => openLogin()}
       />
 
       <main className="flex-1">
@@ -59,6 +85,7 @@ export default function App() {
         <HeroSection
           onOpenTrial={(p, email) => openTrial(p, email, 'hero_email_bar')}
           onOpenDemo={() => setDemoOpen(true)}
+          onOpenLogin={(email) => openLogin(email)}
         />
         <IndustryTracks onOpenTrial={(p) => openTrial(p, '', 'industry_track')} />
         <ProblemSection />
@@ -68,11 +95,15 @@ export default function App() {
         <ROICalculator onOpenTrial={(p) => openTrial(p, '', 'roi_calculator')} />
         <ComparisonSection />
         <TestimonialsSection />
-        <PricingSection onOpenTrial={(p) => openTrial(p, '', `pricing_${p || 'pro'}`)} />
+        <PricingSection
+          onOpenTrial={(p) => openTrial(p, '', `pricing_${p || 'pro'}`)}
+          onOpenLogin={() => openLogin()}
+        />
         <FAQSection />
         <CTASection
           onOpenTrial={(p) => openTrial(p, '', 'bottom_cta')}
           onOpenDemo={() => setDemoOpen(true)}
+          onOpenLogin={() => openLogin()}
         />
       </main>
 
@@ -80,6 +111,7 @@ export default function App() {
         onOpenLegal={(doc) => setLegalDoc(doc)}
         onOpenDemo={() => setDemoOpen(true)}
         onOpenTrial={(p) => openTrial(p, '', 'footer_cta')}
+        onOpenLogin={() => openLogin()}
       />
 
       {/* Interactive Modals */}
@@ -89,7 +121,7 @@ export default function App() {
         initialEmail={trialEmail}
         triggerSource={trialTriggerSource}
         onClose={() => setTrialOpen(false)}
-        onSwitchToLogin={() => setLoginOpen(true)}
+        onSwitchToLogin={(email) => openLogin(email)}
       />
       <DemoModal
         open={demoOpen}
@@ -98,8 +130,12 @@ export default function App() {
       />
       <LoginModal
         open={loginOpen}
+        initialEmail={loginEmail}
+        magicCallbackToken={magicCallbackToken}
+        magicCallbackType={magicCallbackType}
+        onClearMagicCallback={clearMagicCallback}
         onClose={() => setLoginOpen(false)}
-        onSwitchToTrial={() => openTrial('starter', '', 'login_modal_switch')}
+        onSwitchToTrial={(email) => openTrial('starter', email || '', 'login_modal_switch')}
       />
       <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </div>

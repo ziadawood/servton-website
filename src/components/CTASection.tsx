@@ -4,11 +4,13 @@ import { ArrowRight, Play, ShieldCheck } from 'lucide-react';
 interface CTASectionProps {
   onOpenTrial: (plan?: 'starter' | 'pro') => void;
   onOpenDemo: () => void;
+  onOpenLogin: () => void;
 }
 
 export const CTASection: React.FC<CTASectionProps> = ({
   onOpenTrial,
   onOpenDemo,
+  onOpenLogin,
 }) => {
   return (
     <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
@@ -56,6 +58,14 @@ export const CTASection: React.FC<CTASectionProps> = ({
             <span>Stripe pass-through rates</span>
             <span>•</span>
             <span>Cancel anytime</span>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={onOpenLogin}
+              className="text-[#FFA891] hover:text-white font-bold underline underline-offset-4 cursor-pointer"
+            >
+              Sign in to existing trial →
+            </button>
           </div>
         </div>
       </div>

@@ -4,9 +4,13 @@ import { pricingPlans } from '../data/servtonData';
 
 interface PricingSectionProps {
   onOpenTrial: (plan?: 'starter' | 'pro') => void;
+  onOpenLogin: () => void;
 }
 
-export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) => {
+export const PricingSection: React.FC<PricingSectionProps> = ({
+  onOpenTrial,
+  onOpenLogin,
+}) => {
   const [annual, setAnnual] = useState(false);
 
   return (
@@ -216,9 +220,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenTrial }) =
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-[#1F3B47] font-medium">
-          <ShieldCheck className="w-5 h-5 text-[#B82D0E]" />
-          Cancel anytime in two clicks · Month-to-month · No setup fees
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-[#1F3B47] font-medium">
+          <span className="inline-flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-[#B82D0E]" />
+            Cancel anytime in two clicks · Month-to-month · No setup fees
+          </span>
+          <button
+            type="button"
+            onClick={onOpenLogin}
+            className="text-[#B82D0E] font-bold hover:underline cursor-pointer"
+          >
+            Already have an account? Sign in →
+          </button>
         </div>
       </div>
     </section>
