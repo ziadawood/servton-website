@@ -6,12 +6,16 @@ on:
     paths-ignore:
       - 'servton-mobile/**'
       - 'supabase/**'
+      - 'docs/**'
+      - '.github/CODEOWNERS'
       - '.github/workflows/mobile-eas-release.yml'
   pull_request:
     branches: [main]
     paths-ignore:
       - 'servton-mobile/**'
       - 'supabase/**'
+      - 'docs/**'
+      - '.github/CODEOWNERS'
       - '.github/workflows/mobile-eas-release.yml'
   workflow_dispatch:
 

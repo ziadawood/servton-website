@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Servton — Partner Guide: D-U-N-S, Apple, Google &amp; Expo Developer Accounts</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.48in 0.56in 0.5in 0.56in;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #142830;
+    font-family: "Segoe UI", Inter, -apple-system, Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.44;
+    background: #ffffff;
+  }
+  .banner {
+    background: #042530;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .brand-name {
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand-name span { color: #FF8A6B; }
+  .banner h1 {
+    margin: 6px 0 4px 0;
+    font-size: 15.5pt;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .banner p {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #D4E8EE;
+  }
+  .doc-meta {
+    text-align: right;
+    font-size: 8.8pt;
+    color: #D4E8EE;
+    white-space: nowrap;
+  }
+  .doc-meta strong { color: #FF8A6B; display: block; font-size: 9.5pt; }
+  h2 {
+    font-size: 12.5pt;
+    color: #042530;
+    border-bottom: 2px solid #D93815;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.6pt;
+    color: #073B4C;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px 0; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .callout {
+    background: #FFF1ED;
+    border-left: 4px solid #D93815;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .callout strong { color: #B82D0E; }
+  .info-box {
+    background: #F4F8F9;
+    border: 1px solid #C7DFE6;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 9.3pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #073B4C;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  td {
+    border-bottom: 1px solid #D4E3E8;
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #F8FBFC;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #EEF4F5;
+    color: #042530;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 8.9pt;
+  }
+  .step-card {
+    border: 1px solid #D4E3E8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .step-badge {
+    background: #D93815;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 8.5pt;
+    padding: 3px 9px;
+    border-radius: 999px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cost-badge {
+    background: #E8F2F5;
+    color: #073B4C;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 3px 9px;
+    border-radius: 999px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-break { page-break-before: always; }
+  .footer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid #D4E3E8;
+    font-size: 8.5pt;
+    color: #41565D;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div>
+    <div class="brand-row">
+      <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="#0A495E" stroke="rgba(242,78,41,0.5)" stroke-width="2.5"/>
+        <path d="M36.5 52.5C25.5 49.2 19 42.6 19 33.8C19 22.8 28.4 16 42.5 16H57V9.5L74 23.2L57 37V30.5H42.2C36.6 30.5 33.5 32.8 33.5 36.2C33.5 39.6 36.8 41.8 43.2 41.8H49.2L36.5 52.5Z" fill="#F24E29"/>
+        <path d="M71.5 12.2C77.5 13.6 82.2 18.2 83.6 24.2" stroke="#F24E29" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M72.8 5.2C82.4 7.2 89.8 14.5 91.8 24.1" stroke="#F24E29" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M61.5 47.5C72.5 50.8 79 57.4 79 66.2C79 77.2 69.6 84 55.5 84H41V90.5L24 76.8L41 63V69.5H55.8C61.4 69.5 64.5 67.2 64.5 63.8C64.5 60.4 61.2 58.2 54.8 58.2H48.8L61.5 47.5Z" fill="#FFFFFF"/>
+      </svg>
+      <div class="brand-name">Serv<span>ton</span></div>
+    </div>
+    <h1>Partner Action Guide: Mobile Developer Account Setup</h1>
+    <p>Step-by-step setup for D-U-N-S, Apple Developer (iOS/iPad), Google Play (Android) &amp; Expo EAS</p>
+  </div>
+  <div class="doc-meta">
+    <strong>Lucid Dynamics Inc</strong>
+    Prepared for: Partner Setup<br>
+    Handoff to: Zia Ashraf<br>
+    December 2026
+  </div>
+</div>
+
+<div class="callout">
+  <strong>CRITICAL RULE — Enroll as an ORGANIZATION, NOT Individual:</strong> Both Apple and Google must be opened under <strong>Lucid Dynamics Inc</strong>. Personal Google Play accounts are locked behind a mandatory 12-tester / 14-day closed testing wall, and Apple Individual accounts display a personal name on the App Store instead of Lucid Dynamics Inc.
+</div>
+
+<h2>1. Exact Company Details (Use Identically on Every Form)</h2>
+<p>Apple, Google, and Dun &amp; Bradstreet cross-check your corporate name and address automatically. Copy these values exactly to avoid verification delays:</p>
+<table>
+  <thead>
+    <tr><th style="width: 32%;">Field</th><th>Exact Value to Enter</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Legal Entity Name</strong></td><td>Lucid Dynamics Inc <em>(Delaware corporation)</em></td></tr>
+    <tr><td><strong>App / Brand Name</strong></td><td>Servton</td></tr>
+    <tr><td><strong>App Identifier (iOS &amp; Android)</strong></td><td><code>com.luciddynamics.servton</code></td></tr>
+    <tr><td><strong>Business Address</strong></td><td>15950 N Dallas Pkwy, Ste 401, Dallas, TX 75248, United States</td></tr>
+    <tr><td><strong>Public Website URL</strong></td><td><code>https://www.servton.com</code></td></tr>
+    <tr><td><strong>Privacy Policy URL</strong></td><td><code>https://www.servton.com/privacy</code></td></tr>
+    <tr><td><strong>Terms &amp; SMS Terms URLs</strong></td><td><code>https://www.servton.com/terms</code> &nbsp;|&nbsp; <code>https://www.servton.com/sms-terms</code></td></tr>
+    <tr><td><strong>Support &amp; Privacy Emails</strong></td><td><code>support@servton.com</code> &nbsp;|&nbsp; <code>privacy@servton.com</code></td></tr>
+  </tbody>
+</table>
+
+<h2>2. Documents to Gather Before You Start (15 Minutes)</h2>
+<ul>
+  <li><strong>Delaware Certificate of Incorporation</strong> (PDF scan showing exact legal name <code>Lucid Dynamics Inc</code>).</li>
+  <li><strong>IRS EIN Confirmation Letter (CP-575)</strong> for Lucid Dynamics Inc.</li>
+  <li><strong>Company Credit/Debit Card</strong> (for Apple's $99/yr fee and Google's $25 one-time fee).</li>
+  <li><strong>Government Photo ID</strong> (Driver's License or Passport) of the company officer/representative registering the account.</li>
+  <li><strong>Dedicated Company Developer Email:</strong> Create <code>developer@servton.com</code> (or <code>admin@servton.com</code>) on your GoDaddy / Google Workspace email and turn on 2-Step Verification. Also verify that <code>support@servton.com</code> and <code>privacy@servton.com</code> receive test emails.</li>
+</ul>
+
+<h2>3. Step-by-Step Account Registration</h2>
+
+<div class="step-card">
+  <div class="step-header">
+    <span class="step-badge">STEP 1 — START FIRST</span>
+    <span class="cost-badge">Free · 1–5 Business Days</span>
+  </div>
+  <h3>Obtain / Verify D-U-N-S Number (Required by BOTH Apple &amp; Google)</h3>
+  <ol>
+    <li>Open <code>https://developer.apple.com/enroll/duns-lookup/</code> and sign in with your company Apple Account (<code>developer@servton.com</code>).</li>
+    <li>Search for <strong>Lucid Dynamics Inc</strong> at <code>15950 N Dallas Pkwy, Ste 401, Dallas, TX 75248</code>.</li>
+    <li>If found, record the <strong>9-digit D-U-N-S Number</strong>. If not found, submit the free D&amp;B request directly from that page (Apple expedites D&amp;B issuance in 1–5 business days).</li>
+    <li>Wait for the D&amp;B confirmation email before submitting Apple or Google Play enrollment so their automated lookup matches immediately.</li>
+  </ol>
+</div>
+
+<div class="step-card">
+  <div class="step-header">
+    <span class="step-badge">STEP 2 — APPLE (iPHONE &amp; iPAD)</span>
+    <span class="cost-badge">$99 / year · 2–5 Business Days</span>
+  </div>
+  <h3>Enroll in Apple Developer Program (Organization)</h3>
+  <ol>
+    <li>Create an Apple Account using <code>developer@servton.com</code> and enable <strong>Two-Factor Authentication</strong> on an iPhone, iPad, or Mac.</li>
+    <li>Go to <code>https://developer.apple.com/programs/enroll/</code> (or use the Apple Developer app on iPhone/iPad) and select <strong>Company / Organization</strong>.</li>
+    <li>Enter <strong>Lucid Dynamics Inc</strong>, your <strong>9-digit D-U-N-S Number</strong>, website <code>https://www.servton.com</code>, and company phone number. Confirm you have legal authority to bind Lucid Dynamics Inc.</li>
+    <li>Answer Apple's brief verification phone call (usually within 1–3 business days) and complete the <strong>$99/year</strong> payment.</li>
+    <li>Once active, log into <strong>App Store Connect</strong> (<code>https://appstoreconnect.apple.com</code>):
+      <ul>
+        <li>Go to <strong>Apps → (+) New App</strong> → Select <strong>iOS</strong>, Name: <code>Servton</code>, Primary Language: English (U.S.), Bundle ID: <code>com.luciddynamics.servton</code>, SKU: <code>servton-ios-01</code>.</li>
+        <li>Go to <strong>Users and Access → (+)</strong> and invite Zia with the <strong>Admin</strong> role.</li>
+        <li>Go to <strong>Users and Access → Integrations → App Store Connect API → (+) Generate API Key</strong> (Name: <code>Servton EAS CI</code>, Access: <strong>App Manager</strong>). Download the <code>.p8</code> file once (Apple only shows it once!) and note the <strong>Key ID</strong> and <strong>Issuer ID</strong>.</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="step-card">
+  <div class="step-header">
+    <span class="step-badge">STEP 3 — GOOGLE PLAY (ANDROID)</span>
+    <span class="cost-badge">$25 one-time · 2–5 Business Days</span>
+  </div>
+  <h3>Enroll in Google Play Console (Organization)</h3>
+  <ol>
+    <li>Sign in to <code>https://play.google.com/console/signup</code> using <code>developer@servton.com</code> (with 2-Step Verification enabled).</li>
+    <li>Choose <strong>An organization</strong> (NOT Personal).</li>
+    <li>Create or link the <strong>Google Payments Profile</strong> for <strong>Lucid Dynamics Inc</strong> and enter your <strong>9-digit D-U-N-S Number</strong>.</li>
+    <li>Upload your Delaware Certificate of Incorporation / EIN letter and representative government ID when prompted, then pay the <strong>$25</strong> one-time registration fee.</li>
+    <li>Once verified, inside Google Play Console:
+      <ul>
+        <li>Click <strong>Create app</strong> → App name: <code>Servton</code>, Type: App, Free (subscriptions managed on <code>www.servton.com</code>).</li>
+        <li>Go to <strong>Users and permissions → Invite new users</strong> and invite Zia with <strong>Admin</strong> permissions.</li>
+        <li>Create a <strong>Google Cloud Service Account</strong> (in Google Cloud Console → IAM &amp; Admin → Service Accounts → Create JSON Key), then invite that service account email inside Play Console with <strong>Release Manager</strong> permissions so automated builds can upload directly to Google Play Internal Testing.</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="step-card">
+  <div class="step-header">
+    <span class="step-badge">STEP 4 — EXPO / EAS CLOUD</span>
+    <span class="cost-badge">Free Starter Tier · 5 Minutes</span>
+  </div>
+  <h3>Create Expo Organization for Cloud iOS &amp; Android Builds</h3>
+  <ol>
+    <li>Sign up at <code>https://expo.dev</code> using <code>developer@servton.com</code>.</li>
+    <li>Create an Organization named <code>lucid-dynamics</code> (so builds belong to the company, not an individual).</li>
+    <li>Go to <strong>Organization Settings → Members → Invite</strong> and invite Zia as <strong>Owner</strong>.</li>
+    <li>Go to <strong>Account/Org Settings → Access Tokens → Create Token</strong> named <code>GitHub Actions CI</code> and copy the generated <code>EXPO_TOKEN</code>.</li>
+  </ol>
+</div>
+
+<div class="page-break"></div>
+
+<h2>4. Handoff Checklist: Exactly What to Share Back With Zia</h2>
+<p>Once steps 1–4 are complete, please send Zia the items below so he can link the mobile codebase (<code>servton-mobile/</code>) and automated CI/CD release pipeline to Apple and Google:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Item to Share</th>
+      <th style="width: 25%;">Where to Find It</th>
+      <th style="width: 28%;">Where Zia Uses It</th>
+      <th style="width: 23%;">Security / Sharing Method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>9-Digit D-U-N-S Number</strong></td>
+      <td>D&amp;B confirmation email</td>
+      <td>Company compliance records</td>
+      <td>Email or WhatsApp is fine</td>
+    </tr>
+    <tr>
+      <td><strong>Apple Team ID</strong> (10-char code)</td>
+      <td><code>developer.apple.com</code> → Membership</td>
+      <td><code>servton-mobile/eas.json</code></td>
+      <td>Email or message</td>
+    </tr>
+    <tr>
+      <td><strong>App Store Connect App ID</strong> (numeric <code>ascAppId</code>)</td>
+      <td>App Store Connect → Servton → App Information</td>
+      <td><code>servton-mobile/eas.json</code></td>
+      <td>Email or message</td>
+    </tr>
+    <tr>
+      <td><strong>Company Apple ID Email</strong></td>
+      <td>e.g. <code>developer@servton.com</code></td>
+      <td><code>servton-mobile/eas.json</code></td>
+      <td>Email or message</td>
+    </tr>
+    <tr>
+      <td><strong>App Store Connect Admin Invite</strong></td>
+      <td>App Store Connect → Users &amp; Access</td>
+      <td>Zia manages TestFlight &amp; releases</td>
+      <td>Sent directly via Apple invite email</td>
+    </tr>
+    <tr>
+      <td><strong>Apple API Key (<code>.p8</code> file + Key ID + Issuer ID)</strong></td>
+      <td>App Store Connect → Integrations → API</td>
+      <td>Expo EAS / GitHub Secrets (automated iOS submit)</td>
+      <td><strong>CONFIDENTIAL:</strong> Password manager or encrypted share only</td>
+    </tr>
+    <tr>
+      <td><strong>Google Play Console Admin Invite</strong></td>
+      <td>Play Console → Users &amp; Permissions</td>
+      <td>Zia manages Play Internal &amp; Prod releases</td>
+      <td>Sent directly via Google invite email</td>
+    </tr>
+    <tr>
+      <td><strong>Google Play Service Account JSON</strong></td>
+      <td>Google Cloud → IAM → Service Accounts</td>
+      <td>Expo EAS / GitHub Secrets (automated Android submit)</td>
+      <td><strong>CONFIDENTIAL:</strong> Password manager or encrypted share only</td>
+    </tr>
+    <tr>
+      <td><strong>Expo Org Invite + <code>EXPO_TOKEN</code></strong></td>
+      <td><code>expo.dev</code> → Organization &amp; Access Tokens</td>
+      <td>GitHub Secret <code>EXPO_TOKEN</code> + <code>eas init</code></td>
+      <td><strong>CONFIDENTIAL:</strong> Password manager or encrypted share only</td>
+    </tr>
+    <tr>
+      <td><strong>Inbox Verification</strong></td>
+      <td>GoDaddy / Email hosting</td>
+      <td>Confirm <code>support@servton.com</code> &amp; <code>privacy@servton.com</code> work</td>
+      <td>Reply confirming test email received</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="info-box">
+  <strong>No Password Sharing Needed:</strong> By inviting Zia as an <strong>Admin / Owner</strong> in Apple, Google, and Expo — and generating the Apple <code>.p8</code> API key, Google Service Account JSON, and <code>EXPO_TOKEN</code> — you never need to share your personal Apple/Google passwords or 2FA codes, and company access stays 100% auditable under <strong>Lucid Dynamics Inc</strong>.
+</div>
+
+<div class="footer">
+  <span>© 2026 Lucid Dynamics Inc · Servton Mobile Release Setup</span>
+  <span>15950 N Dallas Pkwy, Ste 401, Dallas, TX 75248 · support@servton.com</span>
+</div>
+
+</body>
+</html>

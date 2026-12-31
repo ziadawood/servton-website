@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Servton — Offshore India API Integration, Git Governance &amp; Code Review Playbook</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.46in 0.55in 0.48in 0.55in;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #142830;
+    font-family: "Segoe UI", Inter, -apple-system, Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.42;
+    background: #ffffff;
+  }
+  .banner {
+    background: #042530;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .banner code {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .brand-name {
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand-name span { color: #FF8A6B; }
+  .banner h1 {
+    margin: 6px 0 4px 0;
+    font-size: 15pt;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .banner p {
+    margin: 0;
+    font-size: 9.3pt;
+    color: #D4E8EE;
+  }
+  .doc-meta {
+    text-align: right;
+    font-size: 8.6pt;
+    color: #D4E8EE;
+    white-space: nowrap;
+  }
+  .doc-meta strong { color: #FF8A6B; display: block; font-size: 9.4pt; }
+  h2 {
+    font-size: 12.2pt;
+    color: #042530;
+    border-bottom: 2px solid #D93815;
+    padding-bottom: 4px;
+    margin: 16px 0 9px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.4pt;
+    color: #073B4C;
+    margin: 10px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px 0; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .callout {
+    background: #FFF1ED;
+    border-left: 4px solid #D93815;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 12px 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .callout strong { color: #B82D0E; }
+  .info-box {
+    background: #F4F8F9;
+    border: 1px solid #C7DFE6;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0 12px 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #073B4C;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  td {
+    border-bottom: 1px solid #D4E3E8;
+    padding: 5.5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #F8FBFC;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #EEF4F5;
+    color: #042530;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 8.6pt;
+  }
+  pre {
+    background: #042530;
+    color: #EAF4F7;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.4pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .template-box {
+    background: #F4F8F9;
+    border: 1.5px dashed #073B4C;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .card {
+    border: 1px solid #D4E3E8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    page-break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  .page-break { page-break-before: always; }
+  .footer {
+    margin-top: 16px;
+    padding-top: 9px;
+    border-top: 1px solid #D4E3E8;
+    font-size: 8.4pt;
+    color: #41565D;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div>
+    <div class="brand-row">
+      <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="#0A495E" stroke="rgba(242,78,41,0.5)" stroke-width="2.5"/>
+        <path d="M36.5 52.5C25.5 49.2 19 42.6 19 33.8C19 22.8 28.4 16 42.5 16H57V9.5L74 23.2L57 37V30.5H42.2C36.6 30.5 33.5 32.8 33.5 36.2C33.5 39.6 36.8 41.8 43.2 41.8H49.2L36.5 52.5Z" fill="#F24E29"/>
+        <path d="M71.5 12.2C77.5 13.6 82.2 18.2 83.6 24.2" stroke="#F24E29" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M72.8 5.2C82.4 7.2 89.8 14.5 91.8 24.1" stroke="#F24E29" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M61.5 47.5C72.5 50.8 79 57.4 79 66.2C79 77.2 69.6 84 55.5 84H41V90.5L24 76.8L41 63V69.5H55.8C61.4 69.5 64.5 67.2 64.5 63.8C64.5 60.4 61.2 58.2 54.8 58.2H48.8L61.5 47.5Z" fill="#FFFFFF"/>
+      </svg>
+      <div class="brand-name">Serv<span>ton</span></div>
+    </div>
+    <h1>Offshore India API Team: Git Integration &amp; Code Review Playbook</h1>
+    <p>Exact items to request, how to merge their separate Git repo into yours, and ongoing PR review controls</p>
+  </div>
+  <div class="doc-meta">
+    <strong>Lucid Dynamics Inc</strong>
+    Owner: Zia Ashraf (<code>ziadawood</code>)<br>
+    Master Repo: <code>servton-website</code><br>
+    December 2026
+  </div>
+</div>
+
+<div class="callout">
+  <strong>Core Governance Principle (IP &amp; Security):</strong> All production source code, Git repositories, database schemas, and third-party API accounts (Telnyx, Stripe, Deepgram, ElevenLabs, OpenAI/Anthropic, Resend, Meta) must live inside <strong>Lucid Dynamics Inc / Zia's GitHub &amp; cloud accounts</strong>. Offshore developers push only to feature branches and submit Pull Requests — <strong>only Zia can approve and merge into <code>main</code></strong>.
+</div>
+
+<h2>1. Exactly What to Ask From the Offshore India Team Right Now</h2>
+<p>Request the following 6 deliverables in a single handoff package before integrating their code:</p>
+
+<table>
+  <thead>
+    <tr><th style="width: 22%;">Category</th><th style="width: 48%;">Exact Item to Request</th><th style="width: 30%;">Why You Need It</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Git Repository &amp; History</strong></td>
+      <td>Git repo URL + temporary Admin/Read access (or a full <code>git bundle</code>) containing all branches, commit history, and tags — plus each developer's GitHub username.</td>
+      <td>Lets us import their code cleanly into your Git with full commit audit trail and add them as collaborators with branch restrictions.</td>
+    </tr>
+    <tr>
+      <td><strong>2. API Contract &amp; Docs</strong></td>
+      <td>OpenAPI 3.0 / Swagger file (<code>openapi.yaml</code> or <code>swagger.json</code>) AND/OR exported Postman Collection listing every endpoint, method, auth header, request payload, response JSON, and error code.</td>
+      <td>Required to connect <code>www.servton.com</code> and <code>servton-mobile</code> (iOS/Android) cleanly without guesswork.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Database &amp; Migrations</strong></td>
+      <td>All SQL migration files (or Prisma/Drizzle/Alembic schema), ER diagram, Row Level Security (RLS) policies, and confirmation of whether they use Supabase (<code>lfvhnhcvnbduzzsntsje</code>) or another Postgres instance.</td>
+      <td>Ensures zero table conflicts with your live <code>trial_signups</code>, <code>compliance_consent_logs</code>, and <code>mobile_leads</code> tables.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Environment &amp; Vendor List</strong></td>
+      <td>Complete <code>.env.example</code> (variable names + descriptions, <strong>no live secrets committed</strong>) and a list of every external service used (Telnyx, Deepgram, ElevenLabs, OpenAI/Anthropic, Stripe, Resend, Meta WhatsApp, Google/Microsoft).</td>
+      <td>Lets you provision keys under Lucid Dynamics Inc accounts and inject secrets safely into Vercel / hosting environments.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Local Run &amp; Test Guide</strong></td>
+      <td>Exact runtime version (Node 22 / Python 3.x), install/build/test commands in <code>README.md</code>, <code>Dockerfile</code> (if any), automated test suite, and a <code>GET /health</code> endpoint.</td>
+      <td>Allows you (and GitHub Actions CI) to run and test every PR automatically before reviewing or merging.</td>
+    </tr>
+    <tr>
+      <td><strong>6. Compliance &amp; Security Proof</strong></td>
+      <td>Written confirmation of: (a) server-side tenant isolation on every query, (b) consent check before any outbound text + instant <code>STOP</code> opt-out honoring, (c) quiet hours (9am–8pm Mon–Sat, 12–8pm Sun), (d) AI Dispatcher never quotes prices or books jobs on calls, (e) zero AI model training on customer data.</td>
+      <td>Required so the API strictly matches your published Privacy Policy, SMS Terms, Terms and Conditions, and Acceptable Use Policy.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>2. How to Integrate Their Separate Git Repo Into Your Git</h2>
+<p>You have two clean options — <strong>Option A (Unified Monorepo)</strong> is recommended for fast solo-owner oversight:</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Option A (Recommended): Unified Monorepo</h3>
+    <p>Import their API into <code>services/api/</code> inside your existing repo <code>ziadawood/servton-website</code> (alongside the website and <code>servton-mobile/</code>). One repo, one PR queue, shared Supabase migrations.</p>
+    <ul>
+      <li>Website deploys only on web changes (<code>paths-ignore</code>).</li>
+      <li>Mobile builds only on <code>servton-mobile/**</code> changes.</li>
+      <li>API CI/CD runs only on <code>services/api/**</code> changes.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Option B: Private Dedicated Repo (Under Zia's Org)</h3>
+    <p>Create a private repo <code>ziadawood/servton-api</code> owned by you. Mirror their repo into it, revoke/archive their external repo, and add India developers only to <code>servton-api</code>.</p>
+    <ul>
+      <li>Best if you want offshore developers unable to view website/mobile code.</li>
+      <li>Still enforces identical PR &amp; branch protection rules on <code>main</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Exact Commands to Import Their Repo Preserving Full Commit History (Option A)</h3>
+<pre># Inside c:\Users\Zia Ashraf\OneDrive\Desktop\MyApps\Servton_WebSite
+git remote add india-api &lt;THEIR_GIT_REPO_URL&gt;
+git fetch india-api
+# Pull their code cleanly into services/api/ with full history preserved:
+git subtree add --prefix=services/api india-api main
+git push origin main</pre>
+<p><em>After import:</em> Archive or make their old external repo read-only so 100% of future work happens in <strong>your</strong> GitHub repository via Pull Requests.</p>
+
+<h2>3. Going Forward: Branch Protection &amp; Code Review Workflow</h2>
+<p>Once their code is in your repository, configure these GitHub settings once (takes 2 minutes in GitHub → Settings → Rules / Branches):</p>
+
+<ol>
+  <li><strong>Add India Developers as Collaborators (Role: <code>Write</code>, NOT <code>Admin</code>):</strong> They can create branches and open Pull Requests, but cannot change repository settings, secrets, or deployment environments.</li>
+  <li><strong>Protect the <code>main</code> Branch:</strong>
+    <ul>
+      <li>Enable <strong>Require a pull request before merging</strong> (Required approvals: <strong>1</strong>).</li>
+      <li>Enable <strong>Require review from Code Owners</strong> (add <code>.github/CODEOWNERS</code> with <code>* @ziadawood</code> so every PR automatically assigns Zia as required reviewer).</li>
+      <li>Enable <strong>Require status checks to pass</strong> (automated build, lint, tests, and secret scanner).</li>
+      <li>Enable <strong>Block force pushes</strong> and <strong>Restrict deletions</strong>.</li>
+    </ul>
+  </li>
+  <li><strong>Daily Development Flow:</strong>
+    <ul>
+      <li>Offshore dev pulls latest <code>main</code> → creates branch <code>feat/whatsapp-webhook</code> or <code>fix/quote-pdf</code>.</li>
+      <li>Pushes commits and opens a <strong>Pull Request</strong> with summary, test proof, and any new env vars.</li>
+      <li>GitHub Actions automatically runs typecheck, unit tests, and secret scan.</li>
+      <li><strong>Zia reviews the diff on GitHub</strong> (or asks AI to audit the PR diff!), leaves line-by-line comments if changes are needed, or clicks <strong>Approve &amp; Squash Merge</strong>.</li>
+      <li>Merging deploys automatically to <strong>Staging</strong> → after Zia verifies Staging, Zia clicks <strong>Approve Production</strong>.</li>
+    </ul>
+  </li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>4. Zia's 10-Point Code Review Checklist (Before Approving Any PR)</h2>
+<table>
+  <thead>
+    <tr><th style="width: 6%;">#</th><th style="width: 28%;">Check</th><th>What to Verify in the Pull Request Diff</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><strong>No Hardcoded Secrets</strong></td><td>Zero API keys, tokens, DB passwords, or <code>.env</code> files in code. All credentials read from <code>process.env</code> / secrets.</td></tr>
+    <tr><td>2</td><td><strong>Strict Tenant Isolation</strong></td><td>Every DB query scopes by authenticated user's <code>trial_signup_id</code> / <code>business_id</code>. No cross-business data leaks.</td></tr>
+    <tr><td>3</td><td><strong>Texting Consent &amp; STOP</strong></td><td>Outbound texts check prior opt-in consent and carrier approval status; <code>STOP</code> immediately blocks future texts.</td></tr>
+    <tr><td>4</td><td><strong>AI Dispatcher Guardrails</strong></td><td>AI voice/chat prompt never quotes prices, books jobs, or promises arrival times; keeps recording disclosure intact.</td></tr>
+    <tr><td>5</td><td><strong>Stripe Direct / Zero Markup</strong></td><td>Payments settle to the business's own Stripe account; no hidden Servton fee markup or card surcharge added.</td></tr>
+    <tr><td>6</td><td><strong>Input Validation &amp; SQL Safety</strong></td><td>All request bodies validated (Zod/Pydantic); parameterized queries only (zero string-concatenated SQL).</td></tr>
+    <tr><td>7</td><td><strong>No PII in Logs / Errors</strong></td><td>Stack traces, passwords, tokens, and full phone/card numbers are never exposed in API responses or logs.</td></tr>
+    <tr><td>8</td><td><strong>Database Migrations Safe</strong></td><td>Schema changes are additive migration files — never destructive <code>DROP TABLE</code>/<code>DROP COLUMN</code> without backup plan.</td></tr>
+    <tr><td>9</td><td><strong>API Contract &amp; Tests Pass</strong></td><td>OpenAPI spec updated for new endpoints; automated CI checks and unit/integration tests are green.</td></tr>
+    <tr><td>10</td><td><strong>Clean Focused Diff</strong></td><td>PR changes only the files relevant to the assigned ticket — no stray edits to website, legal pages, or CI workflows.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Ready-to-Send Message to Your India Engineering Team</h2>
+<div class="template-box">
+  <strong>Subject:</strong> Servton API Integration &amp; Git Handoff Checklist<br><br>
+  Hi Team,<br><br>
+  We have launched the updated Servton website (<code>www.servton.com</code>) and set up our mobile app codebase (iOS, iPad &amp; Android) under our master GitHub repository. To integrate your API work smoothly and establish a unified review and deployment workflow going forward, please share the following by [Date]:<br><br>
+  1. <strong>Git Repository Access:</strong> Please share your API Git repo URL and grant read/admin access to GitHub user <code>ziadawood</code> (plus send me each developer's GitHub username so I can invite you to our master repo).<br>
+  2. <strong>API Documentation:</strong> OpenAPI/Swagger spec (<code>openapi.yaml</code>) or exported Postman collection with sample requests, auth headers, and response schemas.<br>
+  3. <strong>Database &amp; Migrations:</strong> All SQL migration files / schema definitions and confirmation of which database environment you are currently using (our production Supabase project is already live).<br>
+  4. <strong>Environment &amp; Third-Party Services:</strong> A complete <code>.env.example</code> (no live keys in Git) and list of all third-party integrations used (Telnyx, Deepgram, ElevenLabs, OpenAI/Anthropic, Stripe, Resend, WhatsApp, Google/Microsoft) so all production keys are issued under Lucid Dynamics Inc.<br>
+  5. <strong>Run &amp; Test Instructions:</strong> Updated <code>README.md</code> with exact setup, test commands, and health-check endpoint.<br><br>
+  Once imported, all future development will follow a Pull Request workflow (feature branches → automated CI checks → my review &amp; merge → Staging → Production). Please let me know if you have any questions.<br><br>
+  Thanks,<br>
+  Zia
+</div>
+
+<div class="footer">
+  <span>© 2026 Lucid Dynamics Inc · Engineering Governance &amp; Offshore Integration Guide</span>
+  <span>Confidential — Internal Use Only · www.servton.com</span>
+</div>
+
+</body>
+</html>
