@@ -221,14 +221,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </AnimatePresence>
 
               {/* Step progress pills */}
-              <div className="grid grid-cols-4 gap-2 mb-5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
                 {['1. Missed call', '2. Dispatcher', '3. Lead board', '4. Paid'].map(
                   (label, idx) => (
                     <button
                       key={label}
                       type="button"
                       onClick={() => setSimStep(idx)}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      className={`min-h-[40px] py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         simStep === idx
                           ? 'bg-[#D93815] text-white shadow'
                           : idx < simStep

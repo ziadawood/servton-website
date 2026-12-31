@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenLogin,
 }) => {
   return (
-    <footer className="bg-[#042530] text-[#EAF4F7] pt-16 pb-10 border-t border-white/12">
+    <footer className="bg-[#042530] text-[#EAF4F7] pt-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] border-t border-white/12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/12">
           {/* Brand Column */}
@@ -164,17 +164,37 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#C8E0E8]">
           <div>© 2026 Lucid Dynamics Inc. Servton is a service of Lucid Dynamics Inc.</div>
-          <nav aria-label="Legal pages" className="flex flex-wrap items-center gap-6">
-            <a href="/privacy" className="hover:text-white transition-colors">
+          <nav aria-label="Legal pages" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 hover:text-white transition-colors"
+            >
               Privacy Policy
             </a>
-            <a href="/sms-terms" className="hover:text-white transition-colors">
+            <a
+              href="/sms-terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 hover:text-white transition-colors"
+            >
               SMS Terms
             </a>
-            <a href="/terms" className="hover:text-white transition-colors">
+            <a
+              href="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 hover:text-white transition-colors"
+            >
               Terms and Conditions
             </a>
-            <a href="/acceptable-use" className="hover:text-white transition-colors">
+            <a
+              href="/acceptable-use"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-1 hover:text-white transition-colors"
+            >
               Acceptable Use Policy
             </a>
           </nav>

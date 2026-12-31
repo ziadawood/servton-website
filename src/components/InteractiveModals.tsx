@@ -253,8 +253,8 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   const industryOptions = track === 'trades' ? TRADE_INDUSTRIES : APPOINTMENT_INDUSTRIES;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-[#042530]/88 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-xl rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden my-auto max-h-[94vh] flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-4 bg-[#042530]/88 backdrop-blur-sm overflow-y-auto overscroll-contain">
+      <div className="relative w-full max-w-xl rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden my-auto max-h-[92dvh] flex flex-col">
         {/* Top bar */}
         <div className="bg-[#073B4C] text-white px-6 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -595,8 +595,8 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                     </span>
                   </label>
 
-                  <div className="grid grid-cols-12 gap-2.5">
-                    <div className="col-span-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
+                    <div className="col-span-2 sm:col-span-6">
                       <label className="block text-sm font-bold text-[#14303B] mb-1">
                         Primary City *
                       </label>
@@ -609,7 +609,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                       />
                     </div>
-                    <div className="col-span-3">
+                    <div className="col-span-1 sm:col-span-3">
                       <label className="block text-sm font-bold text-[#14303B] mb-1">State</label>
                       <input
                         type="text"
@@ -620,7 +620,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none uppercase"
                       />
                     </div>
-                    <div className="col-span-3">
+                    <div className="col-span-1 sm:col-span-3">
                       <label className="block text-sm font-bold text-[#14303B] mb-1">ZIP</label>
                       <input
                         type="text"
@@ -938,9 +938,9 @@ export const DemoModal: React.FC<DemoModalProps> = ({
   const Icon = current.icon;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/88 backdrop-blur-sm">
-      <div className="relative w-full max-w-2xl rounded-3xl bg-[#073B4C] text-white shadow-2xl border border-white/18 overflow-hidden">
-        <div className="px-6 py-5 bg-[#042530] border-b border-white/12 flex items-center justify-between">
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-4 bg-[#042530]/88 backdrop-blur-sm overflow-y-auto overscroll-contain">
+      <div className="relative w-full max-w-2xl rounded-3xl bg-[#073B4C] text-white shadow-2xl border border-white/18 overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 bg-[#042530] border-b border-white/12 flex items-center justify-between shrink-0">
           <div>
             <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF9578]">
               Example Walkthrough
@@ -959,7 +959,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8 overflow-y-auto overscroll-contain">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
             {demoTimeline.map((item, idx) => (
               <button
@@ -1204,9 +1204,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/85 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden">
-        <div className="bg-[#073B4C] text-white px-6 py-5 flex items-center justify-between">
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-4 bg-[#042530]/85 backdrop-blur-sm overflow-y-auto overscroll-contain">
+      <div className="w-full max-w-md rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+        <div className="bg-[#073B4C] text-white px-6 py-5 flex items-center justify-between shrink-0">
           <ServtonLogo variant="light" size="sm" showDomain />
           <button
             type="button"
@@ -1218,7 +1218,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8 overflow-y-auto overscroll-contain">
           {session ? (
             <div className="space-y-4">
               <div className="flex items-center gap-3">

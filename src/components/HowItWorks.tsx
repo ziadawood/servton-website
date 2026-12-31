@@ -21,9 +21,9 @@ export const HowItWorks: React.FC = () => {
         </div>
 
         {/* 5-Step Flow */}
-        <div className="relative grid md:grid-cols-5 gap-5 mb-20">
+        <div className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-20">
           {/* Desktop connector line */}
-          <div className="hidden md:block absolute top-10 left-10 right-10 h-0.5 bg-gradient-to-r from-[#F24E29]/50 via-[#073B4C]/35 to-[#F24E29]/50 pointer-events-none" />
+          <div className="hidden lg:block absolute top-10 left-10 right-10 h-0.5 bg-gradient-to-r from-[#F24E29]/50 via-[#073B4C]/35 to-[#F24E29]/50 pointer-events-none" />
 
           {howItWorksSteps.map((step, i) => (
             <motion.div
@@ -39,7 +39,7 @@ export const HowItWorks: React.FC = () => {
                   {step.step}
                 </div>
                 {i < howItWorksSteps.length - 1 && (
-                  <ArrowRight className="w-5 h-5 text-[#9BBAC5] md:hidden" />
+                  <ArrowRight className="w-5 h-5 text-[#9BBAC5] lg:hidden" />
                 )}
               </div>
 

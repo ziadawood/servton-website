@@ -57,47 +57,50 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </nav>
 
-        {/* Desktop CTAs */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Desktop & Tablet CTAs + Menu Trigger */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="hidden md:flex items-center gap-2 lg:gap-3">
+            <button
+              type="button"
+              onClick={onOpenDemo}
+              className="hidden xl:inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF9578] hover:text-[#FFA891] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              Example Walkthrough
+            </button>
+            <button
+              type="button"
+              onClick={onOpenLogin}
+              className="text-[15px] font-semibold text-[#EAF4F7] hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              Log in
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTrial()}
+              className="inline-flex items-center gap-1.5 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-bold text-[15px] px-4 sm:px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#F24E29]/30 hover:-translate-y-0.5 cursor-pointer"
+            >
+              Start free trial
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Mobile & Tablet menu trigger (visible on phones & iPad portrait <1024px) */}
           <button
             type="button"
-            onClick={onOpenDemo}
-            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF9578] hover:text-[#FFA891] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
+            className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-100 hover:bg-white/10 transition-colors cursor-pointer"
           >
-            <Play className="w-4 h-4 fill-current" />
-            Example Walkthrough
-          </button>
-          <button
-            type="button"
-            onClick={onOpenLogin}
-            className="text-[15px] font-semibold text-[#EAF4F7] hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
-          >
-            Log in
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenTrial()}
-            className="inline-flex items-center gap-1.5 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-bold text-[15px] px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#F24E29]/30 hover:-translate-y-0.5 cursor-pointer"
-          >
-            Start free trial
-            <ArrowRight className="w-4 h-4" />
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
-
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle Menu"
-          className="md:hidden p-2 rounded-lg text-slate-100 hover:bg-white/10 transition-colors cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile & Tablet Dropdown (<1024px) */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#042530] border-t border-white/12 px-5 pt-4 pb-6 space-y-4 shadow-2xl">
+        <div className="lg:hidden bg-[#042530] border-t border-white/12 px-5 pt-4 pb-6 space-y-4 shadow-2xl max-h-[calc(100dvh-74px)] overflow-y-auto overscroll-contain">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
