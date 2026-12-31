@@ -5,7 +5,6 @@ import {
   Kanban,
   MessageCircle,
   CreditCard,
-  Globe,
   PhoneMissed,
   ArrowRight,
   CheckCircle2,
@@ -14,7 +13,7 @@ import {
   Mail,
 } from 'lucide-react';
 
-type TabId = 'ai' | 'kanban' | 'whatsapp' | 'payments' | 'website';
+type TabId = 'ai' | 'kanban' | 'whatsapp' | 'payments';
 
 interface BoardLead {
   id: string;
@@ -65,7 +64,6 @@ const tabs: { id: TabId; label: string; icon: React.ElementType }[] = [
   { id: 'kanban', label: 'Lead board', icon: Kanban },
   { id: 'whatsapp', label: 'WhatsApp chat', icon: MessageCircle },
   { id: 'payments', label: 'Quotes and payments', icon: CreditCard },
-  { id: 'website', label: 'Website add-on', icon: Globe },
 ];
 
 export const ProductShowcase: React.FC = () => {
@@ -527,64 +525,6 @@ export const ProductShowcase: React.FC = () => {
                         After the job, every customer gets an email with your Google review link.
                       </div>
                     </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* TAB 5: WEBSITE ADD-ON */}
-              {activeTab === 'website' && (
-                <motion.div
-                  key="website"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  className="grid lg:grid-cols-12 gap-6 items-center"
-                >
-                  <div className="lg:col-span-7 rounded-2xl bg-[#073B4C] border border-white/15 p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
-                      <div className="flex items-center gap-2 text-sm font-mono text-white">
-                        <Globe className="w-4 h-4 text-[#FF9578]" />
-                        Example business website
-                      </div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1 rounded-full">
-                        Example
-                      </span>
-                    </div>
-
-                    <div className="rounded-xl bg-[#042530] border border-white/15 p-5">
-                      <div className="font-display font-extrabold text-xl text-white mb-2">
-                        Example Plumbing · Dallas–Fort Worth, TX
-                      </div>
-                      <p className="text-sm text-[#EAF4F7] mb-5 leading-relaxed">
-                        A clear page with your services, contact details, Google profile link, chat
-                        option and online booking link.
-                      </p>
-                      <div className="flex flex-wrap gap-2.5">
-                        <span className="bg-[#D93815] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
-                          Call Business
-                        </span>
-                        <span className="bg-white/12 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg">
-                          WhatsApp Chat
-                        </span>
-                        <span className="bg-white/12 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg">
-                          Book Online
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white bg-[#D93815] px-3.5 py-1.5 rounded-full">
-                      $149 once, then $5 a month
-                    </div>
-                    <h4 className="font-display font-extrabold text-3xl text-white">
-                      Website and Google setup
-                    </h4>
-                    <p className="text-base text-[#EAF4F7] leading-relaxed">
-                      We build you a simple website and set up your Google profile, with your chat
-                      and booking link in place.
-                    </p>
                   </div>
                 </motion.div>
               )}

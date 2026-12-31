@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Globe, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { pricingPlans } from '../data/servtonData';
 
 interface PricingSectionProps {
@@ -132,7 +132,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         </div>
 
         {/* W-28: Notes under the plans */}
-        <div className="max-w-5xl mx-auto rounded-2xl bg-white border border-[#D4E3E8] p-6 mb-8 space-y-2.5 text-sm sm:text-base text-[#1F3B47] leading-relaxed">
+        <div className="max-w-5xl mx-auto rounded-2xl bg-white border border-[#D4E3E8] p-6 space-y-2.5 text-sm sm:text-base text-[#1F3B47] leading-relaxed">
           <p>
             Stripe&apos;s standard fees apply: 2.9% + $0.30 for cards. Membership billing adds
             Stripe&apos;s 0.7%. Servton adds no markup.
@@ -141,33 +141,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             Texting starts after mobile carriers approve your business, which can take several
             weeks. Call answering and app alerts can work before then.
           </p>
-        </div>
-
-        {/* W-29: Website and Google setup add-on */}
-        <div className="max-w-5xl mx-auto rounded-2xl bg-white border border-[#D4E3E8] p-7 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="w-13 h-13 rounded-2xl bg-[#073B4C] text-[#FF9578] flex items-center justify-center shrink-0">
-              <Globe className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#B82D0E] uppercase tracking-wider mb-1">
-                Optional Add-On
-              </div>
-              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#042530]">
-                Website and Google setup
-              </h3>
-              <p className="text-base text-[#1F3B47] mt-1.5 max-w-2xl leading-relaxed">
-                We build you a simple website and set up your Google profile, with your chat and
-                booking link in place.
-              </p>
-            </div>
-          </div>
-          <div className="shrink-0 text-left md:text-right">
-            <div className="font-mono font-extrabold text-2xl sm:text-3xl text-[#042530]">
-              $149 once,
-            </div>
-            <div className="text-base font-bold text-[#B82D0E]">then $5 a month</div>
-          </div>
         </div>
 
         <div className="mt-6 text-center text-sm text-[#1F3B47] font-medium">

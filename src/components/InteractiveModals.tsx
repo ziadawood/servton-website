@@ -103,7 +103,6 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
   // Step 3: Plan & Optional Email Updates
   const [plan, setPlan] = useState<'starter' | 'pro'>(initialPlan);
-  const [websiteAddon, setWebsiteAddon] = useState(false);
   const [marketingEmailConsent, setMarketingEmailConsent] = useState(false);
 
   // Submission State
@@ -220,7 +219,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
           estMissedCallsPerWeek: missedCalls,
           currentSoftware,
           selectedPlan: plan,
-          websiteSeoAddonInterest: websiteAddon,
+          websiteSeoAddonInterest: false,
           consents: {
             termsAndPrivacy: true,
             tcpaSmsOptIn: accountTextAlerts,
@@ -736,19 +735,6 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       </button>
                     ))}
                   </div>
-
-                  <label className="flex items-start gap-2.5 rounded-xl bg-[#F4F8F9] border border-[#D4E3E8] p-3 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={websiteAddon}
-                      onChange={(e) => setWebsiteAddon(e.target.checked)}
-                      className="mt-1 w-4 h-4 accent-[#D93815] shrink-0"
-                    />
-                    <span className="text-sm text-[#14303B]">
-                      <strong>Interested in Website and Google setup</strong> ($149 once, then $5 a
-                      month — a simple website and Google profile with your chat and booking link).
-                    </span>
-                  </label>
 
                   {/* Separate optional product news email checkbox — starts empty */}
                   <label className="flex items-start gap-2.5 rounded-xl border border-[#CBDCE2] bg-white p-3.5 cursor-pointer">
