@@ -89,6 +89,8 @@ const INDUSTRY_AVG_TICKET: Record<string, number> = {
   Cleaning: 210,
   'Hair Salons & Barbers': 145,
   'Pet Grooming': 120,
+  'Foundation Problems': 1800,
+  'Free Roofing Evaluation': 1250,
   Other: 300,
 };
 

@@ -265,6 +265,80 @@ export const industryProfiles: IndustryProfile[] = [
       'Review requests sent by email to every customer after the visit',
     ],
   },
+  {
+    id: 'foundation',
+    track: 'appointments',
+    name: 'Foundation Problems',
+    tagline:
+      'Catch inspection inquiries while you are on site and collect photos of cracks or settling before your visit.',
+    sampleCaller: 'Homeowner',
+    sampleBusiness: 'Example Foundation Inspection',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Foundation Inspection. I'm the AI Dispatcher, and this call may be recorded. What foundation issue are you noticing?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'We are seeing stair-step cracks in the exterior brick and two doors are sticking.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Foundation Inspection send you a text link to share your address and photos of the cracks? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'Yes, please send the link.',
+      },
+    ],
+    sampleLeadNote:
+      'Lead board: New evaluation request. Brick cracks and sticking doors. Text agreed. Photo form sent.',
+    highlights: [
+      'Customer form with photo upload for exterior cracks and interior settling',
+      'Online booking, confirmations and day-before reminders on Pro',
+      'Keep inspection notes by voice, photo or typing in one customer history',
+      'Review requests sent by email to every customer after the visit',
+    ],
+  },
+  {
+    id: 'roofing-evaluation',
+    track: 'appointments',
+    name: 'Free Roofing Evaluation',
+    tagline:
+      'Capture roof evaluation requests while you are on a ladder and keep every inspection slot organized.',
+    sampleCaller: 'Homeowner',
+    sampleBusiness: 'Example Roofing Evaluation',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Roofing Evaluation. I'm the AI Dispatcher, and this call may be recorded. How can we help with your roof?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'I want to set up a free roofing evaluation after last week’s hail storm.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Thanks for calling. Can Example Roofing Evaluation send you a text link to confirm your address and share any roof photos? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'Yes.',
+      },
+    ],
+    sampleLeadNote:
+      'Lead board: New request. Free roofing evaluation after storm. Text agreed. Ready to schedule.',
+    highlights: [
+      'Answer new callers when you are on a roof and cannot pick up',
+      'Online booking, confirmations and day-before reminders on Pro',
+      'Turn inspection photos into draft quotes using your own price list',
+      'Calendar syncs with Google and Microsoft Outlook',
+    ],
+  },
 ];
 
 export const problemCards = [

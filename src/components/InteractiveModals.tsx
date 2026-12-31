@@ -41,6 +41,8 @@ const TRADE_INDUSTRIES = [
 const APPOINTMENT_INDUSTRIES = [
   'Hair Salons & Barbers',
   'Pet Grooming',
+  'Foundation Problems',
+  'Free Roofing Evaluation',
   'Other',
 ];
 
@@ -510,7 +512,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             track === 'appointments' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
-                          Hair Salons &amp; Barbers, Pet Grooming
+                          Salons, Grooming, Foundation &amp; Roof Eval
                         </div>
                       </button>
                     </div>
