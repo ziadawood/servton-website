@@ -43,6 +43,7 @@ const APPOINTMENT_INDUSTRIES = [
   'Pet Grooming',
   'Foundation Problems',
   'Free Roofing Evaluation',
+  'Free Window Inspections',
   'Other',
 ];
 
@@ -512,7 +513,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             track === 'appointments' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
-                          Salons, Grooming, Foundation &amp; Roof Eval
+                          Salons, Grooming, Foundation, Roof &amp; Window
                         </div>
                       </button>
                     </div>

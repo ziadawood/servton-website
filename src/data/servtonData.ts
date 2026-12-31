@@ -339,6 +339,43 @@ export const industryProfiles: IndustryProfile[] = [
       'Calendar syncs with Google and Microsoft Outlook',
     ],
   },
+  {
+    id: 'window-inspections',
+    track: 'appointments',
+    name: 'Free Window Inspections',
+    tagline:
+      'Catch window inspection calls while you are measuring or installing and collect window photos ahead of the visit.',
+    sampleCaller: 'Homeowner',
+    sampleBusiness: 'Example Window Inspection',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Window Inspection. I'm the AI Dispatcher, and this call may be recorded. How can we help with your windows?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'We have drafts and condensation between the glass on a few upstairs windows and want a free window inspection.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Window Inspection send you a text link to confirm your address and share a couple of photos? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Homeowner',
+        text: 'Yes, go ahead.',
+      },
+    ],
+    sampleLeadNote:
+      'Lead board: New request. Free window inspection, drafts and fogged glass. Text agreed.',
+    highlights: [
+      'Customer form with photo upload for fogged, cracked or drafty windows',
+      'Online booking, confirmations and day-before reminders on Pro',
+      'Keep measurement notes and photos attached to each customer record',
+      'Review requests sent by email to every customer after the visit',
+    ],
+  },
 ];
 
 export const problemCards = [

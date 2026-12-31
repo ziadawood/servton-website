@@ -91,6 +91,7 @@ const INDUSTRY_AVG_TICKET: Record<string, number> = {
   'Pet Grooming': 120,
   'Foundation Problems': 1800,
   'Free Roofing Evaluation': 1250,
+  'Free Window Inspections': 950,
   Other: 300,
 };
 

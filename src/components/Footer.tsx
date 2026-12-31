@@ -151,6 +151,11 @@ export const Footer: React.FC<FooterProps> = ({
                   Free Roofing Evaluation
                 </a>
               </li>
+              <li>
+                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                  Free Window Inspections
+                </a>
+              </li>
               <li className="pt-2 flex flex-col items-start gap-2">
                 <button
                   type="button"
