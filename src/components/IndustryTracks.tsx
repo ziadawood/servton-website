@@ -2,13 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wrench,
-  CalendarHeart,
+  Calendar,
   CheckCircle2,
-  Star,
-  Shield,
-  MessageSquare,
-  ArrowRight,
   PhoneMissed,
+  ArrowRight,
 } from 'lucide-react';
 import { industryProfiles, TrackId } from '../data/servtonData';
 
@@ -35,21 +32,18 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#B82D0E] bg-[#FFF1ED] border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
-            Built for how you actually work
-          </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
-            Two tailored tracks. One Revenue OS.
+            Built for home-service businesses
           </h2>
           <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
-            Unlike generic CRMs that force every business into the same screen, Servton configures
-            your pipeline, AI scripts, and booking flow around your exact industry.
+            Pick your trade or service to see how Servton handles missed calls, job details and
+            follow-up.
           </p>
         </div>
 
         {/* Track Switcher */}
         <div className="flex justify-center mb-8">
-          <div className="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-[#EBF2F4] border border-[#D3E3E8] gap-1.5 w-full max-w-xl">
+          <div className="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-[#EBF2F4] border border-[#D3E3E8] gap-1.5 w-full max-w-md">
             <button
               type="button"
               onClick={() => handleTrackSwitch('trades')}
@@ -59,8 +53,12 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                   : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
-              <Wrench className={`w-4 h-4 ${activeTrack === 'trades' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
-              Track A: Trades &amp; Field
+              <Wrench
+                className={`w-4 h-4 ${
+                  activeTrack === 'trades' ? 'text-[#FF9578]' : 'text-[#B82D0E]'
+                }`}
+              />
+              Trades
             </button>
             <button
               type="button"
@@ -71,8 +69,12 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                   : 'text-[#1F3B47] hover:text-[#042530]'
               }`}
             >
-              <CalendarHeart className={`w-4 h-4 ${activeTrack === 'appointments' ? 'text-[#FF9578]' : 'text-[#B82D0E]'}`} />
-              Track B: Appointments
+              <Calendar
+                className={`w-4 h-4 ${
+                  activeTrack === 'appointments' ? 'text-[#FF9578]' : 'text-[#B82D0E]'
+                }`}
+              />
+              Appointments
             </button>
           </div>
         </div>
@@ -109,9 +111,7 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#073B4C] bg-[#DCEBEF] px-3.5 py-1.5 rounded-full mb-4">
-                  {current.track === 'trades'
-                    ? 'Track A · Dispatch Workflow'
-                    : 'Track B · Booking Workflow'}
+                  {current.track === 'trades' ? 'Trades' : 'Appointments'}
                 </div>
                 <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#042530] mb-3">
                   Servton for {current.name}
@@ -133,106 +133,66 @@ export const IndustryTracks: React.FC<IndustryTracksProps> = ({ onOpenTrial }) =
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#D4E3E8]">
-                <div>
-                  <div className="text-xs text-[#365663] uppercase font-bold">
-                    Typical Recovered Value
-                  </div>
-                  <div className="font-mono font-extrabold text-2xl sm:text-3xl text-[#042530]">
-                    ${current.avgJobValue}
-                    <span className="text-sm sm:text-base font-sans font-medium text-[#365663]">
-                      {' '}
-                      / avg job · ~{current.missedPerWeek} missed/wk
-                    </span>
-                  </div>
-                </div>
+              <div className="pt-6 border-t border-[#D4E3E8]">
                 <button
                   type="button"
                   onClick={() => onOpenTrial()}
                   className="inline-flex items-center gap-2 bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-base px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
                 >
-                  Configure for {current.name}
+                  Start free trial
                   <ArrowRight className="w-4 h-4 text-[#FF9578]" />
                 </button>
               </div>
             </div>
 
-            {/* Right Interactive Conversation + Outcome Card */}
+            {/* Right Example Call Transcript Card */}
             <div className="lg:col-span-6 bg-[#073B4C] rounded-2xl p-6 text-white flex flex-col justify-between shadow-xl">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-full bg-[#D93815] flex items-center justify-center text-white">
-                      {current.track === 'trades' ? (
-                        <PhoneMissed className="w-5 h-5" />
-                      ) : (
-                        <MessageSquare className="w-5 h-5" />
-                      )}
+                      <PhoneMissed className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="font-bold text-base">{current.sampleBusiness}</div>
                       <div className="text-xs sm:text-sm text-[#C8E0E8]">
-                        {current.track === 'trades'
-                          ? `Missed Call → AI RCS Reply · ${current.sampleCaller}`
-                          : `WhatsApp AI Concierge · ${current.sampleCaller}`}
+                        AI Dispatcher · Missed call example
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold bg-[#D93815] text-white px-3 py-1 rounded-full">
-                    Replied in 19s
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1 rounded-full">
+                    Example
                   </span>
                 </div>
 
-                {/* Chat bubbles */}
-                <div className="space-y-3.5 mb-6">
-                  <div className="bg-[#042530]/90 border border-[#F24E29]/35 rounded-2xl rounded-tr-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed ml-4">
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#FFA891] mb-1.5 font-bold">
-                      Servton AI Dispatcher
-                    </div>
-                    {current.sampleAiReply}
-                    {/* Mini Trust Card Attachment */}
-                    <div className="mt-3.5 rounded-xl bg-[#073B4C] border border-white/15 p-3 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Shield className="w-4 h-4 text-[#FF9578] shrink-0" />
-                        <div className="truncate">
-                          <div className="text-xs font-bold text-white truncate">
-                            {current.trustLicense} · {current.trustYears}
-                          </div>
-                          <div className="text-[11px] text-[#C8E0E8]">
-                            As stated by the business owner
-                          </div>
-                        </div>
+                {/* Call exchange bubbles */}
+                <div className="space-y-3 mb-5">
+                  {current.sampleExchange.map((msg, index) => (
+                    <div
+                      key={`${current.id}-${index}`}
+                      className={
+                        msg.isDispatcher
+                          ? 'bg-[#042530]/95 border border-[#F24E29]/35 rounded-2xl rounded-tr-sm p-3.5 text-sm sm:text-[15px] text-white leading-relaxed ml-3'
+                          : 'bg-white/14 border border-white/15 rounded-2xl rounded-tl-sm p-3.5 text-sm sm:text-[15px] text-white leading-relaxed mr-6'
+                      }
+                    >
+                      <div
+                        className={`text-xs font-mono uppercase tracking-wider mb-1 font-bold ${
+                          msg.isDispatcher ? 'text-[#FFA891]' : 'text-[#C8E0E8]'
+                        }`}
+                      >
+                        {msg.speaker}
                       </div>
-                      <div className="flex items-center gap-1 text-amber-400 text-sm font-bold shrink-0">
-                        <Star className="w-4 h-4 fill-amber-400" />
-                        {current.trustRating}
-                      </div>
+                      {msg.text}
                     </div>
-                  </div>
-
-                  <div className="bg-white/14 border border-white/15 rounded-2xl rounded-tl-sm p-4 text-sm sm:text-[15px] text-white leading-relaxed mr-6">
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#C8E0E8] mb-1 font-bold">
-                      {current.sampleCaller} (Customer)
-                    </div>
-                    {current.sampleCustomerReply}
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Outcome Footer */}
-              <div className="rounded-xl bg-[#042530] border border-white/18 p-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#FF8A6B] shrink-0" />
-                  <div>
-                    <div className="text-xs text-[#FFB8A5] font-bold uppercase tracking-wider">
-                      Backend Revenue Outcome
-                    </div>
-                    <div className="text-base font-bold text-white">{current.outcomeLabel}</div>
-                  </div>
-                </div>
-                <div className="font-mono font-extrabold text-2xl text-white">
-                  {current.outcomeAmount}
-                </div>
+              {/* Lead Board Summary */}
+              <div className="rounded-xl bg-[#042530] border border-white/18 p-4 text-sm text-[#EAF4F7] leading-relaxed">
+                <strong className="text-[#FFA891]">Example result: </strong>
+                {current.sampleLeadNote}
               </div>
             </div>
           </motion.div>

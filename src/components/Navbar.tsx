@@ -11,9 +11,9 @@ interface NavbarProps {
 const navLinks = [
   { label: 'Industries', href: '#industries' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Platform GUI', href: '#platform' },
-  { label: 'ROI Calculator', href: '#roi' },
-  { label: 'Compare', href: '#compare' },
+  { label: 'Product', href: '#platform' },
+  { label: 'Calculator', href: '#roi' },
+  { label: 'Compare', href: '/compare' },
   { label: 'Pricing', href: '#pricing' },
 ];
 
@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-[#042530]/96 backdrop-blur-md border-b border-white/12 shadow-lg shadow-black/25'
-          : 'bg-[#042530]/85 backdrop-blur-sm border-b border-white/8'
+          : 'bg-[#042530]/92 backdrop-blur-sm border-b border-white/8'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -60,29 +60,33 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-3">
           <button
+            type="button"
             onClick={onOpenDemo}
-            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF9578] hover:text-[#FF957B] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#FF9578] hover:text-[#FFA891] px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current" />
-            Live Demo
+            Example Walkthrough
           </button>
           <button
+            type="button"
             onClick={onOpenLogin}
             className="text-[15px] font-semibold text-[#EAF4F7] hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
           >
             Log in
           </button>
           <button
+            type="button"
             onClick={() => onOpenTrial()}
             className="inline-flex items-center gap-1.5 bg-[#D93815] hover:bg-[#BD2E0E] text-white font-bold text-[15px] px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#F24E29]/30 hover:-translate-y-0.5 cursor-pointer"
           >
-            Start Free Trial
+            Start free trial
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mobile menu trigger */}
         <button
+          type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle Menu"
           className="md:hidden p-2 rounded-lg text-slate-100 hover:bg-white/10 transition-colors cursor-pointer"
@@ -108,6 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div className="flex flex-col gap-3 pt-2">
             <button
+              type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenDemo();
@@ -115,9 +120,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full py-3.5 rounded-xl border-2 border-[#FF8A6B] bg-[#073B4C] text-white font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              Try 90-Second Live Demo
+              See Example Walkthrough
             </button>
             <button
+              type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenLogin();
@@ -127,13 +133,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               Log in
             </button>
             <button
+              type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenTrial();
               }}
               className="w-full py-3.5 rounded-xl bg-[#D93815] text-white font-extrabold text-base cursor-pointer"
             >
-              Start 14-Day Free Trial →
+              Start free trial →
             </button>
           </div>
         </div>

@@ -10,20 +10,16 @@ const presets = [
   { label: 'HVAC', job: 460, missed: 5 },
   { label: 'Electrician', job: 380, missed: 4 },
   { label: 'Auto Shop', job: 410, missed: 5 },
-  { label: 'Salon', job: 145, missed: 6 },
-  { label: 'Med Spa', job: 390, missed: 5 },
+  { label: 'Hair Salon', job: 145, missed: 6 },
 ];
 
 export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => {
   const [jobValue, setJobValue] = useState(320);
   const [missedCalls, setMissedCalls] = useState(4);
-  const [recoveryRate, setRecoveryRate] = useState(60);
+  const [winBackShare, setWinBackShare] = useState(20);
 
-  const weeklyRecovered = Math.round(missedCalls * (recoveryRate / 100) * jobValue);
-  const monthlyRecovered = Math.round(weeklyRecovered * 4.33);
-  const annualRecovered = Math.round(weeklyRecovered * 52);
-  const roiMultiplier = Math.max(1, Math.round(monthlyRecovered / 45));
-  const breakevenJobs = (45 / jobValue).toFixed(2);
+  const weeklyEstimate = Math.round(missedCalls * (winBackShare / 100) * jobValue);
+  const monthlyEstimate = Math.round(weeklyEstimate * 4.33);
 
   return (
     <section id="roi" className="py-22 lg:py-28 bg-[#F4F8F9] border-y border-[#D9E6EA]">
@@ -31,14 +27,13 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => 
         <div className="max-w-3xl mx-auto text-center mb-12">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#B82D0E] bg-[#FFF1ED] border border-[#F24E29]/25 px-4 py-1.5 rounded-full mb-4">
             <Calculator className="w-4 h-4" />
-            Interactive Revenue Calculator
+            Calculator
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
-            What are missed calls costing your business?
+            Estimate what missed calls could be worth
           </h2>
           <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
-            Pick your trade preset or slide the numbers below to calculate how much revenue
-            Servton returns directly to your bank account.
+            Move the sliders to fit your business. This is an estimate, not a promise.
           </p>
         </div>
 
@@ -75,7 +70,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => 
                   htmlFor="roi-job-value"
                   className="font-display font-bold text-base sm:text-lg text-[#042530]"
                 >
-                  Average job or appointment value
+                  Typical job value
                 </label>
                 <span className="font-mono font-extrabold text-xl text-[#B82D0E] bg-[#FFF1ED] px-3.5 py-1 rounded-lg">
                   ${jobValue}
@@ -133,75 +128,51 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => 
                   htmlFor="roi-recovery-rate"
                   className="font-display font-bold text-base sm:text-lg text-[#042530]"
                 >
-                  Estimated recovery rate with sub-30s AI reply
+                  Share of missed calls you win back
                 </label>
                 <span className="font-mono font-extrabold text-xl text-[#B82D0E] bg-[#FFF1ED] px-3.5 py-1 rounded-lg">
-                  {recoveryRate}%
+                  {winBackShare}%
                 </span>
               </div>
               <input
                 id="roi-recovery-rate"
                 type="range"
-                min={20}
+                min={10}
                 max={90}
                 step={5}
-                value={recoveryRate}
-                onChange={(e) => setRecoveryRate(Number(e.target.value))}
+                value={winBackShare}
+                onChange={(e) => setWinBackShare(Number(e.target.value))}
                 className="w-full servton-range"
               />
               <div className="flex justify-between text-xs sm:text-sm text-[#365663] mt-2 font-mono">
-                <span>20% (Conservative)</span>
-                <span>60% (Typical)</span>
-                <span>90% (High urgency)</span>
+                <span>10%</span>
+                <span>50%</span>
+                <span>90%</span>
               </div>
-            </div>
-
-            <div className="rounded-xl bg-[#F4F8F9] border border-[#D4E3E8] p-4 text-sm sm:text-base text-[#1F3B47]">
-              At <strong className="text-[#042530]">$45/mo</strong> (Starter), your breakeven is
-              just <strong className="text-[#B82D0E] font-mono">{breakevenJobs}</strong> recovered
-              jobs per month. Everything above that is pure recovered profit.
             </div>
           </div>
 
           {/* Right Output Panel */}
           <div className="lg:col-span-5 bg-gradient-to-br from-[#042530] to-[#073B4C] text-white p-7 sm:p-10 flex flex-col justify-between">
             <div>
-              <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#FF9578] mb-2">
-                Projected Servton Recovery
-              </div>
-              <div className="text-base text-[#D4E8EE] mb-6">
-                Revenue reclaimed without spending an extra dollar on ads
+              <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#FF9578] mb-3">
+                Estimate
               </div>
 
-              <div className="space-y-5">
-                <div className="pb-5 border-b border-white/15">
-                  <div className="text-sm text-[#C8E0E8] mb-1">Recovered per week</div>
-                  <div className="font-mono font-extrabold text-3xl sm:text-4xl text-white">
-                    ${weeklyRecovered.toLocaleString()}
+              <div className="space-y-6">
+                <div className="pb-6 border-b border-white/15">
+                  <div className="text-base text-[#EAF4F7] mb-2 font-semibold">
+                    Estimated value per month
+                  </div>
+                  <div className="font-mono font-extrabold text-5xl sm:text-6xl text-[#FF8A6B]">
+                    ${monthlyEstimate.toLocaleString()}
                   </div>
                 </div>
 
-                <div className="pb-5 border-b border-white/15">
-                  <div className="text-sm text-[#C8E0E8] mb-1">Recovered per month</div>
-                  <div className="font-mono font-extrabold text-4xl sm:text-5xl text-[#FF8A6B]">
-                    ${monthlyRecovered.toLocaleString()}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-white/[0.07] border border-white/12 p-4">
-                    <div className="text-xs text-[#C8E0E8] mb-1">Annualized</div>
-                    <div className="font-mono font-bold text-xl text-white">
-                      ${annualRecovered.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-[#D93815] p-4">
-                    <div className="text-xs font-semibold text-white/95 mb-1">ROI vs $45/mo</div>
-                    <div className="font-mono font-bold text-xl text-white">
-                      {roiMultiplier}× return
-                    </div>
-                  </div>
-                </div>
+                <p className="text-sm sm:text-base text-[#D4E8EE] leading-relaxed">
+                  Based on {missedCalls} missed calls a week, {winBackShare}% won back, and $
+                  {jobValue} per job. Your real results depend on your callers and your business.
+                </p>
               </div>
             </div>
 
@@ -210,7 +181,7 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ onOpenTrial }) => 
               onClick={() => onOpenTrial('starter')}
               className="mt-8 w-full py-4 px-5 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base inline-flex items-center justify-center gap-2 shadow-lg shadow-[#F24E29]/30 transition-all cursor-pointer"
             >
-              Reclaim ${monthlyRecovered.toLocaleString()}/mo Now
+              Start free trial
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>

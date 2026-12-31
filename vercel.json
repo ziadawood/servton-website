@@ -4,8 +4,13 @@
       "main": false
     }
   },
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|privacy(?:$|/)|sms-terms(?:$|/)|terms(?:$|/)|acceptable-use(?:$|/)|compare(?:$|/)).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

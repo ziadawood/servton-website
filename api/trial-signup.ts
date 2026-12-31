@@ -124,7 +124,10 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (!body.consents?.termsAndPrivacy) {
       return jsonResponse(
-        { error: 'You must accept the Terms of Service & Privacy Policy to start your 14-day trial.' },
+        {
+          error:
+            'Please agree to the Terms and Conditions, Privacy Policy and Acceptable Use Policy to create your account.',
+        },
         400
       );
     }
@@ -319,7 +322,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     // 3. Insert Immutable Regulatory Compliance Consent Audit Rows
-    const pageUrl = body.marketing?.landingPageUrl || 'https://servton.com';
+    const pageUrl = body.marketing?.landingPageUrl || 'https://www.servton.com';
     const consentRows: Array<{
       trial_signup_id: string;
       work_email: string;

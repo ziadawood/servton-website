@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageSquare, MessageCircle, Mail } from 'lucide-react';
 import { howItWorksSteps, messagingRails } from '../data/servtonData';
+
+const railIcons = [MessageSquare, MessageCircle, Mail];
 
 export const HowItWorks: React.FC = () => {
   return (
@@ -9,15 +11,12 @@ export const HowItWorks: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
-            End-to-End Call-to-Revenue Loop
-          </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
-            From missed call ring to paid invoice &amp; 5-star review — automatically.
+            From missed call to paid job
           </h2>
           <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
-            No extra phone numbers. No manual data entry. Servton runs quietly in the background
-            while you focus on the job in front of you.
+            Set up call forwarding once. Servton handles the first conversation and keeps the
+            details in one place.
           </p>
         </div>
 
@@ -47,69 +46,39 @@ export const HowItWorks: React.FC = () => {
               <h3 className="font-display font-bold text-xl text-[#042530] mb-2.5">
                 {step.title}
               </h3>
-              <p className="text-[15px] text-[#1F3B47] leading-relaxed mb-5 flex-1">
+              <p className="text-[15px] text-[#1F3B47] leading-relaxed flex-1">
                 {step.description}
               </p>
-
-              <div
-                className={`inline-flex w-fit items-center text-xs font-bold px-3 py-1 rounded-full border ${step.railColor}`}
-              >
-                {step.rail}
-              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Smart 3-Rail Messaging Architecture */}
+        {/* Messaging Section */}
         <div className="rounded-3xl bg-[#04232E] text-white p-7 sm:p-10 lg:p-12 relative overflow-hidden">
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#FF9578] mb-2">
-                Right-Channel Messaging Architecture
-              </div>
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
-                The right message, on the right rail, every time.
-              </h3>
-            </div>
-            <p className="text-base text-[#D4E8EE] max-w-md leading-relaxed">
-              We route each touchpoint over the channel customers trust most — eliminating spam
-              flags, avoiding SMS payment hesitation, and cutting messaging waste.
-            </p>
+          <div className="relative z-10 max-w-3xl mb-10">
+            <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
+              Reach customers the way they prefer
+            </h3>
           </div>
 
           <div className="relative z-10 grid md:grid-cols-3 gap-6">
-            {messagingRails.map((rail) => (
-              <div
-                key={rail.id}
-                className={`rounded-2xl bg-[#042530]/75 border ${rail.accentBorder} p-6 sm:p-7 flex flex-col justify-between`}
-              >
-                <div>
-                  <span
-                    className={`inline-block text-xs sm:text-sm font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4 ${rail.badgeClass}`}
-                  >
-                    {rail.badge}
-                  </span>
-                  <h4 className="font-display font-bold text-xl sm:text-2xl text-white mb-2">
+            {messagingRails.map((rail, idx) => {
+              const Icon = railIcons[idx];
+              return (
+                <div
+                  key={rail.id}
+                  className="rounded-2xl bg-[#02151C] border border-white/18 p-6 sm:p-7 flex flex-col"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#D93815] text-white flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="font-display font-bold text-xl sm:text-2xl text-white mb-2.5">
                     {rail.title}
                   </h4>
-                  <ul className="space-y-3 mt-4 mb-6">
-                    {rail.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-[15px] text-[#EAF4F7] leading-snug"
-                      >
-                        <Check className="w-5 h-5 text-[#FF8A6B] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-base text-[#EAF4F7] leading-relaxed">{rail.description}</p>
                 </div>
-                <div className="pt-4 border-t border-white/12 text-sm text-[#C8E0E8] italic">
-                  {rail.rule}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

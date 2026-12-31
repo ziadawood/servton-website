@@ -1,17 +1,17 @@
 import crypto from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-export const POLICY_VERSION = '2026-12-v1';
+export const POLICY_VERSION = '2026-12-28';
 
 export const CONSENT_SNAPSHOTS = {
   terms_and_privacy:
-    'I agree to the Servton Terms of Service and Privacy Policy (v2026-12-v1), including collection of IP address, approximate geolocation, and device telemetry for account security, fraud prevention, and service analytics.',
+    'By creating an account, you agree to our Terms and Conditions (https://www.servton.com/terms), Privacy Policy (https://www.servton.com/privacy) and Acceptable Use Policy (https://www.servton.com/acceptable-use).',
   tcpa_a2p_sms:
-    'I consent to receive automated onboarding, missed-call demo, and transactional SMS/RCS messages from Servton at the phone number provided. Consent is not a condition of purchase. Message & data rates may apply. Reply STOP to opt out or HELP for help.',
+    'I agree to receive account text alerts from Servton about new leads, missed calls, jobs and payments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to use Servton. See our SMS Terms (https://www.servton.com/sms-terms) and Privacy Policy (https://www.servton.com/privacy).',
   marketing_email:
-    'I agree to receive Servton product tips, Dallas-Fort Worth trade launch updates, and promotional offers by email. I can unsubscribe at any time.',
+    'Send me product news from Servton by email. You can unsubscribe at any time.',
   browser_geolocation:
-    'I granted one-time browser GPS location access to auto-fill my business city, state, and service area.',
+    'I chose to share precise browser location access during sign-up.',
 } as const;
 
 const DISPOSABLE_DOMAINS = new Set([
@@ -87,9 +87,8 @@ const INDUSTRY_AVG_TICKET: Record<string, number> = {
   'Auto Repair': 410,
   Landscaping: 320,
   Cleaning: 210,
-  'Salon & Barber': 145,
-  'Med Spa': 390,
-  'Clinic & Wellness': 190,
+  'Hair Salons & Barbers': 145,
+  'Pet Grooming': 120,
   Other: 300,
 };
 
@@ -225,7 +224,7 @@ export function generateWorkspaceSlug(businessName: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 36);
   const suffix = crypto.randomBytes(2).toString('hex');
-  return `${base || 'servton-pro'}-${suffix}`;
+  return `${base || 'servton-shop'}-${suffix}`;
 }
 
 export function isDfwLaunchMarket(
@@ -256,8 +255,8 @@ export function computeEstimatedMonthlyRecovery(
   missedCallsPerWeek: number
 ): number {
   const ticket = INDUSTRY_AVG_TICKET[industry] ?? 300;
-  const weeklyRecovered = missedCallsPerWeek * 0.6 * ticket;
-  return Math.round(weeklyRecovered * 4.33);
+  const weeklyEstimate = missedCallsPerWeek * 0.2 * ticket;
+  return Math.round(weeklyEstimate * 4.33);
 }
 
 export function computeIcpLeadScore(params: {
@@ -271,15 +270,13 @@ export function computeIcpLeadScore(params: {
 }): number {
   let score = 35;
 
-  // High-value trade ICP fit
   if (
     [
       'Plumbing',
       'HVAC',
-      'Construction & General Contracting',
       'Electrical',
+      'Construction & General Contracting',
       'Roofing',
-      'Med Spa',
     ].includes(params.industry)
   ) {
     score += 20;
@@ -287,21 +284,17 @@ export function computeIcpLeadScore(params: {
     score += 12;
   }
 
-  // Dallas-Fort Worth primary launch market boost
   if (params.isDfw) score += 15;
 
-  // Crew / team size fit
   if (params.teamSize === '2-5' || params.teamSize === '6-15') score += 12;
   else if (params.teamSize === '16+') score += 10;
   else score += 6;
 
-  // Pain urgency (missed call volume)
   if (params.missedCallsPerWeek >= 8) score += 12;
   else if (params.missedCallsPerWeek >= 4) score += 8;
   else score += 4;
 
-  // Competitor displacement or Pro tier intent
-  if (['housecall_pro', 'jobber', 'servicetitan', 'gohighlevel'].includes(params.currentSoftware)) {
+  if (params.currentSoftware === 'other_fsm') {
     score += 5;
   }
   if (params.selectedPlan === 'pro') score += 5;

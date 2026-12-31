@@ -5,12 +5,11 @@ import {
   ArrowLeft,
   CheckCircle2,
   Wrench,
-  CalendarHeart,
+  Calendar,
   PhoneMissed,
-  Bot,
+  Headphones,
   CreditCard,
-  Star,
-  ShieldCheck,
+  FileText,
   Sparkles,
   MapPin,
   Eye,
@@ -20,7 +19,6 @@ import {
   Lock,
 } from 'lucide-react';
 import { ServtonLogo } from './ServtonLogo';
-import { LegalDocType } from './Footer';
 import {
   BrowserGpsFix,
   fetchGeoContext,
@@ -31,19 +29,18 @@ import {
 const TRADE_INDUSTRIES = [
   'Plumbing',
   'HVAC',
-  'Construction & General Contracting',
   'Electrical',
   'Roofing',
   'Auto Repair',
+  'Construction & General Contracting',
   'Landscaping',
   'Cleaning',
   'Other',
 ];
 
 const APPOINTMENT_INDUSTRIES = [
-  'Salon & Barber',
-  'Med Spa',
-  'Clinic & Wellness',
+  'Hair Salons & Barbers',
+  'Pet Grooming',
   'Other',
 ];
 
@@ -61,8 +58,6 @@ interface TrialResult {
   selected_plan: 'starter' | 'pro';
   trial_ends_at: string;
   daysRemaining: number;
-  icp_lead_score: number;
-  estimated_monthly_recovery_usd: number;
 }
 
 interface TrialModalProps {
@@ -76,7 +71,7 @@ interface TrialModalProps {
 
 export const TrialModal: React.FC<TrialModalProps> = ({
   open,
-  initialPlan = 'pro',
+  initialPlan = 'starter',
   initialEmail = '',
   triggerSource = 'cta_button',
   onClose,
@@ -95,22 +90,21 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
   // Step 2: Operations & Location
   const [phone, setPhone] = useState('');
+  const [accountTextAlerts, setAccountTextAlerts] = useState(false);
   const [city, setCity] = useState('');
   const [stateCode, setStateCode] = useState('TX');
   const [zip, setZip] = useState('');
-  const [teamSize, setTeamSize] = useState<'solo' | '2-5' | '6-15' | '16+'>('2-5');
+  const [teamSize, setTeamSize] = useState<'solo' | '2-5' | '6-15' | '16+'>('solo');
   const [missedCalls, setMissedCalls] = useState<number>(5);
   const [currentSoftware, setCurrentSoftware] = useState('voicemail_only');
   const [detectedGeoBanner, setDetectedGeoBanner] = useState<string | null>(null);
   const [gpsFix, setGpsFix] = useState<BrowserGpsFix | null>(null);
   const [gpsStatus, setGpsStatus] = useState<string | null>(null);
 
-  // Step 3: Plan & Auditable Compliance Consents
+  // Step 3: Plan & Optional Email Updates
   const [plan, setPlan] = useState<'starter' | 'pro'>(initialPlan);
   const [websiteAddon, setWebsiteAddon] = useState(false);
-  const [termsConsent, setTermsConsent] = useState(true);
-  const [tcpaSmsConsent, setTcpaSmsConsent] = useState(true);
-  const [marketingEmailConsent, setMarketingEmailConsent] = useState(true);
+  const [marketingEmailConsent, setMarketingEmailConsent] = useState(false);
 
   // Submission State
   const [submitting, setSubmitting] = useState(false);
@@ -126,8 +120,10 @@ export const TrialModal: React.FC<TrialModalProps> = ({
       setErrorMsg(null);
       setErrorCode(null);
       setTrialResult(null);
+      setAccountTextAlerts(false);
+      setMarketingEmailConsent(false);
 
-      // Silently pre-fill approximate city/state/zip from Vercel Edge geo headers
+      // Pre-fill approximate city/state/zip from IP geo headers
       fetchGeoContext().then((geo) => {
         if (!geo) return;
         if (geo.city && !city) setCity(geo.city);
@@ -136,7 +132,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
         if (geo.city) {
           setDetectedGeoBanner(
             `${geo.city}${geo.region ? `, ${geo.region}` : ''}${
-              geo.isDfwLaunchMarket ? ' · DFW Priority Launch Zone' : ''
+              geo.isDfwLaunchMarket ? ' · Dallas–Fort Worth launch area' : ''
             }`
           );
         }
@@ -146,18 +142,20 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
   const handleTrackChange = (nextTrack: 'trades' | 'appointments') => {
     setTrack(nextTrack);
-    setIndustry(nextTrack === 'trades' ? 'Plumbing' : 'Salon & Barber');
+    setIndustry(nextTrack === 'trades' ? 'Plumbing' : 'Hair Salons & Barbers');
   };
 
   const handleRequestGps = async () => {
-    setGpsStatus('Requesting location...');
+    setGpsStatus('Asking your browser for location permission...');
     try {
       const fix = await requestBrowserGps();
       setGpsFix(fix);
-      setGpsStatus(`GPS captured (±${fix.accuracyMeters}m) for local territory matching`);
+      setGpsStatus(`Location shared (±${fix.accuracyMeters}m).`);
     } catch (err) {
       setGpsStatus(
-        err instanceof Error ? err.message : 'Unable to access GPS (IP geo still active).'
+        err instanceof Error
+          ? err.message
+          : 'No problem — you can continue without sharing precise location.'
       );
     }
   };
@@ -165,7 +163,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   const validateStep1 = (): boolean => {
     setErrorMsg(null);
     if (ownerFullName.trim().length < 2) {
-      setErrorMsg('Please enter your full name.');
+      setErrorMsg('Please enter your name.');
       return false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -186,11 +184,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
   const validateStep2 = (): boolean => {
     setErrorMsg(null);
     if (phone.replace(/\D/g, '').length < 10) {
-      setErrorMsg('Please enter a valid 10-digit US business phone number.');
+      setErrorMsg('Please enter a valid 10-digit US phone number.');
       return false;
     }
     if (!city.trim()) {
-      setErrorMsg('Please enter your primary service city (e.g. Dallas, Fort Worth, Plano).');
+      setErrorMsg('Please enter your primary service city (for example, Dallas or Fort Worth).');
       return false;
     }
     return true;
@@ -200,11 +198,6 @@ export const TrialModal: React.FC<TrialModalProps> = ({
     e.preventDefault();
     setErrorMsg(null);
     setErrorCode(null);
-
-    if (!termsConsent) {
-      setErrorMsg('Please accept the Terms of Service & Privacy Policy to activate your trial.');
-      return;
-    }
 
     setSubmitting(true);
     try {
@@ -229,8 +222,8 @@ export const TrialModal: React.FC<TrialModalProps> = ({
           selectedPlan: plan,
           websiteSeoAddonInterest: websiteAddon,
           consents: {
-            termsAndPrivacy: termsConsent,
-            tcpaSmsOptIn: tcpaSmsConsent,
+            termsAndPrivacy: true,
+            tcpaSmsOptIn: accountTextAlerts,
             marketingEmailOptIn: marketingEmailConsent,
             browserGeolocationGranted: Boolean(gpsFix),
           },
@@ -268,7 +261,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
             <ServtonLogo variant="light" size="sm" />
             <div className="text-xs sm:text-sm text-[#EAF4F7] font-semibold mt-1 flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-full bg-[#34D399]" />
-              14-Day Free Trial · $0 Due Today · No Credit Card Required
+              14-day free trial · No card needed
             </div>
           </div>
           <button
@@ -298,17 +291,15 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-[#047857] text-white px-3.5 py-1 rounded-full mb-3">
-                14-Day Free Trial Active · No Card on File
+                14-day free trial active · No card on file
               </div>
               <h3 className="font-display font-extrabold text-2xl text-[#042530] mb-2">
                 Welcome to Servton, {trialResult.owner_full_name.split(' ')[0]}!
               </h3>
               <p className="text-base text-[#1F3B47] mb-5 leading-relaxed">
-                Your workspace{' '}
-                <strong className="text-[#042530] font-mono">
-                  {trialResult.workspace_slug}.servton.com
-                </strong>{' '}
-                is saved in Supabase and active through{' '}
+                Your trial account for{' '}
+                <strong className="text-[#042530]">{trialResult.business_name}</strong> is saved
+                and active through{' '}
                 <strong className="text-[#042530]">
                   {new Date(trialResult.trial_ends_at).toLocaleDateString('en-US', {
                     month: 'short',
@@ -319,27 +310,9 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                 .
               </p>
 
-              {/* Trial Summary Metrics */}
-              <div className="grid grid-cols-2 gap-3 mb-5 text-left">
-                <div className="rounded-2xl bg-[#04232E] text-white p-4">
-                  <div className="text-xs text-[#C8E0E8] font-semibold">
-                    Est. Monthly Recovery
-                  </div>
-                  <div className="font-mono font-extrabold text-2xl text-[#FF8A6B] mt-0.5">
-                    ${trialResult.estimated_monthly_recovery_usd.toLocaleString()}/mo
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-[#F4F8F9] border border-[#D4E3E8] p-4">
-                  <div className="text-xs text-[#365663] font-semibold">Trial Remaining</div>
-                  <div className="font-mono font-extrabold text-2xl text-[#042530] mt-0.5">
-                    {trialResult.daysRemaining} Days · $0
-                  </div>
-                </div>
-              </div>
-
               <div className="rounded-2xl bg-[#F4F8F9] border border-[#D4E3E8] p-4 text-left text-sm space-y-2.5 mb-6">
                 <div className="font-extrabold text-[#042530] uppercase tracking-wider text-xs">
-                  Configured &amp; Verified:
+                  Account summary:
                 </div>
                 <div className="flex items-center gap-2 text-[#14303B]">
                   <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
@@ -349,17 +322,13 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                 {trialResult.is_dfw_launch_market && (
                   <div className="flex items-center gap-2 text-[#047857] font-bold">
                     <Sparkles className="w-4 h-4 shrink-0" />
-                    Dallas–Fort Worth Priority Launch Onboarding Enabled
+                    Dallas–Fort Worth launch area
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-[#14303B]">
                   <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
-                  Plan: <strong className="uppercase">{trialResult.selected_plan}</strong> (14-day
-                  full access · cancel anytime)
-                </div>
-                <div className="flex items-center gap-2 text-[#14303B]">
-                  <CheckCircle2 className="w-4 h-4 text-[#B82D0E] shrink-0" />
-                  Compliance consents &amp; geo-security audit logged
+                  Plan: <strong className="uppercase">{trialResult.selected_plan}</strong> (
+                  {trialResult.daysRemaining} days free · cancel any time)
                 </div>
               </div>
 
@@ -374,7 +343,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                     }}
                     className="flex-1 py-3.5 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-base transition-colors cursor-pointer"
                   >
-                    Test Workspace Login →
+                    Sign in to account →
                   </button>
                 )}
                 <button
@@ -393,7 +362,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   Step {step} of 3
                 </span>
                 <span className="text-xs font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  Zero Credit Card Needed
+                  No card needed
                 </span>
               </div>
 
@@ -413,7 +382,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       }}
                       className="w-full py-2.5 px-4 rounded-lg bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
-                      Sign In with {email.trim()} →
+                      Sign in with {email.trim()} →
                     </button>
                   )}
                 </div>
@@ -429,14 +398,14 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   <div className="grid sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-sm font-bold text-[#14303B] mb-1">
-                        Your Full Name *
+                        Your Name *
                       </label>
                       <input
                         type="text"
                         required
                         value={ownerFullName}
                         onChange={(e) => setOwnerFullName(e.target.value)}
-                        placeholder="Mike Kowalski"
+                        placeholder="Your name"
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                       />
                     </div>
@@ -449,7 +418,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         required
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
-                        placeholder="Mike's Plumbing LLC"
+                        placeholder="Your business name"
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                       />
                     </div>
@@ -464,7 +433,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="mike@mikesplumbingdfw.com"
+                      placeholder="you@yourbusiness.com"
                       className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                     />
                   </div>
@@ -480,7 +449,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         minLength={8}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Create a secure password"
+                        placeholder="Create a password"
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 pr-11 text-base outline-none"
                       />
                       <button
@@ -496,7 +465,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
                   <div>
                     <label className="block text-sm font-bold text-[#14303B] mb-1.5">
-                      Workflow Track &amp; Trade *
+                      Business Type &amp; Trade *
                     </label>
                     <div className="grid grid-cols-2 gap-2.5 mb-2.5">
                       <button
@@ -513,13 +482,13 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             track === 'trades' ? 'text-[#FF9578]' : 'text-[#B82D0E]'
                           }`}
                         />
-                        <div className="font-bold text-sm">Trades &amp; Construction</div>
+                        <div className="font-bold text-sm">Trades</div>
                         <div
                           className={`text-xs ${
                             track === 'trades' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
-                          Plumbing, HVAC, Build, Auto
+                          Plumbing, HVAC, Electrical
                         </div>
                       </button>
                       <button
@@ -531,18 +500,18 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                             : 'border-[#CBDCE2] hover:border-[#073B4C]'
                         }`}
                       >
-                        <CalendarHeart
+                        <Calendar
                           className={`w-4 h-4 mb-1 ${
                             track === 'appointments' ? 'text-[#FF9578]' : 'text-[#B82D0E]'
                           }`}
                         />
-                        <div className="font-bold text-sm">Appointments &amp; Salons</div>
+                        <div className="font-bold text-sm">Appointments</div>
                         <div
                           className={`text-xs ${
                             track === 'appointments' ? 'text-[#D4E8EE]' : 'text-[#365663]'
                           }`}
                         >
-                          Salons, Med Spas, Clinics
+                          Hair Salons &amp; Barbers, Pet Grooming
                         </div>
                       </button>
                     </div>
@@ -566,21 +535,21 @@ export const TrialModal: React.FC<TrialModalProps> = ({
               {step === 2 && (
                 <div className="space-y-3.5">
                   <h3 className="font-display font-extrabold text-2xl text-[#042530]">
-                    Service Area &amp; Call Volume
+                    Phone &amp; Service Area
                   </h3>
 
                   {detectedGeoBanner && (
                     <div className="rounded-xl bg-[#E8F2F5] border border-[#C7DFE6] px-3.5 py-2.5 text-xs sm:text-sm text-[#073B4C] flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-semibold">
                         <MapPin className="w-4 h-4 text-[#B82D0E] shrink-0" />
-                        Detected area: {detectedGeoBanner}
+                        Approximate area: {detectedGeoBanner}
                       </span>
                     </div>
                   )}
 
                   <div>
                     <label className="block text-sm font-bold text-[#14303B] mb-1">
-                      Business Phone (Kept via CCF — No Porting) *
+                      Mobile or Business Phone (kept via call forwarding) *
                     </label>
                     <input
                       type="tel"
@@ -591,6 +560,40 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                     />
                   </div>
+
+                  {/* W-31 exact optional text alerts checkbox directly under mobile number field */}
+                  <label className="flex items-start gap-2.5 rounded-xl bg-[#F4F8F9] border border-[#D4E3E8] p-3.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={accountTextAlerts}
+                      onChange={(e) => setAccountTextAlerts(e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#D93815] shrink-0"
+                    />
+                    <span className="text-xs sm:text-sm text-[#14303B] leading-relaxed">
+                      I agree to receive account text alerts from Servton about new leads, missed
+                      calls, jobs and payments. Message frequency varies. Message and data rates may
+                      apply. Reply STOP to opt out or HELP for help. Consent is not required to use
+                      Servton. See our{' '}
+                      <a
+                        href="/sms-terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#B82D0E] font-semibold underline underline-offset-2"
+                      >
+                        SMS Terms
+                      </a>{' '}
+                      and{' '}
+                      <a
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#B82D0E] font-semibold underline underline-offset-2"
+                      >
+                        Privacy Policy
+                      </a>
+                      .
+                    </span>
+                  </label>
 
                   <div className="grid grid-cols-12 gap-2.5">
                     <div className="col-span-6">
@@ -614,7 +617,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         value={stateCode}
                         onChange={(e) => setStateCode(e.target.value.toUpperCase())}
                         placeholder="TX"
-                        className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3 py-3 text-base outline-none uppercase"
+                        className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none uppercase"
                       />
                     </div>
                     <div className="col-span-3">
@@ -624,13 +627,13 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         maxLength={10}
                         value={zip}
                         onChange={(e) => setZip(e.target.value)}
-                        placeholder="75201"
-                        className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3 py-3 text-base outline-none"
+                        placeholder="75248"
+                        className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Optional explicit browser GPS capture */}
+                  {/* Optional explicit browser location permission */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
@@ -638,7 +641,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#073B4C] hover:text-[#B82D0E] cursor-pointer"
                     >
                       <MapPin className="w-3.5 h-3.5" />
-                      Share precise GPS location (optional — for DFW territory matching)
+                      Share precise location (optional — you can skip this)
                     </button>
                     {gpsStatus && <span className="text-xs text-[#047857] font-semibold">{gpsStatus}</span>}
                   </div>
@@ -646,7 +649,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   <div className="grid sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-sm font-bold text-[#14303B] mb-1">
-                        Team / Crew Size
+                        Team Size
                       </label>
                       <select
                         value={teamSize}
@@ -655,15 +658,15 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                         }
                         className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base bg-white outline-none"
                       >
-                        <option value="solo">Solo Owner / 1 Truck</option>
-                        <option value="2-5">2–5 Techs / Staff</option>
-                        <option value="6-15">6–15 Crew Members</option>
-                        <option value="16+">16+ Multi-Truck Fleet</option>
+                        <option value="solo">Solo owner</option>
+                        <option value="2-5">2–5 people</option>
+                        <option value="6-15">6–15 people</option>
+                        <option value="16+">16+ people</option>
                       </select>
                     </div>
                     <div>
                       <label className="block text-sm font-bold text-[#14303B] mb-1">
-                        Est. Missed Calls / Week
+                        Missed Calls / Week
                       </label>
                       <select
                         value={missedCalls}
@@ -680,29 +683,27 @@ export const TrialModal: React.FC<TrialModalProps> = ({
 
                   <div>
                     <label className="block text-sm font-bold text-[#14303B] mb-1">
-                      What software do you use today?
+                      What tools do you use today?
                     </label>
                     <select
                       value={currentSoftware}
                       onChange={(e) => setCurrentSoftware(e.target.value)}
                       className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-3.5 py-3 text-base bg-white outline-none"
                     >
-                      <option value="voicemail_only">Voicemail / Phone only (No CRM)</option>
-                      <option value="housecall_pro">Housecall Pro</option>
-                      <option value="jobber">Jobber</option>
-                      <option value="servicetitan">ServiceTitan</option>
-                      <option value="gohighlevel">GoHighLevel</option>
-                      <option value="spreadsheets">Paper / Spreadsheets / Other</option>
+                      <option value="voicemail_only">Phone and voicemail only</option>
+                      <option value="other_fsm">Another field-service app</option>
+                      <option value="spreadsheets">Paper or spreadsheets</option>
+                      <option value="other">Other</option>
                     </select>
                   </div>
                 </div>
               )}
 
-              {/* STEP 3: Plan & Compliance Consents */}
+              {/* STEP 3: Plan & Legal Agreement */}
               {step === 3 && (
                 <div className="space-y-4">
                   <h3 className="font-display font-extrabold text-2xl text-[#042530]">
-                    Pick your trial plan ($0 today)
+                    Choose your plan (14 days free, no card needed)
                   </h3>
 
                   <div className="space-y-2.5">
@@ -710,13 +711,13 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       [
                         {
                           id: 'starter',
-                          name: 'Starter — $0 for 14 days (then $45/mo)',
-                          desc: 'Missed-call CCF, sub-30s AI Dispatcher, Kanban CRM, Trust Card, Stripe Invoices & Google Reviews.',
+                          name: 'Starter — $45 a month after 14-day free trial',
+                          desc: 'For solo owners who want to stop missing jobs.',
                         },
                         {
                           id: 'pro',
-                          name: 'Pro — $0 for 14 days (then $105/mo · Popular)',
-                          desc: 'Everything in Starter + Google Calendar sync, WhatsApp AI Booking Bot, Deposits, Waitlist & Local SEO.',
+                          name: 'Pro — $119 a month after 14-day free trial',
+                          desc: 'For growing shops that want repeat income and online booking.',
                         },
                       ] as const
                     ).map((opt) => (
@@ -741,63 +742,58 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                       type="checkbox"
                       checked={websiteAddon}
                       onChange={(e) => setWebsiteAddon(e.target.checked)}
-                      className="mt-1 w-4 h-4 accent-[#D93815]"
+                      className="mt-1 w-4 h-4 accent-[#D93815] shrink-0"
                     />
                     <span className="text-sm text-[#14303B]">
-                      <strong>Interested in Done-for-You Website + Local SEO</strong> ($149
-                      one-time + $5/mo — we&apos;ll preview your free mockup during trial).
+                      <strong>Interested in Website and Google setup</strong> ($149 once, then $5 a
+                      month — a simple website and Google profile with your chat and booking link).
                     </span>
                   </label>
 
-                  {/* Auditable Regulatory Compliance Consents */}
-                  <div className="rounded-2xl border border-[#CBDCE2] bg-white p-4 space-y-3">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#073B4C] flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#B82D0E]" />
-                      Privacy, Security &amp; A2P Messaging Consents
-                    </div>
+                  {/* Separate optional product news email checkbox — starts empty */}
+                  <label className="flex items-start gap-2.5 rounded-xl border border-[#CBDCE2] bg-white p-3.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={marketingEmailConsent}
+                      onChange={(e) => setMarketingEmailConsent(e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#D93815] shrink-0"
+                    />
+                    <span className="text-xs sm:text-sm text-[#1F3B47] leading-snug">
+                      Send me product news from Servton by email. You can unsubscribe at any time.
+                    </span>
+                  </label>
 
-                    <label className="flex items-start gap-2.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        required
-                        checked={termsConsent}
-                        onChange={(e) => setTermsConsent(e.target.checked)}
-                        className="mt-1 w-4 h-4 accent-[#D93815]"
-                      />
-                      <span className="text-xs sm:text-sm text-[#14303B] leading-snug">
-                        <strong>(Required)</strong> I agree to Servton&apos;s Terms of Service &amp;
-                        Privacy Policy (v2026-12-v1), including IP, approximate geolocation, and
-                        device logging for security &amp; analytics.
-                      </span>
-                    </label>
-
-                    <label className="flex items-start gap-2.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={tcpaSmsConsent}
-                        onChange={(e) => setTcpaSmsConsent(e.target.checked)}
-                        className="mt-1 w-4 h-4 accent-[#D93815]"
-                      />
-                      <span className="text-xs sm:text-sm text-[#1F3B47] leading-snug">
-                        <strong>(SMS / A2P Consent)</strong> Send me onboarding &amp; live
-                        missed-call demo texts at the number provided. Msg &amp; data rates may
-                        apply. Reply STOP to opt out, HELP for help. Not required to purchase.
-                      </span>
-                    </label>
-
-                    <label className="flex items-start gap-2.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={marketingEmailConsent}
-                        onChange={(e) => setMarketingEmailConsent(e.target.checked)}
-                        className="mt-1 w-4 h-4 accent-[#D93815]"
-                      />
-                      <span className="text-xs sm:text-sm text-[#1F3B47] leading-snug">
-                        Send me DFW trade launch tips &amp; Servton product updates by email
-                        (unsubscribe anytime).
-                      </span>
-                    </label>
-                  </div>
+                  {/* W-31 exact line above final button */}
+                  <p className="text-xs sm:text-sm text-[#1F3B47] leading-relaxed">
+                    By creating an account, you agree to our{' '}
+                    <a
+                      href="/terms"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#B82D0E] font-semibold underline underline-offset-2"
+                    >
+                      Terms and Conditions
+                    </a>
+                    ,{' '}
+                    <a
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#B82D0E] font-semibold underline underline-offset-2"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    and{' '}
+                    <a
+                      href="/acceptable-use"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#B82D0E] font-semibold underline underline-offset-2"
+                    >
+                      Acceptable Use Policy
+                    </a>
+                    .
+                  </p>
                 </div>
               )}
 
@@ -817,7 +813,7 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   </button>
                 ) : (
                   <span className="text-xs sm:text-sm text-[#365663] font-medium flex items-center gap-1">
-                    <Lock className="w-3.5 h-3.5 text-[#073B4C]" /> No card required
+                    <Lock className="w-3.5 h-3.5 text-[#073B4C]" /> No card needed
                   </span>
                 )}
 
@@ -841,11 +837,11 @@ export const TrialModal: React.FC<TrialModalProps> = ({
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Creating Workspace...
+                        <Loader2 className="w-4 h-4 animate-spin" /> Creating account...
                       </>
                     ) : (
                       <>
-                        Start 14-Day Free Trial <Sparkles className="w-4 h-4" />
+                        Start free trial <Sparkles className="w-4 h-4" />
                       </>
                     )}
                   </button>
@@ -884,44 +880,44 @@ interface DemoModalProps {
 
 const demoTimeline = [
   {
-    time: '00:00',
-    title: 'Missed Ring Caught',
-    subtitle: 'Customer dials from Google Maps while you are on a job',
+    stepLabel: 'Step 1',
+    title: 'You miss a call',
+    subtitle: 'Your phone rings as normal while you are on a job',
     icon: PhoneMissed,
     color: 'text-[#FF8A6B]',
-    bubbleSender: 'System · Telnyx CCF',
+    bubbleSender: 'Call forwarding (Example)',
     bubbleText:
-      'Call from (214) 555-0194 went unanswered after 4 rings. Conditional Call Forwarding triggered Servton Ghost Lead Engine.',
+      "You cannot pick up right now, so the call forwards to your Servton number. You keep your existing business number.",
   },
   {
-    time: '00:18',
-    title: 'AI Replies + Trust Card',
-    subtitle: 'Branded RCS message stops the caller from dialing your competitor',
-    icon: Bot,
+    stepLabel: 'Step 2',
+    title: 'The AI Dispatcher answers',
+    subtitle: 'Takes details and asks permission before sending any text',
+    icon: Headphones,
     color: 'text-[#8BE3FA]',
-    bubbleSender: "Servton AI · Mike's Plumbing",
+    bubbleSender: "AI Dispatcher (on the call · Example)",
     bubbleText:
-      "Hi! Mike's on a job right now — what plumbing issue can we help with? Attached is our license (#TX-PLB-84920), insurance & 4.9★ Google rating.",
+      "Hi, you've reached Mike's Plumbing. I'm the AI dispatcher, and this call may be recorded. What's going on? ... Can Mike's Plumbing send you text updates about this request, including a link to review your details? Message and data rates may apply, and you can reply STOP at any time to stop.",
   },
   {
-    time: '01:12',
-    title: 'Lead Quoted & Booked',
-    subtitle: 'Customer uploads photo → Kanban card created → 1-click RCS quote approved',
-    icon: Sparkles,
+    stepLabel: 'Step 3',
+    title: 'Lead lands on your board',
+    subtitle: 'Caller says yes, adds a photo, and you review a draft quote',
+    icon: FileText,
     color: 'text-amber-300',
-    bubbleSender: 'Customer (James W.)',
+    bubbleSender: 'Lead board (Example)',
     bubbleText:
-      'Kitchen pipe burst under sink! Uploaded photo. Approved the $485 same-day repair quote for 2:00 PM.',
+      'Urgent. Pipe leak, kitchen. Text agreed. Alert sent to Mike. You check a draft quote built from your own price list and decide the price and time.',
   },
   {
-    time: '04:30',
-    title: 'Revenue + 5★ Review',
-    subtitle: 'Email invoice paid with 0% markup + Google review link delivered together',
+    stepLabel: 'Step 4',
+    title: 'Get paid and ask for a review',
+    subtitle: 'Stripe payment with no Servton markup + review link by email',
     icon: CreditCard,
     color: 'text-emerald-300',
-    bubbleSender: 'Servton Revenue Engine',
+    bubbleSender: 'Payment & email (Example)',
     bubbleText:
-      '$485.00 settled via Stripe (0% Servton markup). James tapped the bundled Google link and left a 5-star review!',
+      "Customer pays through Stripe into your own Stripe account (standard 2.9% + $0.30 card fee, no Servton markup). After the job, every customer gets an email with your Google review link.",
   },
 ];
 
@@ -947,16 +943,16 @@ export const DemoModal: React.FC<DemoModalProps> = ({
         <div className="px-6 py-5 bg-[#042530] border-b border-white/12 flex items-center justify-between">
           <div>
             <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF9578]">
-              90-Second Interactive Walkthrough
+              Example Walkthrough
             </div>
             <h3 className="font-display font-extrabold text-xl text-white">
-              Watch Servton turn a missed ring into $485 + a 5★ review
+              From missed call to paid job (Example)
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close demo modal"
+            aria-label="Close example modal"
             className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -967,7 +963,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
             {demoTimeline.map((item, idx) => (
               <button
-                key={item.time}
+                key={item.stepLabel}
                 type="button"
                 onClick={() => setStep(idx)}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
@@ -978,7 +974,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                     : 'bg-[#042530]/60 text-[#C8E0E8] border-white/12 hover:bg-white/10'
                 }`}
               >
-                <div className="font-mono text-xs font-bold">{item.time}</div>
+                <div className="font-mono text-xs font-bold">{item.stepLabel}</div>
                 <div className="text-xs sm:text-sm font-bold truncate mt-0.5">{item.title}</div>
               </button>
             ))}
@@ -990,8 +986,8 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 <Icon className={`w-6 h-6 ${current.color}`} />
               </div>
               <div>
-                <div className="text-xs font-mono text-[#C8E0E8]">
-                  Timestamp {current.time}
+                <div className="text-xs font-mono text-[#C8E0E8] uppercase">
+                  {current.stepLabel} · Example
                 </div>
                 <h4 className="font-display font-extrabold text-2xl text-white">
                   {current.title}
@@ -1005,16 +1001,6 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 {current.bubbleSender}
               </div>
               <p className="text-base text-white leading-relaxed">{current.bubbleText}</p>
-              {step === 3 && (
-                <div className="mt-3.5 flex items-center gap-1 text-amber-400 text-sm font-bold">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
-                  ))}
-                  <span className="ml-1.5 text-white">
-                    &quot;Fastest response in Dallas — fixed our leak same day!&quot;
-                  </span>
-                </div>
-              )}
             </div>
           </div>
 
@@ -1034,7 +1020,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 onClick={() => setStep((s) => s + 1)}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
               >
-                Next Event →
+                Next step →
               </button>
             ) : (
               <button
@@ -1045,7 +1031,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                 }}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D93815] hover:bg-[#BD2E0E] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer"
               >
-                Set This Up for My Business <ArrowRight className="w-4 h-4" />
+                Start free trial <ArrowRight className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -1067,7 +1053,6 @@ interface LoggedInSession {
   isDfwLaunchMarket: boolean;
   selectedPlan: string;
   daysRemaining: number;
-  estimatedMonthlyRecoveryUsd: number;
   loginGeo?: {
     city: string | null;
     region: string | null;
@@ -1197,7 +1182,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           email: email.trim().toLowerCase(),
           password: mode === 'password' ? password : undefined,
           mode,
-          redirectTo: typeof window !== 'undefined' ? window.location.origin : 'https://servton.com',
+          redirectTo:
+            typeof window !== 'undefined' ? window.location.origin : 'https://www.servton.com',
         }),
       });
       const data = await res.json();
@@ -1244,7 +1230,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     {session.businessName}
                   </div>
                   <div className="text-xs font-mono text-[#365663]">
-                    {session.workspaceSlug}.servton.com
+                    {session.workspaceSlug}
                   </div>
                 </div>
               </div>
@@ -1266,16 +1252,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   <strong>Owner:</strong> {session.ownerFullName} ({session.workEmail})
                 </div>
                 <div>
-                  <strong>Trade &amp; Market:</strong> {session.industry} · {session.serviceCity},{' '}
+                  <strong>Trade &amp; Area:</strong> {session.industry} · {session.serviceCity},{' '}
                   {session.serviceState}
-                </div>
-                <div>
-                  <strong>Projected Recovery:</strong> $
-                  {session.estimatedMonthlyRecoveryUsd.toLocaleString()}/mo
                 </div>
                 {session.loginGeo?.city && (
                   <div className="text-xs text-[#365663] pt-1">
-                    Verified login logged from {session.loginGeo.city}
+                    Signed in from {session.loginGeo.city}
                     {session.loginGeo.region ? `, ${session.loginGeo.region}` : ''}
                   </div>
                 )}
@@ -1286,7 +1268,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 onClick={onClose}
                 className="w-full py-3.5 rounded-xl bg-[#073B4C] hover:bg-[#0B4F66] text-white font-bold text-base cursor-pointer"
               >
-                Close Workspace Preview
+                Close
               </button>
             </div>
           ) : magicCallbackToken && magicCallbackType === 'recovery' ? (
@@ -1294,7 +1276,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               <div>
                 <h3 className="font-display font-extrabold text-2xl mb-1">Set a new password</h3>
                 <p className="text-sm text-[#365663]">
-                  Choose a new password (min. 8 characters) for your Servton trial workspace.
+                  Choose a new password (min. 8 characters) for your Servton account.
                 </p>
               </div>
               {errorMsg && (
@@ -1356,7 +1338,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               <div>
                 <h3 className="font-display font-extrabold text-2xl mb-1">Sign in to Servton</h3>
                 <p className="text-sm text-[#365663]">
-                  Access your 14-day free trial workspace (all logins are geo-secured).
+                  Access your 14-day free trial account.
                 </p>
               </div>
 
@@ -1447,7 +1429,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="owner@yourbusiness.com"
+                  placeholder="you@yourbusiness.com"
                   className="w-full rounded-xl border border-[#CBDCE2] focus:border-[#D93815] px-4 py-3 text-base outline-none"
                 />
               </div>
@@ -1498,7 +1480,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                     <Loader2 className="w-4 h-4 animate-spin" /> Working...
                   </>
                 ) : mode === 'password' ? (
-                  'Sign In to Workspace →'
+                  'Sign In →'
                 ) : mode === 'magic_link' ? (
                   'Send Magic Login Link →'
                 ) : (
@@ -1517,81 +1499,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   }}
                   className="text-[#B82D0E] font-bold hover:underline cursor-pointer"
                 >
-                  Start your 14-day free trial ($0 today)
+                  Start free trial (14 days, no card needed)
                 </button>
               </div>
             </form>
           )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-interface LegalModalProps {
-  doc: LegalDocType | null;
-  onClose: () => void;
-}
-
-const legalCopy: Record<LegalDocType, { title: string; body: string[] }> = {
-  privacy: {
-    title: 'Servton Privacy Policy (v2026-12-v1)',
-    body: [
-      'Servton Inc. (servton.com) protects tenant and end-customer data using strict multi-tenant Row Level Security (RLS) isolation in Supabase PostgreSQL.',
-      'During 14-day free trial signup and login, we collect account details, IP address, approximate geolocation (derived from edge headers or optional explicit GPS), device type, and marketing attribution parameters solely for fraud prevention, local DFW market onboarding, security auditing, and marketing analytics.',
-      'Call logs, RCS/SMS transcripts, WhatsApp conversations, and invoicing records belong exclusively to the respective business tenant and are never sold to third-party data brokers.',
-    ],
-  },
-  terms: {
-    title: 'Servton Terms of Service (v2026-12-v1)',
-    body: [
-      'Servton provides a 14-day free trial with no credit card required upfront. After 14 days, accounts only convert to a paid subscription ($45/mo Starter or $105/mo Pro) when the business owner explicitly elects to add a payment method.',
-      'Tenants are responsible for the accuracy of self-attested business license, insurance, and credential fields displayed on their Servton Trust Profile Card ("As stated by the business owner").',
-      'Standard payment processing fees from Stripe or PayPal apply directly without Servton platform markups.',
-    ],
-  },
-  messaging: {
-    title: 'A2P 10DLC, TCPA, RCS & WhatsApp Policy',
-    body: [
-      'Servton enforces strict US A2P 10DLC, TCPA, Texas TDPSA, and Meta WhatsApp Business compliance across every messaging rail.',
-      'All SMS/RCS opt-in consents are stored in an immutable, timestamped compliance_consent_logs audit table with IP address, user-agent, and exact disclosure snapshot. Every message supports instant STOP opt-out and HELP assistance.',
-      'WhatsApp messaging operates strictly as pull-only (customer-initiated conversations and approved 24-hour utility templates).',
-    ],
-  },
-};
-
-export const LegalModal: React.FC<LegalModalProps> = ({ doc, onClose }) => {
-  if (!doc) return null;
-  const content = legalCopy[doc];
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#042530]/85 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-3xl bg-white text-[#042530] shadow-2xl border border-[#D4E3E8] overflow-hidden">
-        <div className="px-6 py-5 bg-[#073B4C] text-white flex items-center justify-between">
-          <h3 className="font-display font-bold text-xl">{content.title}</h3>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close legal modal"
-            className="p-2 rounded-lg text-[#C8E0E8] hover:text-white hover:bg-white/10 cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <div className="p-6 space-y-4 text-base text-[#1F3B47] leading-relaxed">
-          {content.body.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-          <div className="pt-4 border-t border-slate-100 flex justify-between items-center text-sm text-[#365663]">
-            <span>Contact: legal@servton.com</span>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-lg bg-[#073B4C] text-white font-bold cursor-pointer"
-            >
-              Close
-            </button>
-          </div>
         </div>
       </div>
     </div>

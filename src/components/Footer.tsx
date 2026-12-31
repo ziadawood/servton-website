@@ -1,18 +1,14 @@
 import React from 'react';
-import { Mail, Globe } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { ServtonLogo } from './ServtonLogo';
 
-export type LegalDocType = 'privacy' | 'terms' | 'messaging';
-
 interface FooterProps {
-  onOpenLegal: (doc: LegalDocType) => void;
   onOpenDemo: () => void;
   onOpenTrial: (plan?: 'starter' | 'pro') => void;
   onOpenLogin: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onOpenLegal,
   onOpenDemo,
   onOpenTrial,
   onOpenLogin,
@@ -25,27 +21,30 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <ServtonLogo variant="light" size="md" showDomain />
             <p className="text-base text-[#C8E0E8] leading-relaxed max-w-sm">
-              From call ring to backend revenue. Launching across Dallas–Fort Worth, Plano, Frisco,
-              Arlington, Irving &amp; surrounding North Texas communities — instant AI missed-call
-              recovery, visual CRM, and zero-markup payments.
+              Servton helps home-service businesses catch missed calls, organize leads and get
+              paid. Launching in Dallas–Fort Worth.
             </p>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-[#C8E0E8]">
-              <a
-                href="mailto:hello@servton.com"
-                className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                hello@servton.com
-              </a>
-              <a
-                href="https://servton.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
-              >
-                <Globe className="w-4 h-4" />
-                servton.com
-              </a>
+            <div className="space-y-2 pt-2 text-sm text-[#C8E0E8]">
+              <div className="inline-flex items-start gap-2">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#FF9578]" />
+                <span>15950 N Dallas Pkwy, Ste 401, Dallas, TX 75248</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <a
+                  href="mailto:support@servton.com"
+                  className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  support@servton.com
+                </a>
+                <a
+                  href="mailto:privacy@servton.com"
+                  className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  privacy@servton.com
+                </a>
+              </div>
             </div>
           </div>
 
@@ -62,17 +61,17 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a href="#platform" className="hover:text-[#FF9578] transition-colors">
-                  Servton OS GUI
+                  See How It Works
                 </a>
               </li>
               <li>
                 <a href="#roi" className="hover:text-[#FF9578] transition-colors">
-                  ROI Calculator
+                  Calculator
                 </a>
               </li>
               <li>
-                <a href="#compare" className="hover:text-[#FF9578] transition-colors">
-                  Compare Plans
+                <a href="/compare" className="hover:text-[#FF9578] transition-colors">
+                  Compare
                 </a>
               </li>
               <li>
@@ -86,31 +85,31 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={onOpenDemo}
                   className="hover:text-[#FF9578] transition-colors cursor-pointer"
                 >
-                  Interactive Demo
+                  Example Walkthrough
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Track A: Trades */}
+          {/* Trades */}
           <div>
             <h4 className="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">
-              Track A · Trades
+              Trades
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
                 <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  Plumbing &amp; Drain
+                  Plumbing
                 </a>
               </li>
               <li>
                 <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  HVAC &amp; Mechanical
+                  HVAC
                 </a>
               </li>
               <li>
                 <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  Electrical Contractors
+                  Electrical
                 </a>
               </li>
               <li>
@@ -120,16 +119,16 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  Auto Repair &amp; Detailing
+                  Auto Repair
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Track B: Appointments */}
+          {/* Appointments */}
           <div>
             <h4 className="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">
-              Track B · Services
+              Appointments
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
@@ -139,17 +138,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  Med Spas &amp; Aesthetics
-                </a>
-              </li>
-              <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
                   Pet Grooming
-                </a>
-              </li>
-              <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
-                  Clinics &amp; Wellness
                 </a>
               </li>
               <li className="pt-2 flex flex-col items-start gap-2">
@@ -158,14 +147,14 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onOpenTrial()}
                   className="text-[#FF9578] font-bold hover:underline cursor-pointer"
                 >
-                  Start 14-day trial →
+                  Start free trial →
                 </button>
                 <button
                   type="button"
                   onClick={onOpenLogin}
                   className="text-white font-semibold hover:text-[#FFA891] hover:underline cursor-pointer"
                 >
-                  Member Sign In →
+                  Log in →
                 </button>
               </li>
             </ul>
@@ -174,30 +163,21 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#C8E0E8]">
-          <div>© {new Date().getFullYear()} Servton Inc. (servton.com). All rights reserved.</div>
-          <div className="flex flex-wrap items-center gap-6">
-            <button
-              type="button"
-              onClick={() => onOpenLegal('privacy')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
+          <div>© 2026 Lucid Dynamics Inc. Servton is a service of Lucid Dynamics Inc.</div>
+          <nav aria-label="Legal pages" className="flex flex-wrap items-center gap-6">
+            <a href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('terms')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Terms of Service
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenLegal('messaging')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              A2P / Messaging Policy
-            </button>
-          </div>
+            </a>
+            <a href="/sms-terms" className="hover:text-white transition-colors">
+              SMS Terms
+            </a>
+            <a href="/terms" className="hover:text-white transition-colors">
+              Terms and Conditions
+            </a>
+            <a href="/acceptable-use" className="hover:text-white transition-colors">
+              Acceptable Use Policy
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

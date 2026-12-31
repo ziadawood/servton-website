@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
-import { LiveTicker } from './components/LiveTicker';
 import { HeroSection } from './components/HeroSection';
 import { IndustryTracks } from './components/IndustryTracks';
 import { ProblemSection } from './components/ProblemSection';
@@ -8,23 +7,21 @@ import { HowItWorks } from './components/HowItWorks';
 import { ProductShowcase } from './components/ProductShowcase';
 import { TrustSection } from './components/TrustSection';
 import { ROICalculator } from './components/ROICalculator';
-import { ComparisonSection } from './components/ComparisonSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { PricingSection } from './components/PricingSection';
 import { FAQSection } from './components/FAQSection';
 import { CTASection } from './components/CTASection';
-import { Footer, LegalDocType } from './components/Footer';
+import { Footer } from './components/Footer';
 import {
   TrialModal,
   DemoModal,
   LoginModal,
-  LegalModal,
 } from './components/InteractiveModals';
 import { captureInitialAttribution } from './utils/telemetry';
 
 export default function App() {
   const [trialOpen, setTrialOpen] = useState(false);
-  const [trialPlan, setTrialPlan] = useState<'starter' | 'pro'>('pro');
+  const [trialPlan, setTrialPlan] = useState<'starter' | 'pro'>('starter');
   const [trialEmail, setTrialEmail] = useState('');
   const [trialTriggerSource, setTrialTriggerSource] = useState('cta_button');
   const [demoOpen, setDemoOpen] = useState(false);
@@ -33,7 +30,6 @@ export default function App() {
   const [magicCallbackToken, setMagicCallbackToken] = useState<string | null>(null);
   const [magicCallbackType, setMagicCallbackType] = useState<'magiclink' | 'recovery' | null>(null);
   const [authCallbackError, setAuthCallbackError] = useState<string | null>(null);
-  const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
 
   useEffect(() => {
     captureInitialAttribution();
@@ -76,7 +72,7 @@ export default function App() {
   }, []);
 
   const openTrial = (
-    plan: 'starter' | 'pro' = 'pro',
+    plan: 'starter' | 'pro' = 'starter',
     email = '',
     source = 'cta_button'
   ) => {
@@ -106,7 +102,6 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <LiveTicker />
         <HeroSection
           onOpenTrial={(p, email) => openTrial(p, email, 'hero_email_bar')}
           onOpenDemo={() => setDemoOpen(true)}
@@ -118,10 +113,11 @@ export default function App() {
         <ProductShowcase />
         <TrustSection />
         <ROICalculator onOpenTrial={(p) => openTrial(p, '', 'roi_calculator')} />
-        <ComparisonSection />
-        <TestimonialsSection />
+        <TestimonialsSection
+          onOpenTrial={(p) => openTrial(p, '', 'dfw_launch_cta')}
+        />
         <PricingSection
-          onOpenTrial={(p) => openTrial(p, '', `pricing_${p || 'pro'}`)}
+          onOpenTrial={(p) => openTrial(p, '', `pricing_${p || 'starter'}`)}
           onOpenLogin={() => openLogin()}
         />
         <FAQSection />
@@ -133,7 +129,6 @@ export default function App() {
       </main>
 
       <Footer
-        onOpenLegal={(doc) => setLegalDoc(doc)}
         onOpenDemo={() => setDemoOpen(true)}
         onOpenTrial={(p) => openTrial(p, '', 'footer_cta')}
         onOpenLogin={() => openLogin()}
@@ -151,7 +146,7 @@ export default function App() {
       <DemoModal
         open={demoOpen}
         onClose={() => setDemoOpen(false)}
-        onStartTrial={() => openTrial('pro', '', 'interactive_demo')}
+        onStartTrial={() => openTrial('starter', '', 'interactive_demo')}
       />
       <LoginModal
         open={loginOpen}
@@ -163,7 +158,6 @@ export default function App() {
         onClose={() => setLoginOpen(false)}
         onSwitchToTrial={(email) => openTrial('starter', email || '', 'login_modal_switch')}
       />
-      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </div>
   );
 }

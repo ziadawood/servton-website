@@ -5,39 +5,18 @@ export interface IndustryProfile {
   track: TrackId;
   name: string;
   tagline: string;
-  avgJobValue: number;
-  missedPerWeek: number;
   sampleCaller: string;
   sampleBusiness: string;
-  sampleIssue: string;
-  sampleAiReply: string;
-  sampleCustomerReply: string;
-  outcomeLabel: string;
-  outcomeAmount: string;
+  sampleExchange: { speaker: string; text: string; isDispatcher?: boolean }[];
+  sampleLeadNote: string;
   highlights: string[];
-  trustLicense: string;
-  trustInsurance: string;
-  trustYears: string;
-  trustRating: string;
-  trustReviews: number;
 }
 
-export const tickerItems: string[] = [
-  "Mike's Plumbing (Dallas, TX) recovered $840 in missed calls this week",
-  "Bella Cuts Salon (Plano, TX) booked 14 appointments via WhatsApp AI",
-  "Apex HVAC Pro (Fort Worth, TX) collected $1,240 via 1-click Stripe invoice",
-  "TR Electrical (Frisco, TX) closed 30% faster using Servton Trust Card",
-  "Glow Med Spa (Irving, TX) filled 4 same-day cancellations from waitlist",
-  "River City Plumbing (Arlington, TX) booked $2,100 in emergency repairs on site",
-  "Summit Auto Care (McKinney, TX) captured $940 while the lead tech was under a lift",
-  "Green Valley Landscaping (Richardson, TX) earned 9 new 5-star Google reviews",
-];
-
 export const heroStats = [
-  { value: '< 30s', label: 'AI missed-call response time' },
-  { value: '$840+', label: 'Avg. weekly revenue recovered' },
-  { value: '0', label: 'Changes to your phone number' },
-  { value: '$45/mo', label: 'Flat pricing — zero payment markup' },
+  { value: 'Day and night', label: "Answers new callers when you can't" },
+  { value: 'Keep your number', label: 'Forward missed calls from your current phone' },
+  { value: '$45 a month', label: 'Starter plan, cancel any time' },
+  { value: 'No markup', label: "Servton adds nothing to Stripe's card fees" },
 ];
 
 export const industryProfiles: IndustryProfile[] = [
@@ -45,462 +24,322 @@ export const industryProfiles: IndustryProfile[] = [
     id: 'plumbing',
     track: 'trades',
     name: 'Plumbing',
-    tagline: 'Never lose an emergency pipe burst while you are under a sink.',
-    avgJobValue: 320,
-    missedPerWeek: 4,
-    sampleCaller: 'James W.',
-    sampleBusiness: "Mike's Plumbing & Drain",
-    sampleIssue: 'Kitchen main line backing up, water near cabinets — need someone today.',
-    sampleAiReply:
-      "Hi! I'm the assistant for Mike's Plumbing. Mike is on a job right now — what plumbing issue can we help with? Reply here or tap below for priority dispatch.",
-    sampleCustomerReply: 'Water heater is leaking in the garage! Can you come out today?',
-    outcomeLabel: 'Dispatched & Deposit Paid',
-    outcomeAmount: '$485',
-    highlights: [
-      'Conditional Call Forwarding keeps your existing business number',
-      'Instant RCS photo intake so you quote accurately before rolling a truck',
-      'Dispatch Kanban: New → Quoted → Dispatched → Paid',
-      'Auto-attached license, insurance & Google rating Trust Card',
+    tagline: "Answer new callers while you're under a sink or on a roof, and keep every job detail in one place.",
+    sampleCaller: 'Caller',
+    sampleBusiness: 'Example Plumbing',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Plumbing. I'm the AI Dispatcher, and this call may be recorded. What can we help you with?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'My water heater is leaking in the garage and I shut off the valve.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Plumbing send you text updates about this request, including a link to add a photo and review your details? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Yes.',
+      },
     ],
-    trustLicense: 'TX-PLB-84920',
-    trustInsurance: 'Hiscox $2M General Liability',
-    trustYears: '12 yrs in business',
-    trustRating: '4.9',
-    trustReviews: 148,
+    sampleLeadNote: 'Lead board: Urgent. Water heater leak, garage. Text agreed. Alert sent to owner.',
+    highlights: [
+      'Keep your current phone number and forward missed calls',
+      'AI Dispatcher answers new callers and asks if they want a text link to upload photos',
+      'Repeating alerts for urgent leads until you check them',
+      'Draft quotes from customer photos and your own price list, paid through Stripe',
+    ],
   },
   {
     id: 'hvac',
     track: 'trades',
-    name: 'HVAC & Mechanical',
-    tagline: 'Capture peak-season AC & furnace calls before callers dial the next contractor.',
-    avgJobValue: 460,
-    missedPerWeek: 5,
-    sampleCaller: 'Rachel D.',
-    sampleBusiness: 'Apex Climate HVAC',
-    sampleIssue: 'AC blowing warm air — house is 84°F with two kids.',
-    sampleAiReply:
-      "Hi! Thanks for calling Apex Climate HVAC. Our techs are in the field right now — is your AC or heating down? Share your zip code and we'll get you on today's route.",
-    sampleCustomerReply: 'AC stopped cooling in 75024 (Plano). Compressor outside is humming.',
-    outcomeLabel: 'Same-Day Tune-Up & Repair',
-    outcomeAmount: '$640',
-    highlights: [
-      'Ghost Lead Engine converts abandoned peak-summer calls in <30 seconds',
-      '1-click multi-option estimates & Stripe ACH / card invoicing',
-      'Automatic seasonal maintenance & filter-change follow-up campaigns',
-      'Google review + final invoice link bundled in one clean message',
+    name: 'HVAC',
+    tagline: 'Catch missed heating and cooling calls during busy days and keep your lead board clear.',
+    sampleCaller: 'Caller',
+    sampleBusiness: 'Example Heating & Air',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Heating & Air. I'm the AI Dispatcher, and this call may be recorded. How can we help today?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Our AC is blowing warm air upstairs and the outside unit is making a humming sound.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Thanks for sharing that. Can Example Heating & Air send you a text link to add your address and a photo of your unit? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Yes, please send the link.',
+      },
     ],
-    trustLicense: 'TACLA-99214C',
-    trustInsurance: 'Travelers Commercial $2M',
-    trustYears: '9 yrs in business',
-    trustRating: '4.9',
-    trustReviews: 216,
+    sampleLeadNote: 'Lead board: Urgent. AC blowing warm air. Text agreed. Alert sent to owner.',
+    highlights: [
+      'After-hours fee shown and agreed before you head out',
+      'Calendar syncs with Google and Microsoft Outlook',
+      'Membership plans with automatic monthly billing on Pro',
+      'Review requests sent by email to every customer after the job',
+    ],
   },
   {
     id: 'electrical',
     track: 'trades',
     name: 'Electrical',
-    tagline: 'Win panel upgrades & EV charger jobs with instant credentials and fast quotes.',
-    avgJobValue: 380,
-    missedPerWeek: 4,
-    sampleCaller: 'David K.',
-    sampleBusiness: 'TR Master Electrical',
-    sampleIssue: 'Looking for a quote on a Tesla Wall Connector install in a 2-car garage.',
-    sampleAiReply:
-      "Hi! This is TR Master Electrical's AI dispatcher. Tom is on-site — tell us what electrical project or repair you need, or snap a quick photo of your breaker panel.",
-    sampleCustomerReply: 'Need a 240V EV charger installed. Sending a photo of my 200A panel now.',
-    outcomeLabel: 'Quoted via RCS & Booked',
-    outcomeAmount: '$1,150',
-    highlights: [
-      'Trust Profile Card shows Master Electrician license & insurance immediately',
-      'Collect breaker panel photos via webform link before quoting',
-      'Zero markup Stripe deposits for parts & permit procurement',
-      'Automated 5-star Google review requests right after sign-off',
+    tagline: 'Take call details and panel photos without stopping work on a live job.',
+    sampleCaller: 'Caller',
+    sampleBusiness: 'Example Electrical',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Electrical. I'm the AI Dispatcher, and this call may be recorded. What electrical work do you need?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'I need a quote to install a 240-volt EV charger in my garage.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Electrical text you a link so you can send a photo of your breaker panel? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Yes, go ahead.',
+      },
     ],
-    trustLicense: 'TECL-31804',
-    trustInsurance: 'Next Insurance $2M Bonded',
-    trustYears: '14 yrs in business',
-    trustRating: '5.0',
-    trustReviews: 112,
+    sampleLeadNote: 'Lead board: New lead. EV charger install. Text agreed. Customer photo form sent.',
+    highlights: [
+      'Collect breaker panel photos through a customer form link',
+      'Turn customer photos into a draft quote using your own price list',
+      'Show your license, insurance and years in business on one simple card',
+      'Take deposits and payments through Stripe with no Servton markup',
+    ],
   },
   {
     id: 'roofing',
     track: 'trades',
     name: 'Roofing & Exteriors',
-    tagline: 'Respond first after every storm — while competitors are still checking voicemail.',
-    avgJobValue: 1250,
-    missedPerWeek: 3,
-    sampleCaller: 'Carlos M.',
-    sampleBusiness: 'Summit Ridge Roofing',
-    sampleIssue: 'Missing shingles after last night’s hail storm, active ceiling spot.',
-    sampleAiReply:
-      "Hi! Summit Ridge Roofing here. Our crew is up on a roof right now — do you have storm damage or a leak? Reply with your address for a same-day inspection slot.",
-    sampleCustomerReply: 'Yes, 412 Oak Crest Dr. Need an emergency tarp and inspection.',
-    outcomeLabel: 'Inspection Scheduled',
-    outcomeAmount: '$1,850',
-    highlights: [
-      'Storm-surge missed call capture with zero busy signals',
-      'Instant proof-of-work gallery & warranty credentials in message #1',
-      'Email-primary formal estimates & Stripe/ACH progress invoices',
-      'Local "roof repair near me" SEO website add-on ready in minutes',
+    tagline: 'Keep every storm-repair inquiry organized with photos, job notes and clear follow-up.',
+    sampleCaller: 'Caller',
+    sampleBusiness: 'Example Roofing',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Roofing. I'm the AI Dispatcher, and this call may be recorded. What's going on with your roof?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'We lost some shingles last night and there is a wet spot on the ceiling.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Understood. Can Example Roofing send you a text link to share your address and photos of the spot? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Yes.',
+      },
     ],
-    trustLicense: 'RCAT-77412',
-    trustInsurance: 'Liberty Mutual $3M Liability',
-    trustYears: '16 yrs in business',
-    trustRating: '4.9',
-    trustReviews: 189,
+    sampleLeadNote: 'Lead board: Urgent. Missing shingles and ceiling leak. Text agreed. Alert sent.',
+    highlights: [
+      'Answer calls when you are up on a roof and cannot pick up',
+      'Keep job notes by voice, photo or typing in one customer history',
+      'Send clear quotes and payment links by email or text (with customer permission)',
+      'Export records to QuickBooks on the Pro plan',
+    ],
   },
   {
     id: 'auto',
     track: 'trades',
-    name: 'Auto Repair & Detailing',
-    tagline: 'Keep bays full without pulling mechanics off the lift to answer the phone.',
-    avgJobValue: 410,
-    missedPerWeek: 5,
-    sampleCaller: 'Marcus T.',
-    sampleBusiness: 'Precision Auto Works',
-    sampleIssue: '2021 Ford F-150 brake squeal + 60k mile inspection.',
-    sampleAiReply:
-      "Hi! Precision Auto Works here — we're in the bays right now. Reply with your vehicle year/make/model and what's going on, and we'll text back an estimate & drop-off time.",
-    sampleCustomerReply: '2021 F-150 front brakes + oil change. Can I drop off tomorrow at 8am?',
-    outcomeLabel: 'Bay Reserved & Approved',
-    outcomeAmount: '$540',
-    highlights: [
-      'Captures vehicle info & symptoms automatically while hands are greasy',
-      'Digital inspection quote approvals via SMS/RCS — no phone tag',
-      'Text-to-pay invoice links so cars are paid before pickup',
-      'Automated 6-month service & oil-change retention reminders',
+    name: 'Auto Repair',
+    tagline: 'Capture vehicle details while you are in the bay, without dropping your tools.',
+    sampleCaller: 'Caller',
+    sampleBusiness: 'Example Auto Shop',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Auto Shop. I'm the AI Dispatcher, and this call may be recorded. How can we help with your vehicle?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'My front brakes are squealing on my 2021 truck and I need them checked.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Auto Shop text you a link to confirm your vehicle details and preferred drop-off day? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Caller',
+        text: 'Yes.',
+      },
     ],
-    trustLicense: 'ASE Blue Seal Certified',
-    trustInsurance: 'Garagekeepers $1.5M Policy',
-    trustYears: '11 yrs in business',
-    trustRating: '4.8',
-    trustReviews: 264,
+    sampleLeadNote: 'Lead board: New lead. Front brake check, 2021 truck. Text agreed.',
+    highlights: [
+      'Voicemails and missed calls turned into leads on your board',
+      'Keep vehicle photos and job notes attached to each customer record',
+      'Send payment links through Stripe before pickup',
+      'Weekly summary of calls caught',
+    ],
   },
   {
     id: 'salons',
     track: 'appointments',
     name: 'Hair Salons & Barbers',
-    tagline: 'Fill every chair via WhatsApp & SMS while your hands are with a client.',
-    avgJobValue: 145,
-    missedPerWeek: 6,
-    sampleCaller: 'Elena G.',
-    sampleBusiness: 'Bella Cuts Studio',
-    sampleIssue: 'Looking for balayage + trim this Friday afternoon.',
-    sampleAiReply:
-      "Hi Elena! Bella Cuts AI here — our stylists are with clients. We have Friday at 1:30 PM or 3:45 PM open for Balayage + Trim ($165). Tap a slot to reserve with a $30 deposit!",
-    sampleCustomerReply: '1:30 PM works! Just paid the $30 deposit.',
-    outcomeLabel: 'Booked + $30 Deposit Paid',
-    outcomeAmount: '$165',
-    highlights: [
-      'WhatsApp AI booking bot syncs live with your Google Calendar',
-      'Collect Stripe booking deposits automatically to stop no-shows',
-      'Smart cancellation waitlist refills open chairs in minutes',
-      'Automated rebook reminders every 6–8 weeks',
+    tagline: 'Keep inquiries organized and let clients book online while your hands are busy.',
+    sampleCaller: 'Client',
+    sampleBusiness: 'Example Hair Studio',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Hair Studio. I'm the AI Dispatcher, and this call may be recorded. What service are you looking for?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Client',
+        text: "I'd like to schedule a haircut this Friday afternoon if you have room.",
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Thanks. Can Example Hair Studio send you a text with our request link so we can follow up? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Client',
+        text: 'Yes.',
+      },
     ],
-    trustLicense: 'TX Cosmetology #CS-44109',
-    trustInsurance: 'Beauty & Bodywork Insured',
-    trustYears: '7 yrs in business',
-    trustRating: '5.0',
-    trustReviews: 318,
+    sampleLeadNote: 'Lead board: New request. Haircut, Friday afternoon. Text agreed.',
+    highlights: [
+      'Online booking, confirmations and day-before reminders on Pro',
+      'Waitlist to fill cancelled slots on Pro',
+      'WhatsApp chat started by clients from your website or Google profile',
+      'Deposits and payment links through Stripe with no Servton markup',
+    ],
   },
   {
-    id: 'medspa',
+    id: 'grooming',
     track: 'appointments',
-    name: 'Med Spas & Aesthetics',
-    tagline: 'Turn every Instagram, Google & phone inquiry into a deposited treatment.',
-    avgJobValue: 390,
-    missedPerWeek: 5,
-    sampleCaller: 'Sophia R.',
-    sampleBusiness: 'Glow Med Spa & Laser',
-    sampleIssue: 'Interested in HydraFacial + consultation pricing for next week.',
-    sampleAiReply:
-      "Welcome to Glow Med Spa! Our front desk is assisting a guest. Our Signature HydraFacial is $225 (45 min). Want me to hold Tuesday at 11:00 AM or Thursday at 4:00 PM?",
-    sampleCustomerReply: 'Thursday at 4:00 PM please! Can I add dermaplaning?',
-    outcomeLabel: 'Consult + Treatment Locked',
-    outcomeAmount: '$310',
-    highlights: [
-      '24/7 AI Concierge answers treatment FAQs & pricing instantly',
-      'WhatsApp & SMS intake forms + Stripe deposit capture',
-      'Waitlist auto-blast fills high-value cancellation slots immediately',
-      'VIP package follow-ups & Google review automation after visit',
+    name: 'Pet Grooming',
+    tagline: 'Catch calls while bathing or grooming pets and keep appointment details tidy.',
+    sampleCaller: 'Client',
+    sampleBusiness: 'Example Pet Grooming',
+    sampleExchange: [
+      {
+        speaker: 'AI Dispatcher (on the call)',
+        text: "Hi, you've reached Example Pet Grooming. I'm the AI Dispatcher, and this call may be recorded. How can we help today?",
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Client',
+        text: 'I want to book a bath and trim for my golden retriever next week.',
+      },
+      {
+        speaker: 'AI Dispatcher',
+        text: 'Got it. Can Example Pet Grooming text you a link to share your dog’s breed and preferred day? Message and data rates may apply, and you can reply STOP at any time.',
+        isDispatcher: true,
+      },
+      {
+        speaker: 'Client',
+        text: 'Yes, please.',
+      },
     ],
-    trustLicense: 'Board-Certified Medical Director',
-    trustInsurance: 'MedSpa Liability $3M',
-    trustYears: '8 yrs in business',
-    trustRating: '4.9',
-    trustReviews: 241,
-  },
-  {
-    id: 'wellness',
-    track: 'appointments',
-    name: 'Clinics, Grooming & Wellness',
-    tagline: 'Zero front-desk bottlenecks. Seamless reminders, deposits, and 5-star reviews.',
-    avgJobValue: 180,
-    missedPerWeek: 6,
-    sampleCaller: 'Hannah B.',
-    sampleBusiness: 'Vitality Chiro & Recovery',
-    sampleIssue: 'New patient sports massage + adjustment availability this week.',
-    sampleAiReply:
-      "Hi! Vitality Recovery here — we're with a client right now. New patient sessions are 60 mins ($160). Tap below to pick a time on our live calendar!",
-    sampleCustomerReply: 'Booked Wednesday 2 PM and completed the intake form!',
-    outcomeLabel: 'New Patient Confirmed',
-    outcomeAmount: '$160',
+    sampleLeadNote: 'Lead board: New request. Bath and trim, golden retriever. Text agreed.',
     highlights: [
-      'Two-way SMS & WhatsApp appointment confirmations reduce no-shows 68%',
-      'Unified client timeline with visit notes, payments & messages',
-      'Online booking widget embedded on your Servton-hosted website',
-      'Automated review links turn happy clients into local SEO rankings',
+      'Calendar syncs with Google and Microsoft Outlook',
+      'Online booking, confirmations and day-before reminders on Pro',
+      'Waitlist to fill cancelled slots on Pro',
+      'Review requests sent by email to every customer after the visit',
     ],
-    trustLicense: 'Licensed Practitioners #WL-9182',
-    trustInsurance: 'Professional Malpractice Insured',
-    trustYears: '10 yrs in business',
-    trustRating: '4.9',
-    trustReviews: 194,
   },
 ];
 
 export const problemCards = [
   {
-    stat: '62%',
-    title: 'Callers hang up on voicemail',
-    body: "Six out of ten callers won't leave a message. They hang up and dial the next business listed on Google Maps — and you never even know you lost the job.",
-    barPercent: 62,
-    tag: 'Silent Lead Loss',
+    title: 'Callers move on',
+    body: 'When nobody answers, many people call the next business on the list.',
   },
   {
-    stat: '$1,425',
-    title: 'Lost every single week',
-    body: 'At an average service ticket of $285, missing just 3–5 calls per week while on a job site or with a client quietly drains over $5,700 a month.',
-    barPercent: 78,
-    tag: 'Weekly Revenue Leak',
+    title: 'Evenings are too late',
+    body: 'By the time you finish work and call back, the job may be gone.',
   },
   {
-    stat: '21×',
-    title: 'Drop in conversion after 30 min',
-    body: 'Calling back at 6 PM after finishing work is too late. Homeowners and clients book the first responsive pro who texts back with clarity and credentials.',
-    barPercent: 88,
-    tag: 'Speed-to-Lead Cliff',
-  },
-  {
-    stat: '3.5×',
-    title: 'More clicks with 50+ reviews',
-    body: 'You deliver 5-star work, but forgetting to ask leaves your Google Business Profile behind competitors who automate review requests after every job.',
-    barPercent: 70,
-    tag: 'Local SEO Gap',
+    title: 'Details get lost',
+    body: 'Names, addresses and photos end up in calls, texts and sticky notes.',
   },
 ];
 
 export const howItWorksSteps = [
   {
-    step: '01',
-    title: 'Missed Call Intercepted',
-    rail: 'Telnyx CCF · Keep Your Number',
-    railColor: 'bg-[#FFF1ED] text-[#B82D0E] border-[#F24E29]/30',
+    step: '1',
+    title: 'You miss a call',
     description:
-      'When you cannot answer, Conditional Call Forwarding triggers Servton automatically — zero number porting and zero changes to your mobile.',
+      "Your phone rings as normal. If you can't answer, the call forwards to your Servton number.",
   },
   {
-    step: '02',
-    title: 'AI Replies in < 30 Seconds',
-    rail: 'RCS / SMS + Trust Card',
-    railColor: 'bg-[#073B4C]/10 text-[#073B4C] border-[#073B4C]/25',
+    step: '2',
+    title: 'The AI Dispatcher answers',
     description:
-      'Your AI Dispatcher texts back immediately with your Trust Profile Card, captures job details & photos, and keeps the customer from calling anyone else.',
+      "It greets new callers in your business name, asks what they need and asks if they'd like a text link.",
   },
   {
-    step: '03',
-    title: 'Lead Lands in Visual CRM',
-    rail: 'Kanban Pipeline + Unified Inbox',
-    railColor: 'bg-[#0E6A85]/12 text-[#0A5368] border-[#0E6A85]/25',
+    step: '3',
+    title: 'The lead lands on your board',
     description:
-      'Every missed call, webform, and WhatsApp chat becomes an organized lead card with priority, job value, and full conversation history — zero typing.',
+      'You get an alert with the details. Urgent leads alert you again until you look.',
   },
   {
-    step: '04',
-    title: 'Quote, Book & Get Paid',
-    rail: 'Email Invoice + Stripe / PayPal',
-    railColor: 'bg-amber-500/15 text-amber-800 border-amber-500/35',
+    step: '4',
+    title: 'Quote and get paid',
     description:
-      'Send 1-click estimates via RCS, sync bookings to Google Calendar with Stripe deposits, and send formal email invoices with zero platform fee markup.',
+      "Turn a customer's photo into a draft quote from your own price list. Check it, send it and take payment through Stripe.",
   },
   {
-    step: '05',
-    title: '5-Star Review Collected',
-    rail: 'RCS + Google Business Profile',
-    railColor: 'bg-[#073B4C]/10 text-[#073B4C] border-[#073B4C]/25',
-    description:
-      'Once the job is complete, one streamlined message sends the final payment link and Google review request together — compounding your local rank.',
+    step: '5',
+    title: 'Ask for a review',
+    description: 'After the job, every customer gets an email with your Google review link.',
   },
 ];
 
 export const messagingRails = [
   {
-    id: 'rcs',
-    badge: 'RCS / SMS',
-    badgeClass: 'bg-[#D93815] text-white',
-    accentBorder: 'border-[#FF8A6B]/40',
-    title: 'Instant Action & Push Rail',
-    rule: 'Used for time-critical missed calls, quotes & reviews',
-    items: [
-      'Sub-30s missed call text-back with Trust Profile Card',
-      'Rich webform link for job description & photo upload',
-      'Instant quote approval buttons & arrival updates',
-      'Combined final payment nudge + Google review request',
-    ],
+    id: 'text',
+    title: 'Text messages',
+    description:
+      'Job links, quotes, reminders and arrival updates, for customers who agree to texts.',
   },
   {
     id: 'whatsapp',
-    badge: 'WhatsApp Business',
-    badgeClass: 'bg-[#15803D] text-white',
-    accentBorder: 'border-emerald-400/35',
-    title: 'Conversational AI Booking Rail',
-    rule: 'Pull-only — customer starts from Google or your website',
-    items: [
-      '24/7 AI booking assistant connected to Google Calendar',
-      'Automated Stripe deposit capture inside chat flow',
-      'Approved 24-hour utility templates & waitlist refills',
-      'Seamless human takeover from your unified inbox',
-    ],
+    title: 'WhatsApp',
+    description: 'Customers can start a chat with you from your website or Google profile.',
   },
   {
     id: 'email',
-    badge: 'Email + SMS Nudge',
-    badgeClass: 'bg-white text-[#042530]',
-    accentBorder: 'border-white/25',
-    title: 'Durable Records & Payment Rail',
-    rule: 'Email-primary for high-trust invoices & receipts',
-    items: [
-      'Itemized formal invoices with Stripe & PayPal links',
-      'Zero SMS link hesitation — customers trust branded email',
-      'Automatic SMS reminder nudges for unpaid balances',
-      'Instant paid receipts & accounting-ready history',
-    ],
-  },
-];
-
-export interface ComparisonRow {
-  feature: string;
-  servton: string | boolean;
-  housecallPro: string | boolean;
-  jobber: string | boolean;
-  voicemail: string | boolean;
-  highlight?: boolean;
-}
-
-export const comparisonRows: ComparisonRow[] = [
-  {
-    feature: 'Starting Price (All Core Essentials)',
-    servton: '$45/mo',
-    housecallPro: '$79/mo',
-    jobber: '$49/mo',
-    voicemail: '$0 (costs $1,425/wk)',
-    highlight: true,
-  },
-  {
-    feature: 'Sub-30s AI Missed-Call Text-Back',
-    servton: 'Included (Starter)',
-    housecallPro: 'Add-on / Higher tier',
-    jobber: 'Add-on ($99+/mo)',
-    voicemail: false,
-    highlight: true,
-  },
-  {
-    feature: 'Keep Existing Phone Number (No Porting)',
-    servton: true,
-    housecallPro: 'Separate VoIP line',
-    jobber: 'Dedicated line add-on',
-    voicemail: true,
-  },
-  {
-    feature: 'Auto-Attached Trust Profile Card (License & Reviews)',
-    servton: true,
-    housecallPro: false,
-    jobber: false,
-    voicemail: false,
-    highlight: true,
-  },
-  {
-    feature: 'WhatsApp AI Booking Bot + Deposits',
-    servton: 'Included (Pro)',
-    housecallPro: false,
-    jobber: false,
-    voicemail: false,
-  },
-  {
-    feature: 'Visual Kanban CRM & Unified Inbox',
-    servton: true,
-    housecallPro: 'Essentials ($149+)',
-    jobber: 'Connect ($149+)',
-    voicemail: false,
-  },
-  {
-    feature: 'Zero Markup on Stripe / ACH Fees',
-    servton: 'Pass-through (0% markup)',
-    housecallPro: '2.59%–3.49% managed',
-    jobber: '2.9% + 30¢ managed',
-    voicemail: false,
-  },
-  {
-    feature: 'Done-for-You Website + Local SEO Add-on',
-    servton: '$149 once + $5/mo',
-    housecallPro: 'Extra service tier',
-    jobber: 'Basic landing page',
-    voicemail: false,
-  },
-  {
-    feature: 'Live Setup Time',
-    servton: 'Under 10 minutes',
-    housecallPro: 'Days + onboarding calls',
-    jobber: 'Hours to days',
-    voicemail: 'Instant',
-  },
-];
-
-export const testimonials = [
-  {
-    track: 'Trades',
-    stars: 5,
-    quote:
-      "I was losing 4–5 calls every week while under a sink or crawling in an attic. Servton catches every missed call and texts the homeowner my license, reviews, and booking form before I've even wiped my hands. It paid for itself six times over in month one.",
-    initials: 'MK',
-    name: 'Mike Kowalski',
-    role: "Owner, Mike's Plumbing · Dallas, TX",
-    metric: '$1,100 recovered in month 1',
-    accent: 'bg-[#D93815] text-white',
-  },
-  {
-    track: 'Appointments',
-    stars: 5,
-    quote:
-      "The WhatsApp AI booking bot changed our salon. Clients tap Chat straight from Google Maps, pick an open chair, and pay the $30 Stripe deposit while I'm doing color. No-shows dropped to almost zero and my calendar fills itself.",
-    initials: 'SL',
-    name: 'Sarah Lin',
-    role: 'Founder, Bella Cuts Studio · Plano, TX',
-    metric: '+14 WhatsApp bookings in 2 weeks',
-    accent: 'bg-white text-[#073B4C]',
-  },
-  {
-    track: 'Trades',
-    stars: 5,
-    quote:
-      "We looked at Housecall Pro and Jobber, but they wanted $200+/mo for bloated software my crew wouldn't touch. Servton's Trust Profile Card alone helps me close 30% faster because homeowners see my master license and 4.9★ rating before we even speak.",
-    initials: 'TR',
-    name: 'Tom Ramirez',
-    role: 'Owner, TR Master Electrical · Fort Worth, TX',
-    metric: '30% faster quote approvals',
-    accent: 'bg-[#13637D] text-white',
+    title: 'Email',
+    description: 'Quotes, invoices, receipts and review requests.',
   },
 ];
 
 export interface PricingPlan {
   id: 'starter' | 'pro';
   name: string;
-  badge?: string;
   monthlyPrice: number;
-  annualPrice: number;
   tagline: string;
   cta: string;
-  features: { label: string; included: boolean; tag?: string }[];
+  features: string[];
 }
 
 export const pricingPlans: PricingPlan[] = [
@@ -508,72 +347,74 @@ export const pricingPlans: PricingPlan[] = [
     id: 'starter',
     name: 'Starter',
     monthlyPrice: 45,
-    annualPrice: 36,
-    tagline:
-      'Everything a solo operator or small crew needs to stop leaking calls and get paid faster. Pays for itself with one recovered job.',
-    cta: 'Start 14-Day Free Trial',
+    tagline: 'For solo owners who want to stop missing jobs.',
+    cta: 'Start free trial',
     features: [
-      { label: 'Missed call capture (Conditional Call Forwarding via Telnyx)', included: true },
-      { label: 'AI Dispatcher — sub-30s reply & automatic lead capture', included: true },
-      { label: 'Visual Kanban Lead CRM & Unified Inbox', included: true },
-      { label: 'Two-way RCS / SMS messaging & customer webforms', included: true },
-      { label: 'Built-in Trust Profile Card (auto-attached to message #1)', included: true },
-      { label: 'Quote composer + email invoices with Stripe links (0% markup)', included: true },
-      { label: 'Google Business Profile sync + automated review requests', included: true },
-      { label: 'Customer-initiated WhatsApp chat inbox', included: true },
-      { label: 'Google Calendar two-way sync & booking deposits', included: false, tag: 'Pro' },
-      { label: 'WhatsApp AI Booking Bot & template library', included: false, tag: 'Pro' },
-      { label: 'Cancellation waitlist auto-refill & retention campaigns', included: false, tag: 'Pro' },
-      { label: 'Local SEO keyword tracker & revenue analytics', included: false, tag: 'Pro' },
+      'AI Dispatcher answers new callers you miss',
+      'Your own Servton number for calls and texts',
+      'Voicemails turned into leads',
+      'Lead board and customer history',
+      'Customer form with photo upload',
+      'Alerts that repeat for urgent leads',
+      'After-hours fee shown and agreed before you go out',
+      'Price list, plus 10 photo-to-quote drafts a month',
+      'Deposits and payment links through Stripe',
+      'Calendar that syncs with Google and Outlook',
+      'Job notes by voice, photo or typing, with photos kept for 12 months',
+      'WhatsApp chat',
+      'Google profile sync and review requests by email',
+      'Weekly summary of calls caught',
     ],
   },
   {
     id: 'pro',
     name: 'Pro',
-    badge: 'Most Popular',
-    monthlyPrice: 105,
-    annualPrice: 84,
-    tagline:
-      'Full revenue autopilot for growing trade crews, salons, and clinics that want AI bookings, deposits, waitlist refills, and local SEO.',
-    cta: 'Start Pro Free Trial',
+    monthlyPrice: 119,
+    tagline: 'For growing shops that want repeat income and online booking.',
+    cta: 'Start free trial',
     features: [
-      { label: 'Everything in Starter — unlimited lead capture', included: true },
-      { label: 'Two-way Google Calendar sync & online booking widget', included: true },
-      { label: '24/7 WhatsApp AI Booking Bot + utility template library', included: true },
-      { label: 'Stripe booking deposits & PayPal checkout option', included: true },
-      { label: 'Smart cancellation waitlist & 1-tap rebooking', included: true },
-      { label: 'Advanced Local SEO health score & keyword rankings', included: true },
-      { label: 'Revenue & Ghost Lead conversion analytics dashboard', included: true },
-      { label: 'Full custom AI Dispatcher training & FAQ scripts', included: true },
-      { label: 'Automated multi-channel retention & seasonal campaigns', included: true },
-      { label: 'Priority onboarding & live trade support', included: true },
+      'Everything in Starter',
+      'Membership plans with automatic monthly billing',
+      'Members can update their card or cancel online',
+      'Online booking, confirmations and day-before reminders',
+      'Waitlist to fill cancelled slots',
+      'AI Dispatcher replies to customer questions by text and web chat',
+      'Draft replies to Google reviews, for you to approve',
+      'QuickBooks export',
+      'Photo-to-quote drafts with no fixed monthly limit',
+      'Photos and voice notes kept for 3 years',
+      'Referral credits',
     ],
   },
 ];
 
 export const faqs = [
   {
-    q: 'Do I have to change my business phone number or port it to Servton?',
-    a: 'Never. Servton uses Conditional Call Forwarding (CCF) through Telnyx. Your phone rings normally — only when you decline, are busy, or cannot answer does Servton intercept the call and reply within 30 seconds. Your customers never notice a number change.',
+    q: 'Do I have to change my phone number?',
+    a: 'No. You keep your number and forward the calls you miss. Servton also gives you a number, which it uses for calls and texts. On iPhone, you set up forwarding by hand and we guide you.',
   },
   {
-    q: 'How is Servton different from Housecall Pro, Jobber, or GoHighLevel?',
-    a: 'Traditional FSM platforms start at $79–$299+/mo and charge extra for AI call answering or take days to configure. Servton is laser-focused on Revenue Automation: capturing missed calls in <30 seconds, proving your credibility immediately via your Trust Profile Card, booking via SMS/WhatsApp, and collecting pass-through Stripe payments — all starting at $45/mo with a 10-minute setup.',
+    q: 'Does the AI Dispatcher quote prices or book jobs?',
+    a: "No. It takes the caller's details and passes them to you. You decide the price and the time.",
   },
   {
-    q: 'Does Servton take a percentage or markup on my Stripe payments?',
-    a: 'Zero markup. Stripe’s standard processing rates pass straight through to you (2.9% + $0.30 for cards, 0.8% capped at $5 for ACH bank transfers). You keep 100% of what you earn.',
+    q: 'Will Servton text my customers without asking?',
+    a: 'No. The AI Dispatcher asks first, and sends a text only if the caller says yes. They can reply STOP at any time.',
   },
   {
-    q: 'How does the Trust Profile Card handle my license and insurance info?',
-    a: 'Your license number, insurance carrier, years in business, live Google rating, and proof-of-work photos are auto-attached to your first message so leads trust you immediately. Self-attested details are transparently labeled "As stated by the business owner" — keeping you honest and compliant.',
+    q: 'When does texting start?',
+    a: 'Mobile carriers must approve your business first. This can take several weeks. Call answering and app alerts can work while you wait.',
   },
   {
-    q: 'Does Servton work for both field trades AND appointment businesses like salons or med spas?',
-    a: 'Yes! During onboarding you select Track A (Trades & Home Services: Plumbing, HVAC, Electrical, Roofing, Auto) for a dispatch-ready Kanban workflow, or Track B (Appointments & Client Services: Salons, Med Spas, Clinics, Grooming) for WhatsApp booking, calendar sync, deposits, and waitlist refills.',
+    q: 'Does Servton take a cut of my payments?',
+    a: "No. Stripe's standard fees apply, and Servton adds no markup. The money goes to your own Stripe account.",
   },
   {
-    q: 'Can I cancel anytime? Are there setup fees or annual lock-ins?',
-    a: 'No setup fees, no long-term contracts, and no cancellation penalties. Every plan starts with a 14-day free trial (no credit card required), and you can switch plans or cancel in two clicks.',
+    q: 'How do you handle my license and insurance details?',
+    a: 'We show what you give us, marked "As stated by the business owner". We do not verify it.',
+  },
+  {
+    q: 'Can I cancel any time?',
+    a: 'Yes. There are no setup fees or long contracts. Your plan stays active until the end of the month you paid for.',
   },
 ];

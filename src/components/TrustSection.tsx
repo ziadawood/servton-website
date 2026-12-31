@@ -5,51 +5,59 @@ import {
   BadgeDollarSign,
   FileCheck2,
   ShieldCheck,
-  Star,
   Wrench,
   Zap,
-  Sparkles,
 } from 'lucide-react';
 
 const cardExamples = [
   {
     id: 'plumbing',
     label: 'Plumber',
-    initials: 'MP',
-    business: "Mike's Plumbing & Drain",
-    rating: '4.9',
-    reviews: 148,
-    license: 'Licensed TX-PLB-84920',
-    insurance: 'Insured — Hiscox $2M',
-    years: '12 yrs in business',
-    photos: ['Copper Repipe', 'Tankless Install', 'Main Valve'],
+    initials: 'EP',
+    business: 'Example Plumbing',
+    license: 'License # (Example)',
+    insurance: 'General liability insured (Example)',
+    years: 'Years in business (Example)',
+    photos: ['Pipe Repair', 'Water Heater', 'Shutoff Valve'],
     icon: Wrench,
   },
   {
     id: 'electrical',
     label: 'Electrician',
-    initials: 'TR',
-    business: 'TR Master Electrical',
-    rating: '5.0',
-    reviews: 112,
-    license: 'Master Lic. TECL-31804',
-    insurance: 'Insured — Next $2M',
-    years: '14 yrs in business',
-    photos: ['200A Panel', 'EV Charger', 'Recessed LED'],
+    initials: 'EE',
+    business: 'Example Electrical',
+    license: 'License # (Example)',
+    insurance: 'General liability insured (Example)',
+    years: 'Years in business (Example)',
+    photos: ['Breaker Panel', 'EV Charger', 'Lighting'],
     icon: Zap,
   },
+];
+
+const benefitBoxes = [
   {
-    id: 'medspa',
-    label: 'Med Spa',
-    initials: 'GM',
-    business: 'Glow Med Spa & Laser',
-    rating: '4.9',
-    reviews: 241,
-    license: 'MD Supervised Clinic',
-    insurance: 'Insured — $3M Liability',
-    years: '8 yrs in business',
-    photos: ['Treatment Suite', 'HydraFacial', 'Laser Care'],
-    icon: Sparkles,
+    icon: PhoneForwarded,
+    title: 'Your number stays yours',
+    body: 'Keep your current number and forward missed calls. Servton also gives you a number for calls and texts.',
+    dark: true,
+  },
+  {
+    icon: BadgeDollarSign,
+    title: 'One job can cover it',
+    body: 'A single $285 job covers six months of Starter.',
+    dark: false,
+  },
+  {
+    icon: FileCheck2,
+    title: 'No long contracts',
+    body: 'Pay month to month and cancel any time.',
+    dark: false,
+  },
+  {
+    icon: ShieldCheck,
+    title: 'No Servton markup',
+    body: "Stripe's standard fees apply: 2.9% + $0.30 for cards. Servton adds nothing.",
+    dark: true,
   },
 ];
 
@@ -60,41 +68,21 @@ export const TrustSection: React.FC = () => {
   return (
     <section className="py-22 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#073B4C] bg-[#E8F2F5] border border-[#C7DFE6] px-4 py-1.5 rounded-full mb-4">
-            Built-In Credibility &amp; Zero Friction
-          </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
-            Win customer trust before you even say hello.
-          </h2>
-          <p className="text-lg sm:text-xl text-[#1F3B47] leading-relaxed">
-            Every first message Servton sends automatically attaches your branded Trust Profile
-            Card — plus ironclad guarantees designed for busy owners.
-          </p>
-        </div>
-
-        {/* Featured Trust Profile Card Showcase */}
-        <div className="rounded-3xl bg-[#F4F8F9] border border-[#D4E3E8] p-6 sm:p-10 lg:p-12 mb-8">
+        {/* Featured Business Card Showcase */}
+        <div className="rounded-3xl bg-[#F4F8F9] border border-[#D4E3E8] p-6 sm:p-10 lg:p-12 mb-10">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-sm font-bold text-[#073B4C] bg-white border border-[#D4E3E8] px-3.5 py-1.5 rounded-full mb-4 shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-[#B82D0E]" />
-                Auto-attached to every missed-call reply
-              </div>
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#042530] mb-4">
-                Your Trust Profile Card closes jobs 30% faster.
-              </h3>
-              <p className="text-[#1F3B47] text-base sm:text-lg leading-relaxed mb-6">
-                Homeowners hesitate to hire strangers from a random text message. Servton
-                immediately displays your license number, insurance carrier, years in business, live
-                Google rating, and proof-of-work gallery — turning a missed call into an instant
-                professional impression.
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#042530] tracking-tight mb-4">
+                Show customers who you are
+              </h2>
+              <p className="text-[#1F3B47] text-lg sm:text-xl leading-relaxed mb-6">
+                Your license, insurance, years in business and Google rating, on one simple card.
               </p>
 
               {/* Switcher */}
               <div className="mb-6">
                 <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#365663] mb-3">
-                  Preview Trust Card by trade:
+                  Example by trade:
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   {cardExamples.map((ex, idx) => (
@@ -115,13 +103,12 @@ export const TrustSection: React.FC = () => {
               </div>
 
               <p className="text-sm text-[#365663] italic">
-                Compliance-first design: self-attested credentials are transparently labeled{' '}
-                <strong>&quot;As stated by the business owner&quot;</strong> — never misrepresented
-                as third-party verified.
+                Details you enter are marked{' '}
+                <strong>&quot;As stated by the business owner&quot;</strong>.
               </p>
             </div>
 
-            {/* Interactive Profile Card Visual */}
+            {/* Interactive Example Profile Card Visual */}
             <div className="lg:col-span-6 flex justify-center">
               <motion.div
                 key={card.id}
@@ -130,6 +117,12 @@ export const TrustSection: React.FC = () => {
                 transition={{ duration: 0.25 }}
                 className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-[#073B4C]/12 border border-[#D4E3E8]"
               >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider bg-[#E8F2F5] text-[#073B4C] px-3 py-1 rounded-full">
+                    Example
+                  </span>
+                </div>
+
                 <div className="flex items-center gap-4 mb-5">
                   <div className="w-16 h-16 rounded-2xl bg-[#073B4C] text-[#FF8A6B] font-display font-extrabold text-2xl flex items-center justify-center shadow-md shrink-0">
                     {card.initials}
@@ -138,14 +131,8 @@ export const TrustSection: React.FC = () => {
                     <div className="font-display font-extrabold text-xl text-[#042530]">
                       {card.business}
                     </div>
-                    <div className="flex items-center gap-1.5 text-sm sm:text-base text-[#1F3B47]">
-                      <span className="flex text-amber-400">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-amber-400" />
-                        ))}
-                      </span>
-                      <span className="font-bold text-[#042530]">{card.rating}</span>
-                      <span className="text-sm text-[#365663]">({card.reviews} Reviews)</span>
+                    <div className="text-sm text-[#365663] mt-0.5">
+                      Synced with your Google Business Profile
                     </div>
                   </div>
                 </div>
@@ -164,7 +151,7 @@ export const TrustSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Proof-of-Work Gallery */}
+                {/* Example Work Gallery */}
                 <div className="grid grid-cols-3 gap-3 mb-4">
                   {card.photos.map((photoLabel) => {
                     const Icon = card.icon;
@@ -183,45 +170,16 @@ export const TrustSection: React.FC = () => {
                 </div>
 
                 <div className="text-center text-xs text-[#365663] italic pt-3 border-t border-slate-100">
-                  As stated by the business owner · Hosted on servton.com
+                  As stated by the business owner · Example card
                 </div>
               </motion.div>
             </div>
           </div>
         </div>
 
-        {/* 4 Operator Guarantees Bento */}
+        {/* 4 Benefit Boxes (W-22) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              icon: PhoneForwarded,
-              stat: '0 Porting',
-              title: 'Your number stays yours',
-              body: 'Conditional Call Forwarding works with your existing cell or landline. Customers never see a new number.',
-              dark: true,
-            },
-            {
-              icon: BadgeDollarSign,
-              stat: '6× ROI',
-              title: 'Pays back in one job',
-              body: 'At $45/mo, recovering a single $285 service call pays for six full months of Servton.',
-              dark: false,
-            },
-            {
-              icon: FileCheck2,
-              stat: 'No Lock-In',
-              title: 'Month-to-month freedom',
-              body: 'No setup fees, no annual traps, and zero cancellation penalties. Stay because it earns you money.',
-              dark: false,
-            },
-            {
-              icon: ShieldCheck,
-              stat: '0% Markup',
-              title: 'Pass-through Stripe fees',
-              body: 'Standard 2.9% + $0.30 card and 0.8% ACH (max $5) go straight to Stripe. Zero margin taken by Servton.',
-              dark: true,
-            },
-          ].map((item) => {
+          {benefitBoxes.map((item) => {
             const Icon = item.icon;
             return (
               <div
@@ -242,14 +200,7 @@ export const TrustSection: React.FC = () => {
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <div
-                    className={`font-mono font-extrabold text-2xl sm:text-3xl mb-1.5 ${
-                      item.dark ? 'text-[#FF9578]' : 'text-[#042530]'
-                    }`}
-                  >
-                    {item.stat}
-                  </div>
-                  <h4 className="font-display font-bold text-lg mb-2">{item.title}</h4>
+                  <h3 className="font-display font-bold text-xl mb-2.5">{item.title}</h3>
                   <p
                     className={`text-[15px] leading-relaxed ${
                       item.dark ? 'text-[#EAF4F7]' : 'text-[#1F3B47]'
