@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Servton",
+    "slug": "servton-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "servton",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#042530",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "bundleIdentifier": "com.luciddynamics.servton",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "requireFullScreen": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Servton uses the camera so you can attach job photos to leads and draft quotes.",
+        "NSPhotoLibraryUsageDescription": "Servton accesses your photo library so you can attach job photos and work examples.",
+        "NSMicrophoneUsageDescription": "Servton uses the microphone so you can record voice job notes.",
+        "NSLocationWhenInUseUsageDescription": "Servton uses your approximate location only if you choose to match your service area.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "associatedDomains": [
+        "applinks:www.servton.com",
+        "applinks:servton.com"
+      ]
+    },
+    "android": {
+      "package": "com.luciddynamics.servton",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#042530"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "www.servton.com",
+              "pathPrefix": "/app"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-secure-store"
+    ],
+    "extra": {
+      "companyLegalName": "Lucid Dynamics Inc",
+      "websiteUrl": "https://www.servton.com",
+      "privacyPolicyUrl": "https://www.servton.com/privacy",
+      "termsUrl": "https://www.servton.com/terms",
+      "smsTermsUrl": "https://www.servton.com/sms-terms",
+      "acceptableUseUrl": "https://www.servton.com/acceptable-use",
+      "supportEmail": "support@servton.com",
+      "eas": {
+        "projectId": "REPLACE_WITH_EXPO_EAS_PROJECT_ID"
+      }
+    }
+  }
+}

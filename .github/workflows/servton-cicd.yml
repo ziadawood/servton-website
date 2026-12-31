@@ -3,8 +3,16 @@ name: Servton CI/CD — Staging Review to servton.com Release
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'servton-mobile/**'
+      - 'supabase/**'
+      - '.github/workflows/mobile-eas-release.yml'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'servton-mobile/**'
+      - 'supabase/**'
+      - '.github/workflows/mobile-eas-release.yml'
   workflow_dispatch:
 
 concurrency:

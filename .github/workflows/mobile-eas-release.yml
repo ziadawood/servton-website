@@ -1,0 +1,139 @@
+name: Servton Mobile (iOS, iPad & Android) — EAS Build & Store Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'servton-mobile/**'
+      - '.github/workflows/mobile-eas-release.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'servton-mobile/**'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Target platform for EAS build'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - ios
+          - android
+
+concurrency:
+  group: servton-mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # STAGE 1: Mobile TypeScript & Expo Config Verification
+  # ============================================================================
+  mobile-ci:
+    name: 1. Mobile TypeCheck & Config Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: servton-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install mobile dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run strict TypeScript check
+        run: npm run typecheck
+
+  # ============================================================================
+  # STAGE 2: Internal Testing Build (iOS TestFlight / Android APK)
+  # ============================================================================
+  eas-preview-build:
+    name: 2. EAS Preview Build (Internal Testing)
+    needs: mobile-ci
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: servton-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check EXPO_TOKEN secret
+        id: check_expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "EXPO_TOKEN not configured yet — skipping cloud EAS build until Expo account is linked."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Expo & EAS CLI
+        if: steps.check_expo.outputs.enabled == 'true'
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Trigger EAS Preview Build (Staging)
+        if: steps.check_expo.outputs.enabled == 'true'
+        run: |
+          PLATFORM="${{ github.event.inputs.platform || 'all' }}"
+          eas build --platform "$PLATFORM" --profile preview --non-interactive --no-wait
+
+  # ============================================================================
+  # STAGE 3: Manual Approval -> Production App Store & Google Play Release
+  # ============================================================================
+  eas-production-release:
+    name: 3. Approve & Submit to App Store / Google Play
+    needs: eas-preview-build
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production-app-stores
+    defaults:
+      run:
+        working-directory: servton-mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check EXPO_TOKEN secret
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add EXPO_TOKEN in GitHub Repository Secrets before approving production store release."
+            exit 1
+          fi
+
+      - name: Setup Expo & EAS CLI
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Build & Submit Production Binaries
+        run: |
+          PLATFORM="${{ github.event.inputs.platform || 'all' }}"
+          eas build --platform "$PLATFORM" --profile production --auto-submit --non-interactive --no-wait
