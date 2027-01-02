@@ -243,8 +243,9 @@ export const ProductShowcase: React.FC = () => {
                       <div className="bg-[#042530] border border-[#F24E29]/40 rounded-2xl p-4 text-sm sm:text-base text-white leading-relaxed">
                         <strong className="text-[#FFA891]">AI Dispatcher:</strong> Got it. Can
                         Mike&apos;s Plumbing send you text updates about this request, including a
-                        link to review your details? Message and data rates may apply, and you can
-                        reply STOP at any time to stop.
+                        link to review your details? Message frequency varies, and message and data
+                        rates may apply. Reply STOP to opt out or HELP for help. We don&apos;t
+                        share your number for marketing. Is that okay?
                       </div>
 
                       <div className="bg-white/14 border border-white/15 rounded-2xl p-4 text-sm sm:text-base text-white leading-relaxed">

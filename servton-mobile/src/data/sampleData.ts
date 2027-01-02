@@ -88,7 +88,7 @@ export const EXAMPLE_THREADS: ConversationThread[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Plumbing send you text updates about this request, including a link to review your details? Message and data rates may apply, and you can reply STOP at any time to stop.',
+        text: "Got it. Can Example Plumbing send you text updates about this request, including a link to review your details? Message frequency varies, and message and data rates may apply. Reply STOP to opt out or HELP for help. We don't share your number for marketing. Is that okay?",
         timestamp: '10:14 AM',
       },
       {

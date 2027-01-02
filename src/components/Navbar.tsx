@@ -9,12 +9,13 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: 'Industries', href: '#industries' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Product', href: '#platform' },
-  { label: 'Calculator', href: '#roi' },
+  { label: 'Industries', href: '/#industries' },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'Product', href: '/#platform' },
+  { label: 'Calculator', href: '/#roi' },
   { label: 'Compare', href: '/compare' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'About', href: '/about' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -40,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
-        <a href="#top" className="focus:outline-none">
+        <a href="/" className="focus:outline-none">
           <ServtonLogo variant="light" size="md" />
         </a>
 

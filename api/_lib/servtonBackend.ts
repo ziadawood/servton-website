@@ -1,17 +1,29 @@
 import crypto from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-export const POLICY_VERSION = '2026-12-28';
+export const POLICY_VERSION = '2027-01-01';
+
+// Kept OFF until mobile carriers approve Servton's own 10DLC registration.
+export const ACCOUNT_ALERTS_OPTIN_SMS_ENABLED = false;
+
+export const ACCOUNT_ALERTS_CONFIRMATION_SMS =
+  "Servton Account Alerts: You're signed up for alerts about leads, calls, jobs and payments. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.";
+
+export const AI_DISPATCHER_SPOKEN_CONSENT_TEMPLATE =
+  "Can [business name] send you text updates about this request, including a link to review your details? Message frequency varies, and message and data rates may apply. Reply STOP to opt out or HELP for help. We don't share your number for marketing. Is that okay?";
+
+export const AI_DISPATCHER_FIRST_TEXT_TEMPLATE =
+  '[Business name]: Thanks [name], we got your request. Review or add photos: [link] Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.';
 
 export const CONSENT_SNAPSHOTS = {
   terms_and_privacy:
     'By creating an account, you agree to our Terms and Conditions (https://www.servton.com/terms), Privacy Policy (https://www.servton.com/privacy) and Acceptable Use Policy (https://www.servton.com/acceptable-use).',
   tcpa_a2p_sms:
-    'I agree to receive account text alerts from Servton about new leads, missed calls, jobs and payments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to use Servton. See our SMS Terms (https://www.servton.com/sms-terms) and Privacy Policy (https://www.servton.com/privacy).',
+    'I agree to receive account text alerts from Servton about new leads, missed calls, jobs and payments at the number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to use Servton or to buy anything. We do not sell or share mobile information with third parties for marketing. See our SMS Terms (https://www.servton.com/sms-terms) and Privacy Policy (https://www.servton.com/privacy).',
   marketing_email:
     'Send me product news from Servton by email. You can unsubscribe at any time.',
   browser_geolocation:
-    'I chose to share precise browser location access during sign-up.',
+    'I chose to share precise browser location access during setup.',
 } as const;
 
 const DISPOSABLE_DOMAINS = new Set([

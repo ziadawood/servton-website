@@ -12,6 +12,9 @@ export interface IndustryProfile {
   highlights: string[];
 }
 
+const spokenConsent = (businessName: string) =>
+  `Got it. Can ${businessName} send you text updates about this request, including a link to review your details? Message frequency varies, and message and data rates may apply. Reply STOP to opt out or HELP for help. We don't share your number for marketing. Is that okay?`;
+
 export const heroStats = [
   { value: 'Day and night', label: "Answers new callers when you can't" },
   { value: 'Keep your number', label: 'Forward missed calls from your current phone' },
@@ -24,7 +27,8 @@ export const industryProfiles: IndustryProfile[] = [
     id: 'plumbing',
     track: 'trades',
     name: 'Plumbing',
-    tagline: "Answer new callers while you're under a sink or on a roof, and keep every job detail in one place.",
+    tagline:
+      "Answer new callers while you're under a sink or on a roof, and keep every job detail in one place.",
     sampleCaller: 'Caller',
     sampleBusiness: 'Example Plumbing',
     sampleExchange: [
@@ -39,7 +43,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Plumbing send you text updates about this request, including a link to add a photo and review your details? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Plumbing'),
         isDispatcher: true,
       },
       {
@@ -47,7 +51,8 @@ export const industryProfiles: IndustryProfile[] = [
         text: 'Yes.',
       },
     ],
-    sampleLeadNote: 'Lead board: Urgent. Water heater leak, garage. Text agreed. Alert sent to owner.',
+    sampleLeadNote:
+      'Lead board: Urgent. Water heater leak, garage. Text agreed. Alert sent to owner.',
     highlights: [
       'Keep your current phone number and forward missed calls',
       'AI Dispatcher answers new callers and asks if they want a text link to upload photos',
@@ -59,7 +64,8 @@ export const industryProfiles: IndustryProfile[] = [
     id: 'hvac',
     track: 'trades',
     name: 'HVAC',
-    tagline: 'Catch missed heating and cooling calls during busy days and keep your lead board clear.',
+    tagline:
+      'Catch missed heating and cooling calls during busy days and keep your lead board clear.',
     sampleCaller: 'Caller',
     sampleBusiness: 'Example Heating & Air',
     sampleExchange: [
@@ -74,7 +80,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Thanks for sharing that. Can Example Heating & Air send you a text link to add your address and a photo of your unit? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Heating & Air'),
         isDispatcher: true,
       },
       {
@@ -109,7 +115,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Electrical text you a link so you can send a photo of your breaker panel? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Electrical'),
         isDispatcher: true,
       },
       {
@@ -144,7 +150,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Understood. Can Example Roofing send you a text link to share your address and photos of the spot? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Roofing'),
         isDispatcher: true,
       },
       {
@@ -179,7 +185,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Auto Shop text you a link to confirm your vehicle details and preferred drop-off day? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Auto Shop'),
         isDispatcher: true,
       },
       {
@@ -214,7 +220,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Thanks. Can Example Hair Studio send you a text with our request link so we can follow up? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Hair Studio'),
         isDispatcher: true,
       },
       {
@@ -249,7 +255,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Pet Grooming text you a link to share your dog’s breed and preferred day? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Pet Grooming'),
         isDispatcher: true,
       },
       {
@@ -285,7 +291,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Foundation Inspection send you a text link to share your address and photos of the cracks? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Foundation Inspection'),
         isDispatcher: true,
       },
       {
@@ -322,7 +328,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Thanks for calling. Can Example Roofing Evaluation send you a text link to confirm your address and share any roof photos? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Roofing Evaluation'),
         isDispatcher: true,
       },
       {
@@ -359,7 +365,7 @@ export const industryProfiles: IndustryProfile[] = [
       },
       {
         speaker: 'AI Dispatcher',
-        text: 'Got it. Can Example Window Inspection send you a text link to confirm your address and share a couple of photos? Message and data rates may apply, and you can reply STOP at any time.',
+        text: spokenConsent('Example Window Inspection'),
         isDispatcher: true,
       },
       {
@@ -451,6 +457,7 @@ export interface PricingPlan {
   tagline: string;
   cta: string;
   features: string[];
+  comingLater?: string[];
 }
 
 export const pricingPlans: PricingPlan[] = [
@@ -463,6 +470,7 @@ export const pricingPlans: PricingPlan[] = [
     features: [
       'AI Dispatcher answers new callers you miss',
       'Your own Servton number for calls and texts',
+      'Your own website on servton.com, included',
       'Voicemails turned into leads',
       'Lead board and customer history',
       'Customer form with photo upload',
@@ -485,17 +493,20 @@ export const pricingPlans: PricingPlan[] = [
     cta: 'Start free trial',
     features: [
       'Everything in Starter',
+      'Your own website on servton.com, included',
       'Membership plans with automatic monthly billing',
       'Members can update their card or cancel online',
       'Online booking, confirmations and day-before reminders',
       'Waitlist to fill cancelled slots',
       'AI Dispatcher replies to customer questions by text and web chat',
       'Draft replies to Google reviews, for you to approve',
+      'Google Business Profile updates: your services, description and photos',
       'QuickBooks export',
       'Photo-to-quote drafts with no fixed monthly limit',
       'Photos and voice notes kept for 3 years',
       'Referral credits',
     ],
+    comingLater: ['Help getting found when people search with AI assistants'],
   },
 ];
 
@@ -503,6 +514,10 @@ export const faqs = [
   {
     q: 'Do I have to change my phone number?',
     a: 'No. You keep your number and forward the calls you miss. Servton also gives you a number, which it uses for calls and texts. On iPhone, you set up forwarding by hand and we guide you.',
+  },
+  {
+    q: 'Do I need my own website?',
+    a: 'No. Both plans include a simple website for your business on servton.com. Mobile carriers ask for one before they approve texting.',
   },
   {
     q: 'Does the AI Dispatcher quote prices or book jobs?',

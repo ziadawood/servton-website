@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Globe } from 'lucide-react';
 import { pricingPlans } from '../data/servtonData';
 
 interface PricingSectionProps {
@@ -125,10 +125,44 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       </li>
                     ))}
                   </ul>
+
+                  {/* Coming later items — styled differently with NO check mark */}
+                  {plan.comingLater && plan.comingLater.length > 0 && (
+                    <div className="mt-5 pt-4 border-t border-white/15 space-y-2.5">
+                      {plan.comingLater.map((item) => (
+                        <div
+                          key={item}
+                          className="rounded-xl bg-[#02151C]/70 border border-dashed border-white/25 px-3.5 py-3 flex flex-col gap-1.5"
+                        >
+                          <span className="inline-flex w-fit text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/12 text-[#FFA891]">
+                            Coming later
+                          </span>
+                          <span className="text-[15px] text-[#D4E8EE] leading-snug">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Included Website Block */}
+        <div className="max-w-5xl mx-auto rounded-2xl bg-white border border-[#D4E3E8] p-6 sm:p-7 mb-6 flex items-start gap-4">
+          <div className="w-11 h-11 rounded-xl bg-[#073B4C] text-[#FF9578] flex items-center justify-center shrink-0 mt-0.5">
+            <Globe className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-display font-extrabold text-xl text-[#042530] mb-1.5">
+              A website is included in both plans
+            </h3>
+            <p className="text-base text-[#1F3B47] leading-relaxed">
+              We create a simple website for your business on servton.com, using the details you
+              give us. It shows your services and contact details, and customers can start a chat
+              from it. There is no setup fee and no monthly fee.
+            </p>
+          </div>
         </div>
 
         {/* W-28: Notes under the plans */}

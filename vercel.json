@@ -8,7 +8,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api/|privacy(?:$|/)|sms-terms(?:$|/)|terms(?:$|/)|acceptable-use(?:$|/)|compare(?:$|/)).*)",
+      "source": "/((?!api/|about(?:$|/)|signup(?:$|/)|privacy(?:$|/)|sms-terms(?:$|/)|terms(?:$|/)|acceptable-use(?:$|/)|compare(?:$|/)|robots\\.txt$|sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ],

@@ -24,22 +24,16 @@ interface TrialSignupPayload {
   serviceCity: string;
   serviceState?: string;
   serviceZip?: string;
-  teamSize: 'solo' | '2-5' | '6-15' | '16+';
-  estMissedCallsPerWeek: number;
-  currentSoftware: string;
+  teamSize?: 'solo' | '2-5' | '6-15' | '16+';
+  estMissedCallsPerWeek?: number;
+  currentSoftware?: string;
   selectedPlan: 'starter' | 'pro';
-  websiteSeoAddonInterest?: boolean;
+  pageUrl?: string;
   consents: {
     termsAndPrivacy: boolean;
     tcpaSmsOptIn: boolean;
     marketingEmailOptIn: boolean;
-    browserGeolocationGranted?: boolean;
   };
-  browserGps?: {
-    latitude: number;
-    longitude: number;
-    accuracyMeters?: number;
-  } | null;
   marketing?: {
     utmSource?: string | null;
     utmMedium?: string | null;
@@ -94,8 +88,7 @@ export async function POST(request: Request): Promise<Response> {
       Math.max(1, Number(body.estMissedCallsPerWeek) || 4)
     );
     const currentSoftware = (body.currentSoftware || 'voicemail_only').trim();
-    const selectedPlan = body.selectedPlan === 'starter' ? 'starter' : 'pro';
-    const websiteSeoAddonInterest = Boolean(body.websiteSeoAddonInterest);
+    const selectedPlan = body.selectedPlan === 'pro' ? 'pro' : 'starter';
 
     // Server-side validation
     if (!ownerFullName || ownerFullName.length < 2) {
@@ -250,7 +243,7 @@ export async function POST(request: Request): Promise<Response> {
         est_missed_calls_per_week: estMissedCallsPerWeek,
         current_software: currentSoftware,
         selected_plan: selectedPlan,
-        website_seo_addon_interest: websiteSeoAddonInterest,
+        website_seo_addon_interest: false,
         credit_card_required: false,
         trial_starts_at: trialStartsAt.toISOString(),
         trial_ends_at: trialEndsAt.toISOString(),
@@ -274,21 +267,12 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const hasBrowserGps =
-      body.browserGps &&
-      Number.isFinite(body.browserGps.latitude) &&
-      Number.isFinite(body.browserGps.longitude);
-
     // 2. Insert Geo-IP & Marketing Attribution Telemetry
     const { error: geoErr } = await supabase.from('signup_geo_marketing_telemetry').insert({
       trial_signup_id: createdTrial.id,
       ip_address: geo.ipAddress,
       ip_hash: geo.ipHash,
-      geo_source: hasBrowserGps
-        ? 'browser_gps_plus_ip'
-        : geo.geoCity || geo.geoCountry
-        ? 'vercel_ip_edge'
-        : 'unknown',
+      geo_source: geo.geoCity || geo.geoCountry ? 'vercel_ip_edge' : 'unknown',
       geo_country: geo.geoCountry,
       geo_region: geo.geoRegion,
       geo_city: geo.geoCity,
@@ -296,9 +280,9 @@ export async function POST(request: Request): Promise<Response> {
       geo_latitude: geo.geoLatitude,
       geo_longitude: geo.geoLongitude,
       geo_timezone: geo.geoTimezone,
-      browser_gps_latitude: hasBrowserGps ? body.browserGps!.latitude : null,
-      browser_gps_longitude: hasBrowserGps ? body.browserGps!.longitude : null,
-      browser_gps_accuracy_m: hasBrowserGps ? body.browserGps!.accuracyMeters ?? null : null,
+      browser_gps_latitude: null,
+      browser_gps_longitude: null,
+      browser_gps_accuracy_m: null,
       utm_source: body.marketing?.utmSource || null,
       utm_medium: body.marketing?.utmMedium || null,
       utm_campaign: body.marketing?.utmCampaign || null,
@@ -322,7 +306,8 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     // 3. Insert Immutable Regulatory Compliance Consent Audit Rows
-    const pageUrl = body.marketing?.landingPageUrl || 'https://www.servton.com';
+    const pageUrl =
+      body.pageUrl || body.marketing?.landingPageUrl || 'https://www.servton.com/signup';
     const consentRows: Array<{
       trial_signup_id: string;
       work_email: string;
@@ -372,21 +357,6 @@ export async function POST(request: Request): Promise<Response> {
         page_url: pageUrl,
       },
     ];
-
-    if (hasBrowserGps || body.consents?.browserGeolocationGranted) {
-      consentRows.push({
-        trial_signup_id: createdTrial.id,
-        work_email: workEmail,
-        phone_e164: phoneE164,
-        consent_type: 'browser_geolocation',
-        granted: true,
-        policy_version: POLICY_VERSION,
-        consent_text_snapshot: CONSENT_SNAPSHOTS.browser_geolocation,
-        ip_address: geo.ipAddress,
-        user_agent: geo.userAgent,
-        page_url: pageUrl,
-      });
-    }
 
     const { error: consentErr } = await supabase
       .from('compliance_consent_logs')

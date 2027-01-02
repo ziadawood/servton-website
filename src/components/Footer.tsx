@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { ServtonLogo } from './ServtonLogo';
 
 interface FooterProps {
@@ -29,6 +29,15 @@ export const Footer: React.FC<FooterProps> = ({
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#FF9578]" />
                 <span>15950 N Dallas Pkwy, Ste 401, Dallas, TX 75248</span>
               </div>
+              <div>
+                <a
+                  href="tel:+19452896980"
+                  className="inline-flex items-center gap-2 hover:text-[#FF9578] transition-colors font-semibold text-white"
+                >
+                  <Phone className="w-4 h-4 text-[#FF9578]" />
+                  (945) 289-6980
+                </a>
+              </div>
               <div className="flex flex-wrap items-center gap-5 pt-1">
                 <a
                   href="mailto:support@servton.com"
@@ -55,17 +64,17 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#how-it-works" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#how-it-works" className="hover:text-[#FF9578] transition-colors">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#platform" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#platform" className="hover:text-[#FF9578] transition-colors">
                   See How It Works
                 </a>
               </li>
               <li>
-                <a href="#roi" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#roi" className="hover:text-[#FF9578] transition-colors">
                   Calculator
                 </a>
               </li>
@@ -75,8 +84,13 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#pricing" className="hover:text-[#FF9578] transition-colors">
                   Pricing
+                </a>
+              </li>
+              <li>
+                <a href="/about" className="hover:text-[#FF9578] transition-colors">
+                  About
                 </a>
               </li>
               <li>
@@ -98,27 +112,27 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Plumbing
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   HVAC
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Electrical
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Roofing &amp; Exteriors
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Auto Repair
                 </a>
               </li>
@@ -132,27 +146,27 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-3 text-[15px]">
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Hair Salons &amp; Barbers
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Pet Grooming
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Foundation Problems
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Free Roofing Evaluation
                 </a>
               </li>
               <li>
-                <a href="#industries" className="hover:text-[#FF9578] transition-colors">
+                <a href="/#industries" className="hover:text-[#FF9578] transition-colors">
                   Free Window Inspections
                 </a>
               </li>
@@ -180,6 +194,9 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#C8E0E8]">
           <div>© 2026 Lucid Dynamics Inc. Servton is a service of Lucid Dynamics Inc.</div>
           <nav aria-label="Legal pages" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="/about" className="py-1 hover:text-white transition-colors">
+              About
+            </a>
             <a
               href="/privacy"
               target="_blank"

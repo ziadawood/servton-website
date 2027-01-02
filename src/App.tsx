@@ -12,18 +12,16 @@ import { PricingSection } from './components/PricingSection';
 import { FAQSection } from './components/FAQSection';
 import { CTASection } from './components/CTASection';
 import { Footer } from './components/Footer';
-import {
-  TrialModal,
-  DemoModal,
-  LoginModal,
-} from './components/InteractiveModals';
+import { SignupPage } from './components/SignupPage';
+import { DemoModal, LoginModal } from './components/InteractiveModals';
 import { captureInitialAttribution } from './utils/telemetry';
 
-export default function App() {
-  const [trialOpen, setTrialOpen] = useState(false);
-  const [trialPlan, setTrialPlan] = useState<'starter' | 'pro'>('starter');
-  const [trialEmail, setTrialEmail] = useState('');
-  const [trialTriggerSource, setTrialTriggerSource] = useState('cta_button');
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath = '/' }: AppProps) {
+  const [pathname, setPathname] = useState(initialPath);
   const [demoOpen, setDemoOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginEmail, setLoginEmail] = useState('');
@@ -36,10 +34,19 @@ export default function App() {
 
     if (typeof window === 'undefined') return;
 
+    const currentPath = window.location.pathname;
+    if (currentPath !== pathname) {
+      setPathname(currentPath);
+    }
+
+    const onPopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', onPopState);
+
     const hashStr = window.location.hash.replace(/^#/, '');
     const hashParams = new URLSearchParams(hashStr);
     const queryParams = new URLSearchParams(window.location.search);
-    const pathname = window.location.pathname;
 
     const errDesc =
       hashParams.get('error_description') ||
@@ -49,37 +56,49 @@ export default function App() {
 
     const token = hashParams.get('access_token') || queryParams.get('access_token');
     const type = hashParams.get('type') || queryParams.get('type');
-    const isResetPath = pathname.includes('/auth-reset');
-    const isCallbackPath = pathname.includes('/auth-callback');
+    const isResetPath = currentPath.includes('/auth-reset');
+    const isCallbackPath = currentPath.includes('/auth-callback');
 
     if (errDesc) {
       setAuthCallbackError(errDesc.replace(/\+/g, ' '));
       setLoginOpen(true);
       window.history.replaceState(null, '', '/');
+      setPathname('/');
     } else if (token) {
       setMagicCallbackToken(token);
       setMagicCallbackType(type === 'recovery' || isResetPath ? 'recovery' : 'magiclink');
       setAuthCallbackError(null);
       setLoginOpen(true);
       window.history.replaceState(null, '', '/');
+      setPathname('/');
     } else if (isResetPath || isCallbackPath) {
       setAuthCallbackError(
         'This email link has expired or was already opened. Please request a fresh link below.'
       );
       setLoginOpen(true);
       window.history.replaceState(null, '', '/');
+      setPathname('/');
     }
+
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+    };
   }, []);
 
-  const openTrial = (
-    plan: 'starter' | 'pro' = 'starter',
-    email = '',
-    source = 'cta_button'
-  ) => {
-    setTrialPlan(plan);
-    setTrialEmail(email);
-    setTrialTriggerSource(source);
-    setTrialOpen(true);
+  const goToSignup = (plan?: 'starter' | 'pro', email?: string) => {
+    if (typeof window !== 'undefined') {
+      try {
+        if (email && email.trim()) {
+          window.sessionStorage.setItem('servton_prefill_email', email.trim());
+        }
+        if (plan) {
+          window.sessionStorage.setItem('servton_prefill_plan', plan);
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+      window.location.assign('/signup');
+    }
   };
 
   const openLogin = (prefillEmail = '') => {
@@ -93,60 +112,58 @@ export default function App() {
     setAuthCallbackError(null);
   }, []);
 
+  const isSignupRoute = pathname === '/signup' || pathname === '/signup/';
+
   return (
     <div className="min-h-screen bg-white text-[#042530] flex flex-col">
       <Navbar
-        onOpenTrial={(p) => openTrial(p, '', 'navbar_cta')}
+        onOpenTrial={(p) => goToSignup(p)}
         onOpenDemo={() => setDemoOpen(true)}
         onOpenLogin={() => openLogin()}
       />
 
       <main className="flex-1">
-        <HeroSection
-          onOpenTrial={(p, email) => openTrial(p, email, 'hero_email_bar')}
-          onOpenDemo={() => setDemoOpen(true)}
-          onOpenLogin={(email) => openLogin(email)}
-        />
-        <IndustryTracks onOpenTrial={(p) => openTrial(p, '', 'industry_track')} />
-        <ProblemSection />
-        <HowItWorks />
-        <ProductShowcase />
-        <TrustSection />
-        <ROICalculator onOpenTrial={(p) => openTrial(p, '', 'roi_calculator')} />
-        <TestimonialsSection
-          onOpenTrial={(p) => openTrial(p, '', 'dfw_launch_cta')}
-        />
-        <PricingSection
-          onOpenTrial={(p) => openTrial(p, '', `pricing_${p || 'starter'}`)}
-          onOpenLogin={() => openLogin()}
-        />
-        <FAQSection />
-        <CTASection
-          onOpenTrial={(p) => openTrial(p, '', 'bottom_cta')}
-          onOpenDemo={() => setDemoOpen(true)}
-          onOpenLogin={() => openLogin()}
-        />
+        {isSignupRoute ? (
+          <SignupPage onOpenLogin={(email) => openLogin(email)} />
+        ) : (
+          <>
+            <HeroSection
+              onOpenTrial={(p, email) => goToSignup(p, email)}
+              onOpenDemo={() => setDemoOpen(true)}
+              onOpenLogin={(email) => openLogin(email)}
+            />
+            <IndustryTracks onOpenTrial={(p) => goToSignup(p)} />
+            <ProblemSection />
+            <HowItWorks />
+            <ProductShowcase />
+            <TrustSection />
+            <ROICalculator onOpenTrial={(p) => goToSignup(p)} />
+            <TestimonialsSection onOpenTrial={(p) => goToSignup(p)} />
+            <PricingSection
+              onOpenTrial={(p) => goToSignup(p)}
+              onOpenLogin={() => openLogin()}
+            />
+            <FAQSection />
+            <CTASection
+              onOpenTrial={(p) => goToSignup(p)}
+              onOpenDemo={() => setDemoOpen(true)}
+              onOpenLogin={() => openLogin()}
+            />
+          </>
+        )}
       </main>
 
       <Footer
         onOpenDemo={() => setDemoOpen(true)}
-        onOpenTrial={(p) => openTrial(p, '', 'footer_cta')}
+        onOpenTrial={(p) => goToSignup(p)}
         onOpenLogin={() => openLogin()}
       />
 
       {/* Interactive Modals */}
-      <TrialModal
-        open={trialOpen}
-        initialPlan={trialPlan}
-        initialEmail={trialEmail}
-        triggerSource={trialTriggerSource}
-        onClose={() => setTrialOpen(false)}
-        onSwitchToLogin={(email) => openLogin(email)}
-      />
       <DemoModal
         open={demoOpen}
         onClose={() => setDemoOpen(false)}
-        onStartTrial={() => openTrial('starter', '', 'interactive_demo')}
+        onStartTrial={() => goToSignup('starter')}
       />
       <LoginModal
         open={loginOpen}
@@ -156,7 +173,7 @@ export default function App() {
         initialError={authCallbackError}
         onClearMagicCallback={clearMagicCallback}
         onClose={() => setLoginOpen(false)}
-        onSwitchToTrial={(email) => openTrial('starter', email || '', 'login_modal_switch')}
+        onSwitchToTrial={(email) => goToSignup('starter', email)}
       />
     </div>
   );
